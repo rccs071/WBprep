@@ -1,0 +1,1064 @@
+[
+ {
+  "q": "Which element does the book say any study of leadership should begin with?",
+  "a": "Character",
+  "w": [
+   "Rank",
+   "Charisma",
+   "Experience"
+  ]
+ },
+ {
+  "q": "The Air Force describes the warrior spirit as a condition of the what?",
+  "a": "Heart",
+  "w": [
+   "Mind",
+   "Body",
+   "Uniform"
+  ]
+ },
+ {
+  "q": "In the warrior spirit, what does a warrior defend?",
+  "a": "Their personal honor",
+  "w": [
+   "Their rank",
+   "Their squadron's reputation",
+   "Their territory"
+  ]
+ },
+ {
+  "q": "Which is NOT a benefit of the warrior spirit listed in Chapter 1?",
+  "a": "Automatic promotion",
+  "w": [
+   "A clear conscience",
+   "A good reputation",
+   "An environment of trust and respect"
+  ]
+ },
+ {
+  "q": "Which is NOT one of CAP's four Core Values?",
+  "a": "Loyalty",
+  "w": [
+   "Integrity First",
+   "Excellence in All We Do",
+   "Respect"
+  ]
+ },
+ {
+  "q": "Which Core Value is the willingness to do what is right even when no one is looking?",
+  "a": "Integrity First",
+  "w": [
+   "Volunteer Service",
+   "Respect",
+   "Excellence in All We Do"
+  ]
+ },
+ {
+  "q": "Which Core Value is described as 'selflessness'?",
+  "a": "Volunteer Service",
+  "w": [
+   "Integrity First",
+   "Respect",
+   "Excellence in All We Do"
+  ]
+ },
+ {
+  "q": "Which Core Value calls for continuous self-improvement and your best effort?",
+  "a": "Excellence in All We Do",
+  "w": [
+   "Integrity First",
+   "Volunteer Service",
+   "Respect"
+  ]
+ },
+ {
+  "q": "Which Core Value challenges cadets to defend human dignity?",
+  "a": "Respect",
+  "w": [
+   "Integrity First",
+   "Volunteer Service",
+   "Excellence in All We Do"
+  ]
+ },
+ {
+  "q": "The book calls the Core Values the ___ to CAP.",
+  "a": "Price of admission",
+  "w": [
+   "Ticket to promotion",
+   "Foundation for rank",
+   "Final exam"
+  ]
+ },
+ {
+  "q": "How do the Core Values relate to religion?",
+  "a": "They are independent of, but compatible with, the world's great religions",
+  "w": [
+   "They replace religious beliefs",
+   "They are based on one specific religion",
+   "They conflict with most religions"
+  ]
+ },
+ {
+  "q": "What is self-awareness?",
+  "a": "The ability to monitor and judge your own actions",
+  "w": [
+   "The ability to control other people's actions",
+   "Knowing the rules of drill",
+   "Confidence in front of a crowd"
+  ]
+ },
+ {
+  "q": "Which term means the ability to direct your thoughts, emotions, and actions toward a meaningful purpose?",
+  "a": "Self-discipline",
+  "w": [
+   "Self-awareness",
+   "Attitude",
+   "Accountability"
+  ]
+ },
+ {
+  "q": "The word 'discipline' traces back to 'disciple.' What is a disciple?",
+  "a": "A person who follows the instructions of their teacher",
+  "w": [
+   "A person who gives orders",
+   "A member of the military",
+   "A young leader"
+  ]
+ },
+ {
+  "q": "Which activities does Chapter 1 say help cadets build self-discipline?",
+  "a": "Drill and wearing the uniform to exacting standards",
+  "w": [
+   "Avoiding anything unpleasant",
+   "Skipping meetings when tired",
+   "Memorizing the chain of command"
+  ]
+ },
+ {
+  "q": "What is attitude?",
+  "a": "The state of mind behind your every action",
+  "w": [
+   "A person's rank",
+   "A set of written rules",
+   "A person's natural talent"
+  ]
+ },
+ {
+  "q": "Why is a positive attitude especially important for leaders?",
+  "a": "All attitudes, good and bad, are contagious",
+  "w": [
+   "It guarantees promotion",
+   "It replaces training",
+   "It means never disagreeing"
+  ]
+ },
+ {
+  "q": "A positive attitude begins with realizing what?",
+  "a": "Attitude is a choice",
+  "w": [
+   "Attitude is inherited",
+   "Attitude depends on rank",
+   "Attitude cannot be changed"
+  ]
+ },
+ {
+  "q": "What is an oath?",
+  "a": "A solemn promise",
+  "w": [
+   "A casual agreement",
+   "A military order",
+   "A written contract"
+  ]
+ },
+ {
+  "q": "Under the Cadet Oath, when would a cadet NOT have to obey an officer?",
+  "a": "When told to do something morally wrong",
+  "w": [
+   "When they disagree with the order",
+   "When the officer is a senior member",
+   "When they are tired"
+  ]
+ },
+ {
+  "q": "What is the root of all military customs and courtesies?",
+  "a": "Basic politeness and respect",
+  "w": [
+   "Fear of punishment",
+   "Tradition for its own sake",
+   "Differences in rank"
+  ]
+ },
+ {
+  "q": "Are customs and courtesies, like the salute, a mark of inferiority?",
+  "a": "No, they are a sign of mutual respect",
+  "w": [
+   "Yes, they show who is better",
+   "Yes, but only for new cadets",
+   "Only when saluting officers"
+  ]
+ },
+ {
+  "q": "The salute traces back to which custom?",
+  "a": "Knights raising their helmet visors to greet one another",
+  "w": [
+   "Sailors greeting their captains",
+   "Roman soldiers honoring emperors",
+   "Soldiers showing they were unarmed"
+  ]
+ },
+ {
+  "q": "Where are salutes normally exchanged?",
+  "a": "Outdoors",
+  "w": [
+   "Indoors",
+   "Only in formation",
+   "Only at ceremonies"
+  ]
+ },
+ {
+  "q": "Who initiates a salute?",
+  "a": "The junior person",
+  "w": [
+   "The senior person",
+   "Whoever notices first",
+   "The person closer to the door"
+  ]
+ },
+ {
+  "q": "When in formation, who salutes for the cadets?",
+  "a": "The commander",
+  "w": [
+   "Every cadet individually",
+   "The first sergeant only",
+   "No one"
+  ]
+ },
+ {
+  "q": "Which position is the 'position of honor'?",
+  "a": "The right",
+  "w": [
+   "The left",
+   "The front",
+   "The center"
+  ]
+ },
+ {
+  "q": "When making an introduction, who is introduced to whom?",
+  "a": "The junior person is introduced to the senior person",
+  "w": [
+   "The senior person is introduced to the junior person",
+   "The person you know best is introduced first",
+   "Rank does not matter"
+  ]
+ },
+ {
+  "q": "When reporting to an officer indoors, how far from the officer or desk do you halt?",
+  "a": "2 paces",
+  "w": [
+   "1 pace",
+   "3 paces",
+   "5 paces"
+  ]
+ },
+ {
+  "q": "Wearing the uniform is a ___.",
+  "a": "Privilege, not a right",
+  "w": [
+   "Right earned at joining",
+   "Choice for ceremonies only",
+   "Requirement only for formal events"
+  ]
+ },
+ {
+  "q": "Why does image matter when you wear the uniform?",
+  "a": "Your conduct reflects on all of CAP and the Air Force",
+  "w": [
+   "Only your squadron sees you",
+   "It determines your promotion date",
+   "Uniforms hide individual identity"
+  ]
+ },
+ {
+  "q": "What does a unit's performance on the drill field measure?",
+  "a": "The cadets' sense of self-discipline",
+  "w": [
+   "Their physical fitness",
+   "Their academic grades",
+   "Their uniform costs"
+  ]
+ },
+ {
+  "q": "What is the first important step in learning drill?",
+  "a": "Mastering the position of attention",
+  "w": [
+   "Learning the manual of arms",
+   "Commanding a parade",
+   "Marching in column"
+  ]
+ },
+ {
+  "q": "What is the chain of command?",
+  "a": "The order of authority linking every cadet to the national commander",
+  "w": [
+   "A list of CAP awards",
+   "A set of drill commands",
+   "The cadet training schedule"
+  ]
+ },
+ {
+  "q": "Why does the chain of command give final responsibility to a single individual?",
+  "a": "If everyone is in charge, no one is responsible",
+  "w": [
+   "It is cheaper to run",
+   "Committees are not allowed",
+   "It is easier to train people"
+  ]
+ },
+ {
+  "q": "What does 'jumping the chain' mean?",
+  "a": "Taking an issue to a high-level leader without consulting your immediate superiors",
+  "w": [
+   "Being promoted two ranks at once",
+   "Skipping a drill command",
+   "Reporting to an officer indoors"
+  ]
+ },
+ {
+  "q": "Where does the chain of command work best at resolving issues?",
+  "a": "At the lowest possible level",
+  "w": [
+   "At the highest possible level",
+   "By committee",
+   "By the national commander"
+  ]
+ },
+ {
+  "q": "Which CAP commander leads all the groups and squadrons in a state?",
+  "a": "Wing commander",
+  "w": [
+   "Region commander",
+   "Group commander",
+   "Squadron commander"
+  ]
+ },
+ {
+  "q": "Which CAP commander leads a handful of wings within a geographic area?",
+  "a": "Region commander",
+  "w": [
+   "Wing commander",
+   "Group commander",
+   "National commander"
+  ]
+ },
+ {
+  "q": "Which CAP unit is CAP's 'hometown' organization and regarded as the most important?",
+  "a": "Squadron",
+  "w": [
+   "Group",
+   "Wing",
+   "Region"
+  ]
+ },
+ {
+  "q": "Where does the title 'cadet' originate?",
+  "a": "The courts of French kings",
+  "w": [
+   "The Roman army",
+   "The British navy",
+   "The first U.S. military academy"
+  ]
+ },
+ {
+  "q": "What is self-management?",
+  "a": "Directing and controlling your actions so you can achieve your goals",
+  "w": [
+   "Managing a team's schedule",
+   "Following orders without question",
+   "Delegating your tasks to others"
+  ]
+ },
+ {
+  "q": "A goal is described as a dream with a what?",
+  "a": "Deadline",
+  "w": [
+   "Reward",
+   "Plan",
+   "Partner"
+  ]
+ },
+ {
+  "q": "What is a 'future picture'?",
+  "a": "A clear and compelling description of what you want your life to look like in the future",
+  "w": [
+   "A photo of your cadet achievements",
+   "A schedule of upcoming events",
+   "A list of past successes"
+  ]
+ },
+ {
+  "q": "What is the best way to set goals, according to Chapter 2?",
+  "a": "Work back from the future, not forward from the present",
+  "w": [
+   "Start with today's tasks and build up",
+   "Copy a friend's goals",
+   "Set only short-range goals"
+  ]
+ },
+ {
+  "q": "What is the first step in the goal-setting process?",
+  "a": "Dream big",
+  "w": [
+   "Write the steps down",
+   "Set a deadline",
+   "Ask for rewards"
+  ]
+ },
+ {
+  "q": "What is step 1 of the ethical decision-making process?",
+  "a": "Stop, think, and define the problem",
+  "w": [
+   "Get the facts",
+   "Brainstorm options",
+   "Decide and act"
+  ]
+ },
+ {
+  "q": "What is step 2 of the ethical decision-making process?",
+  "a": "Get the facts",
+  "w": [
+   "Weigh your options",
+   "Consider your values",
+   "Re-evaluate the decision"
+  ]
+ },
+ {
+  "q": "While brainstorming, what should you NOT do?",
+  "a": "Judge the ideas",
+  "w": [
+   "Include silly ideas",
+   "Ask others for help",
+   "List many options"
+  ]
+ },
+ {
+  "q": "What is the final step of the ethical decision-making process?",
+  "a": "Re-evaluate the decision",
+  "w": [
+   "Decide and act",
+   "Weigh your options",
+   "Brainstorm options"
+  ]
+ },
+ {
+  "q": "Which statement is an opinion?",
+  "a": "The B-2 Spirit is the world's greatest airplane",
+  "w": [
+   "Two plus two equals four",
+   "Cadets who exercise regularly will pass the fitness test",
+   "June 14 is Flag Day"
+  ]
+ },
+ {
+  "q": "What did Kennedy's team find as a 'third option' in the Cuban missile crisis?",
+  "a": "A naval blockade",
+  "w": [
+   "An invasion of Cuba",
+   "Ignoring the missiles",
+   "A nuclear strike"
+  ]
+ },
+ {
+  "q": "What is the 'ethical trap'?",
+  "a": "A solution that turns out to be unethical, creating a second ethical problem",
+  "w": [
+   "A rule that forbids decisions",
+   "A dilemma with no solution",
+   "A trick question on a test"
+  ]
+ },
+ {
+  "q": "What is time management?",
+  "a": "The process of organizing and using your time wisely",
+  "w": [
+   "Working every minute of the day",
+   "Doing tasks as fast as possible",
+   "Letting others schedule you"
+  ]
+ },
+ {
+  "q": "In time management, what is 'downtime'?",
+  "a": "Time spent waiting for the opportunity to work",
+  "w": [
+   "Time spent sleeping",
+   "Time spent studying",
+   "Time spent on hobbies"
+  ]
+ },
+ {
+  "q": "What is procrastination?",
+  "a": "Putting off for no good reason a task that should be done now",
+  "w": [
+   "Planning tasks carefully",
+   "Working too slowly",
+   "Skipping optional tasks"
+  ]
+ },
+ {
+  "q": "Which is a way to beat procrastination?",
+  "a": "Break a big job into small pieces",
+  "w": [
+   "Wait until you feel motivated",
+   "Do only the easiest task",
+   "Work on several jobs at once"
+  ]
+ },
+ {
+  "q": "What is stress?",
+  "a": "The body's response to change",
+  "w": [
+   "A mental illness",
+   "A sign of weakness",
+   "Fear of failing"
+  ]
+ },
+ {
+  "q": "What is a stressor?",
+  "a": "Anything that causes stress",
+  "w": [
+   "A type of exercise",
+   "A stress relief technique",
+   "A symptom of stress"
+  ]
+ },
+ {
+  "q": "What is resilience?",
+  "a": "The ability to bounce back and recover from adversity",
+  "w": [
+   "Avoiding all stress",
+   "Never showing emotion",
+   "Winning every challenge"
+  ]
+ },
+ {
+  "q": "According to Chapter 2, what is the most important part of a plan to manage stress?",
+  "a": "Exercise",
+  "w": [
+   "Sleep",
+   "Avoiding stressors",
+   "Relaxation breathing"
+  ]
+ },
+ {
+  "q": "How many hours of sleep do researchers believe teens need each night?",
+  "a": "9 to 10 hours",
+  "w": [
+   "5 to 6 hours",
+   "7 hours",
+   "12 hours"
+  ]
+ },
+ {
+  "q": "In Air Force jargon, what is a wingman?",
+  "a": "A friend who helps you make good decisions",
+  "w": [
+   "The pilot flying lead",
+   "A commander",
+   "A crew chief"
+  ]
+ },
+ {
+  "q": "What is a team?",
+  "a": "A collection of individuals committed to working together to achieve a common goal",
+  "w": [
+   "Any group sharing a location",
+   "A group led by an officer",
+   "A set of people with the same rank"
+  ]
+ },
+ {
+  "q": "What is synergy?",
+  "a": "Working together to achieve more than each person could alone",
+  "w": [
+   "Competition between team members",
+   "A leader's authority",
+   "Doing the same job twice"
+  ]
+ },
+ {
+  "q": "Which is NOT one of the four characteristics of good team players?",
+  "a": "Competitiveness",
+  "w": [
+   "Self-discipline",
+   "Enthusiasm",
+   "Loyalty"
+  ]
+ },
+ {
+  "q": "Which team-player quality means putting the team's needs ahead of your own?",
+  "a": "Selflessness",
+  "w": [
+   "Loyalty",
+   "Enthusiasm",
+   "Self-discipline"
+  ]
+ },
+ {
+  "q": "What is a mentor?",
+  "a": "A close, trusted, experienced advisor",
+  "w": [
+   "A person who grades you",
+   "A commander who gives orders",
+   "A classmate your age"
+  ]
+ },
+ {
+  "q": "Which is NOT a way mentors help cadets?",
+  "a": "They formally grade your performance",
+  "w": [
+   "They act as role models",
+   "They challenge you",
+   "They guide you around CAP"
+  ]
+ },
+ {
+  "q": "What is the main goal of communications?",
+  "a": "To share meaning",
+  "w": [
+   "To win arguments",
+   "To give orders",
+   "To speak as much as possible"
+  ]
+ },
+ {
+  "q": "In communications, what is feedback?",
+  "a": "Returning to the speaker a portion of the message they sent",
+  "w": [
+   "Criticizing the speaker",
+   "Taking notes",
+   "Repeating an order loudly"
+  ]
+ },
+ {
+  "q": "Which communication skill does Chapter 2 call the most neglected?",
+  "a": "Listening",
+  "w": [
+   "Speaking",
+   "Reading",
+   "Writing"
+  ]
+ },
+ {
+  "q": "How does listening differ from hearing?",
+  "a": "Hearing is passive; listening is active",
+  "w": [
+   "Hearing is active; listening is passive",
+   "They are the same thing",
+   "Listening requires speaking"
+  ]
+ },
+ {
+  "q": "Which is a reason people don't listen well?",
+  "a": "Thinking about what to say next",
+  "w": [
+   "Speaking too slowly",
+   "Taking notes",
+   "Sitting up straight"
+  ]
+ },
+ {
+  "q": "What is the purpose of note-taking when listening?",
+  "a": "To summarize the speaker's main points",
+  "w": [
+   "To record every word",
+   "To look busy",
+   "To prepare an argument"
+  ]
+ },
+ {
+  "q": "Which level of question asks 'Why?'",
+  "a": "Understanding",
+  "w": [
+   "Knowledge",
+   "Synthesis",
+   "Feedback"
+  ]
+ },
+ {
+  "q": "Which level of question asks 'How?' and explores one topic's relationship with another?",
+  "a": "Synthesis",
+  "w": [
+   "Knowledge",
+   "Understanding",
+   "Feedback"
+  ]
+ },
+ {
+  "q": "What is critical reading?",
+  "a": "Examining, analyzing, and evaluating the writer's message",
+  "w": [
+   "Reading as fast as possible",
+   "Reading only the key sentences",
+   "Memorizing the text"
+  ]
+ },
+ {
+  "q": "What does SQ3R stand for?",
+  "a": "Survey, Question, Read, Recall, Review",
+  "w": [
+   "Scan, Quiz, Read, Repeat, Revise",
+   "Survey, Quote, Read, Rewrite, Review",
+   "Skim, Question, Reread, Recite, Review"
+  ]
+ },
+ {
+  "q": "In SQ3R, what happens in the Survey step?",
+  "a": "You pre-read the text to gather information before reading it",
+  "w": [
+   "You write a summary after reading",
+   "You reread the chapter",
+   "You quiz a friend"
+  ]
+ },
+ {
+  "q": "The Air Force defines leadership as the art and science of doing what?",
+  "a": "Influencing and directing people to accomplish the assigned mission",
+  "w": [
+   "Commanding people to follow rules",
+   "Motivating people to reach personal goals",
+   "Managing resources to finish tasks"
+  ]
+ },
+ {
+  "q": "Why is leadership called an art?",
+  "a": "It requires imagination and creative skill, and each leader has their own style",
+  "w": [
+   "It is learned only from books",
+   "It follows strict formulas",
+   "It depends on natural talent alone"
+  ]
+ },
+ {
+  "q": "Why is leadership also called a science?",
+  "a": "It is an academic subject requiring careful study, observation, and experimentation",
+  "w": [
+   "It requires expensive equipment",
+   "It never changes",
+   "It is based on natural talent"
+  ]
+ },
+ {
+  "q": "What is the mission?",
+  "a": "The reason the team exists",
+  "w": [
+   "A leader's personal goal",
+   "A list of daily tasks",
+   "The leader's rank"
+  ]
+ },
+ {
+  "q": "What is the leader's most important duty?",
+  "a": "Accomplishing the mission",
+  "w": [
+   "Being liked by the team",
+   "Giving orders",
+   "Enforcing every rule"
+  ]
+ },
+ {
+  "q": "Which three components do most definitions of leadership have in common?",
+  "a": "The leader, the followers, and the goal",
+  "w": [
+   "Rank, authority, and the mission",
+   "Vision, motivation, and expertise",
+   "Character, discipline, and attitude"
+  ]
+ },
+ {
+  "q": "What does the Air Force say about leadership and command?",
+  "a": "Leadership does not equal command, but all commanders should be leaders",
+  "w": [
+   "Only commanders can lead",
+   "Command is the same as leadership",
+   "Leaders never command"
+  ]
+ },
+ {
+  "q": "Who became a leader in the civil rights cause without any formal authority?",
+  "a": "Rosa Parks",
+  "w": [
+   "Harriet Tubman",
+   "Anne Sullivan",
+   "Amelia Earhart"
+  ]
+ },
+ {
+  "q": "Who said leaders are not born, they are made through hard work?",
+  "a": "Vince Lombardi",
+  "w": [
+   "Winston Churchill",
+   "Dwight Eisenhower",
+   "Billy Mitchell"
+  ]
+ },
+ {
+  "q": "Which is NOT one of the American assumptions about leadership in Chapter 3?",
+  "a": "Leaders must hold the highest rank",
+  "w": [
+   "Leaders are accountable",
+   "Leaders are not bullies",
+   "Leadership must be moral"
+  ]
+ },
+ {
+  "q": "Why did President Truman relieve General MacArthur of command?",
+  "a": "MacArthur publicly challenged the president's policy, and generals answer to the president",
+  "w": [
+   "MacArthur lost a major battle",
+   "MacArthur asked to retire",
+   "Congress ordered it"
+  ]
+ },
+ {
+  "q": "In the 'boss vs. leader' comparison, which word does the leader use?",
+  "a": "We",
+  "w": [
+   "I",
+   "Go",
+   "Me"
+  ]
+ },
+ {
+  "q": "Which role of the leader did Billy Mitchell illustrate?",
+  "a": "Visionary",
+  "w": [
+   "Motivator",
+   "Expert",
+   "Teacher"
+  ]
+ },
+ {
+  "q": "Which role of the leader did President Kennedy's moon challenge illustrate?",
+  "a": "Motivator",
+  "w": [
+   "Visionary",
+   "Communicator",
+   "Expert"
+  ]
+ },
+ {
+  "q": "Which role of the leader did Martin Luther King Jr.'s 'I have a dream' speech illustrate?",
+  "a": "Communicator",
+  "w": [
+   "Motivator",
+   "Expert",
+   "Teacher"
+  ]
+ },
+ {
+  "q": "Which role of the leader did Jimmy Doolittle illustrate?",
+  "a": "Expert",
+  "w": [
+   "Visionary",
+   "Motivator",
+   "Teacher"
+  ]
+ },
+ {
+  "q": "Which role of the leader did Anne Sullivan illustrate?",
+  "a": "Teacher",
+  "w": [
+   "Visionary",
+   "Communicator",
+   "Expert"
+  ]
+ },
+ {
+  "q": "How did Billy Mitchell demonstrate the power of airplanes?",
+  "a": "He bombed and sank the captured German battleship Ostfriesland",
+  "w": [
+   "He flew across the Atlantic",
+   "He bombed Tokyo",
+   "He launched bombers from a carrier"
+  ]
+ },
+ {
+  "q": "What was Jimmy Doolittle's most famous accomplishment?",
+  "a": "Launching Army bombers from a Navy carrier to raid Tokyo",
+  "w": [
+   "Flying solo across the Atlantic",
+   "Sinking a battleship from the air",
+   "Breaking the sound barrier"
+  ]
+ },
+ {
+  "q": "What does the 'Peter principle' say?",
+  "a": "In a hierarchy, every employee tends to rise to their level of incompetence",
+  "w": [
+   "Leaders should be promoted by seniority",
+   "The best pilot makes the best commander",
+   "People work harder when promoted"
+  ]
+ },
+ {
+  "q": "According to great man theory, how is leadership acquired?",
+  "a": "It is awarded at birth; leaders are born",
+  "w": [
+   "It is learned through training",
+   "It is based on a list of traits",
+   "It is determined by rank"
+  ]
+ },
+ {
+  "q": "How does great man theory say you should study leadership?",
+  "a": "Study the life stories of successful people",
+  "w": [
+   "Take leadership classes",
+   "List the ideal traits",
+   "Practice leading small teams"
+  ]
+ },
+ {
+  "q": "Which is a criticism of great man theory?",
+  "a": "It fails to explain why 'great men' experience failure",
+  "w": [
+   "It ignores history",
+   "It relies too much on science",
+   "It treats leadership as learned"
+  ]
+ },
+ {
+  "q": "What is the Air Force view of how leadership develops?",
+  "a": "Through experience, education, and training",
+  "w": [
+   "Through natural talent only",
+   "Through high rank",
+   "Through birthright"
+  ]
+ },
+ {
+  "q": "What is trait theory?",
+  "a": "Explaining leadership through the personality and character traits of the leader",
+  "w": [
+   "Studying the lives of great leaders",
+   "Defining leadership by rank",
+   "Studying the mission"
+  ]
+ },
+ {
+  "q": "What is a major weakness of trait theory?",
+  "a": "No one agrees on which traits make a good leader",
+  "w": [
+   "It focuses on the group",
+   "It ignores personality",
+   "It is too new"
+  ]
+ },
+ {
+  "q": "Aristotle's 'golden mean' defines virtue as what?",
+  "a": "The middle ground between two extremes",
+  "w": [
+   "The highest possible level of a trait",
+   "Obedience to the law",
+   "Following great men"
+  ]
+ },
+ {
+  "q": "Which is NOT one of the ways CAP transforms cadets into leaders?",
+  "a": "Hereditary selection",
+  "w": [
+   "Academics",
+   "Activities",
+   "Staff service"
+  ]
+ },
+ {
+  "q": "When did Congress create the U.S. flag?",
+  "a": "June 14, 1777",
+  "w": [
+   "July 4, 1776",
+   "June 14, 1812",
+   "July 4, 1960"
+  ]
+ },
+ {
+  "q": "Which holiday is celebrated on June 14?",
+  "a": "Flag Day",
+  "w": [
+   "Independence Day",
+   "Veterans Day",
+   "Memorial Day"
+  ]
+ },
+ {
+  "q": "When was the current 50-star flag introduced?",
+  "a": "July 4, 1960",
+  "w": [
+   "June 14, 1777",
+   "July 4, 1776",
+   "December 7, 1941"
+  ]
+ },
+ {
+  "q": "Who wrote 'The Star Spangled Banner' after the attack on Fort McHenry?",
+  "a": "Francis Scott Key",
+  "w": [
+   "Thomas Jefferson",
+   "Betsy Ross",
+   "Gregory Lee Johnson"
+  ]
+ },
+ {
+  "q": "In Texas v. Johnson, what did the Supreme Court decide?",
+  "a": "Burning the flag as nonviolent protest is protected by the First Amendment",
+  "w": [
+   "Flag burning is illegal everywhere",
+   "States may punish any protest",
+   "The flag has special legal immunity"
+  ]
+ },
+ {
+  "q": "When may the U.S. flag be flown upside down?",
+  "a": "As a sign of distress",
+  "w": [
+   "On national holidays",
+   "During bad weather",
+   "When it is being lowered"
+  ]
+ },
+ {
+  "q": "When is the flag normally flown?",
+  "a": "Sunrise to sunset, or through the night if illuminated",
+  "w": [
+   "Only on holidays",
+   "From 9 a.m. to 5 p.m.",
+   "Only during ceremonies"
+  ]
+ },
+ {
+  "q": "In a group of flags, where does the U.S. flag belong?",
+  "a": "At the center and the highest point",
+  "w": [
+   "On the far left",
+   "At the lowest point",
+   "Beside the state flag"
+  ]
+ },
+ {
+  "q": "What should be done with a tattered or dirty flag?",
+  "a": "Stop flying it and destroy it in a dignified manner, usually by burning",
+  "w": [
+   "Wash it and keep flying it",
+   "Fold it and store it",
+   "Cut it up and reuse the fabric"
+  ]
+ },
+ {
+  "q": "How do you place a flag at half-staff?",
+  "a": "Briskly hoist it to the peak, then lower it ceremoniously",
+  "w": [
+   "Lower it slowly from the start",
+   "Raise it halfway",
+   "Fold it first"
+  ]
+ }
+]
