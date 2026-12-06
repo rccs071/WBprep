@@ -401,14 +401,14 @@ const know=()=>lsGet('wb-know',{});
 function startFlash(list){
   const k=know(),only=lsGet('wb-fonly',false);
   let idx=Array.isArray(list)?list.slice():deck.map((_,i)=>i).filter(i=>inCh(deck[i])&&!(only&&k[deck[i].q]===1));
-  F={pile:shuf(idx),back:false,total:idx.length,ok:0,no:0,missed:{},done:false};drawFlash();
+  F={pile:shuf(idx),back:false,total:idx.length,ok:0,no:0,missed:{},done:false,note:''};drawFlash();
 }
 function markCard(v){
   if(!F.pile.length||!F.back)return;
   const idx=F.pile[0],c=deck[idx],k=know();markStudy();
   if(v===1){k[c.q]=1;F.ok++;F.pile.shift();}
-  else{k[c.q]=0;F.no++;F.missed[idx]=1;F.pile.push(F.pile.shift());}
-  lsSet('wb-know',k);F.back=false;if(!F.pile.length)F.done=true;drawFlash();
+  else{k[c.q]=0;F.no++;F.missed[idx]=1;F.pile.push(F.pile.shift());F.note=F.pile.length===1?'That card stays in the pile until you mark it \u2713.':'Sent to the back of the pile. It comes around again.';}
+  if(v===1)F.note='';lsSet('wb-know',k);F.back=false;if(!F.pile.length)F.done=true;drawFlash();
 }
 function flipCard(){if(!F.pile.length)return;F.back=!F.back;if(F.back)markStudy();drawFlash();}
 function drawFlash(){
@@ -426,7 +426,7 @@ function drawFlash(){
   }
   if(!F.pile.length){el.innerHTML=top+'<div class="box"><p>'+(only?'You know every card here. Nice work. Uncheck "Hide cards I already know" to go through them again.':'No cards in this chapter yet.')+'</p></div>';bind();return;}
   const c=deck[F.pile[0]],k=know(),mk=k[c.q]===1?' <span class="tag">Known</span>':k[c.q]===0?' <span class="tag">Still learning</span>':'';
-  el.innerHTML=top+'<p class="sub">'+F.pile.length+' left in the pile. &#10003; '+F.ok+' &nbsp; &#10007; '+F.no+mk+' <span class="kb">Space flips the card. Then press the right arrow for &#10003; or the left arrow for &#10007;.</span><span class="tc">Tap the card to flip it.</span></p>'+
+  el.innerHTML=top+'<p class="sub"><b>'+F.pile.length+' card'+(F.pile.length===1?'':'s')+' left.</b> The pile only shrinks when you press &#10003;. A card you mark &#10007; stays in the pile. &#10003; '+F.ok+' &nbsp; &#10007; '+F.no+mk+(F.note?'<br><i>'+F.note+'</i>':'')+' <br><span class="kb">Space flips the card. Then press the right arrow for &#10003; or the left arrow for &#10007;.</span><span class="tc">Tap the card to flip it.</span></p>'+
     '<div class="fc'+(F.back?' back':'')+'" id="fcard" tabindex="0" role="button" aria-label="Flip card">'+esc(F.back?c.a:c.q)+'</div>'+
     (F.back?'<div class="fbtns"><button class="b bno" id="fl" aria-label="I do not know this one">&#10007; I don\'t know</button><button class="b bok" id="fk" aria-label="I understand this one">&#10003; I understand</button></div>'
       :'<p class="sub" style="text-align:center">Think of your answer, then flip the card.</p>')+
