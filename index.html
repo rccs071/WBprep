@@ -252,7 +252,7 @@ html[data-theme=eservices] .box{overflow:hidden}
   </div>
   <div class="box" id="instructorAdmin">
     <h2>Staff Access</h2>
-    <p class="sub">Staff access uses the squadron logo Admin password. Open the Statistics tab for the squadron dashboard and cadet reports.</p>
+    <p class="sub">Approved staff can access squadron-wide study reports and staff tools here.</p>
     <div id="instructorAdminContent"></div>
     <div id="instructorDashboardAdmin" style="margin-top:1rem"></div>
   </div>
@@ -925,8 +925,6 @@ function drawStats(){
     '<button class="b" id="statsMissed" '+(p.missed?'':'disabled')+'>Practice missed questions ('+p.missed+')</button><button class="b alt" id="statsFlash">Review flashcards</button><button class="b alt" id="statsLearn">Continue Memorize</button></div>';
   if(admin&&staffSession){
     h+='<div class="box"><div class="row"><div><h2 style="margin:0">Squadron Statistics Dashboard</h2><p class="sub">Staff-only view · includes profiles with study-data sharing enabled</p></div><button class="b alt" id="staffStatsRefresh">Refresh data</button></div><div id="instructorReport"><p class="sub">Loading squadron data…</p></div></div>';
-  }else{
-    h+='<div class="box"><h2>Squadron dashboard</h2><p class="sub">Cadet overview, squadron statistics, and activity monitoring are available to approved staff. Unlock Staff access with the squadron logo at the bottom of the page.</p></div>';
   }
   el.innerHTML=h;
   const missed=$('#statsMissed');if(missed)missed.onclick=()=>{show('quiz');startQuiz('misses');};
@@ -1010,7 +1008,7 @@ function showCadetReport(i,location='stats'){const c=(instructorDashboardData?.c
 function drawInstructorAdmin(){
   const el=$('#instructorAdminContent'),dash=$('#instructorDashboardAdmin');if(!el||!dash)return;
   if(!admin||!staffSession){
-    el.innerHTML='<p class="sub">Unlock Admin with the squadron logo password to access staff tools.</p>';
+    el.innerHTML='<p class="sub">Staff tools are restricted to approved staff.</p>';
     dash.innerHTML='';
     const statsReport=$('#instructorReport');if(statsReport)statsReport.innerHTML='';
     return;
