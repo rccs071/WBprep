@@ -173,6 +173,8 @@ html[data-theme=eservices] .box{overflow:hidden}
     <button data-t="quiz">Practice Test</button>
     <button data-t="learn">Memorize</button>
     <button data-t="book">Read</button>
+    <button data-t="stats">Statistics</button>
+    <button data-t="instructor" id="instructorTab">Instructor</button>
   </nav>
 </header>
 <dialog id="pw">
@@ -217,11 +219,18 @@ html[data-theme=eservices] .box{overflow:hidden}
 <section id="learn"></section>
 <section id="book"></section>
 <section id="settings"></section>
+<section id="stats"></section>
+<section id="instructor"></section>
 <section id="admin">
   <div id="sync"></div>
   <div class="box">
     <div class="row"><h2 style="margin:0">Admin</h2><button class="b alt" id="lock">Lock</button></div>
     <p class="sub">Changes are saved in this browser only. To publish them to every cadet, click Export deck.json and upload that file to the GitHub repo (Add file, then Upload files).</p>
+  </div>
+  <div class="box" id="instructorAdmin">
+    <h2>Instructor access management</h2>
+    <p class="sub">Instructor access is managed through Supabase accounts. The existing admin password only unlocks this local content editor; it does not grant secure instructor privileges.</p>
+    <div id="instructorAdminContent"></div>
   </div>
   <div class="box">
     <h2>Option 1: Type a question</h2>
@@ -268,13 +277,24 @@ const SB_URL='https://fbvwcdhxcicoqgajwivz.supabase.co';
 const SB_KEY='sb_publishable_rMmh3ajvtkb-2cnO3XWTag_QyuxQeHj';
 const SYNC_KEYS=['wb-learn','wb-know','wb-miss','wb-days','wb-last'];
 let cloudReady=false,cloudTimer=null,cloudBusy=false,cloudQueued=false;
+let instructorSession=null,instructorRole=null,instructorRows=[],instructorDashboardData=null;
+const AUTH_STORE='wb-instructor-session';
+function getInstructorSession(){try{return JSON.parse(localStorage.getItem(AUTH_STORE)||'null')}catch(e){return null}}
+function setInstructorSession(v){instructorSession=v;if(v)localStorage.setItem(AUTH_STORE,JSON.stringify(v));else localStorage.removeItem(AUTH_STORE);}
+async function authRequest(path,body){const r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});const t=await r.text();let j={};try{j=t?JSON.parse(t):{}}catch(e){}if(!r.ok)throw new Error(j.msg||j.message||j.error_description||j.error||t||('Authentication error '+r.status));return j;}
+async function instructorRpc(name,args={}){if(!instructorSession?.access_token)throw new Error('Sign in with an instructor account first.');const r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+instructorSession.access_token,'Content-Type':'application/json'},body:JSON.stringify(args)});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){j=t}if(!r.ok)throw new Error((j&& (j.message||j.details||j.hint))||t||('Supabase error '+r.status));return j;}
+async function refreshInstructorRole(){instructorSession=getInstructorSession();instructorRole=null;if(!instructorSession?.access_token)return;try{const r=await instructorRpc('instructor_my_access');instructorRole=Array.isArray(r)?r[0]:r;if(!instructorRole||!instructorRole.approved){setInstructorSession(null);instructorSession=null;instructorRole=null;return;}$('#instructorTab').hidden=false;}catch(e){setInstructorSession(null);instructorSession=null;instructorRole=null;$('#instructorTab').hidden=true;}}
+async function instructorSignIn(email,password){const j=await authRequest('token?grant_type=password',{email,password});setInstructorSession(j);await instructorRpc('instructor_request_access');await refreshInstructorRole();if(!instructorRole)throw new Error('Your access request is now pending. A squadron administrator must approve your account.');drawInstructor();drawInstructorAdmin();}
+async function instructorSignUp(email,password){await authRequest('signup',{email,password});}
+function instructorSignOut(){setInstructorSession(null);instructorSession=null;instructorRole=null;instructorDashboardData=null;$('#instructorTab').hidden=false;show('home');drawInstructorAdmin();}
+
 const syncCode=()=>{try{return localStorage.getItem('wb-sync-code')||''}catch(e){return ''}};
 function cloudSnapshot(){const o={};SYNC_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o[k]=JSON.parse(v)}catch(e){}});return o;}
 async function sbRpc(name,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});const t=await r.text();if(!r.ok)throw new Error(t||('Supabase error '+r.status));if(!t)return null;try{return JSON.parse(t)}catch(e){return t;}}
 function applyCloudProgress(progress){if(!progress||typeof progress!=='object'||Array.isArray(progress))return;SYNC_KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(progress,k)){try{localStorage.setItem(k,JSON.stringify(progress[k]))}catch(e){}}});}
 function scheduleCloudSave(){if(!cloudReady||!syncCode())return;clearTimeout(cloudTimer);cloudTimer=setTimeout(saveCloudProgress,900);}
 async function saveCloudProgress(){if(!cloudReady||!syncCode())return;if(cloudBusy){cloudQueued=true;return;}cloudBusy=true;try{await sbRpc('save_cadet_progress',{p_sync_code:syncCode(),p_progress:cloudSnapshot()});setSyncStatus('Progress synced.');}catch(e){setSyncStatus('Could not sync right now. Your progress is still saved on this device.');}finally{cloudBusy=false;if(cloudQueued){cloudQueued=false;scheduleCloudSave();}}}
-async function connectSyncCode(code){const c=String(code||'').trim().toUpperCase();if(!c)throw new Error('Enter your sync code.');const result=await sbRpc('get_cadet_progress',{p_sync_code:c});const row=Array.isArray(result)?result[0]:result;if(!row||!row.progress)throw new Error('That sync code was not found. Check it and try again.');localStorage.setItem('wb-sync-code',c);applyCloudProgress(row.progress);cloudReady=true;await saveCloudProgress();setSyncStatus('Connected. Your progress is synced on this device.');show('home');}
+async function connectSyncCode(code){const c=String(code||'').trim().toUpperCase();if(!c)throw new Error('Enter your sync code.');const result=await sbRpc('get_cadet_progress',{p_sync_code:c});const row=Array.isArray(result)?result[0]:result;if(!row||!row.progress)throw new Error('That sync code was not found. Check it and try again.');localStorage.setItem('wb-sync-code',c);applyCloudProgress(row.progress);localStorage.setItem('wb-share-instructors',row.share_with_instructors?'true':'false');cloudReady=true;await saveCloudProgress();setSyncStatus('Connected. Your progress is synced on this device.');show('home');}
 async function createSyncProfile(){const first=($('#syncFirst')?.value||'').trim().toUpperCase(),last=($('#syncLast')?.value||'').trim().toUpperCase();if(!/^[A-Z]$/.test(first)||!/^[A-Z]$/.test(last)){setSyncStatus('Enter one letter for each initial.');return;}try{setSyncStatus('Creating your sync profile…');const result=await sbRpc('create_cadet_profile',{p_first_initial:first,p_last_initial:last});const code=typeof result==='string'?result:(Array.isArray(result)?result[0]:result);const sync=typeof code==='string'?code:(code?.create_cadet_profile||code?.sync_code||'');if(!sync)throw new Error('Profile was created, but the code could not be read. Check Supabase function output.');localStorage.setItem('wb-sync-code',sync);cloudReady=true;await saveCloudProgress();drawSettings();setSyncStatus('Your sync code is '+sync+'. Save it somewhere safe so you can use it on another device.');}catch(e){setSyncStatus('Setup failed: '+(e.message||'Unknown error'));}}
 function setSyncStatus(msg){const el=$('#syncStatus');if(el)el.textContent=msg;}
 async function initCloudSync(){const c=syncCode();if(!c)return;try{await connectSyncCode(c);}catch(e){cloudReady=false;console.warn('Cloud sync:',e.message);}}
@@ -303,6 +323,7 @@ async function init(){
   const lb=lsGet('wb-book',null);
   if(Array.isArray(lb)){book=lb;hasLocalBook=true;}else book=bookRemote||[];
   await initCloudSync();
+  await refreshInstructorRole();
   show('home');
 }
 function save(){try{localStorage.setItem('wb-deck',JSON.stringify(deck))}catch(e){}hasLocal=true;drawList();}
@@ -348,7 +369,7 @@ function show(t){
   if(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('#tabs button'))document.activeElement.blur();
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
-  if(t==='flash')startFlash(); if(t==='quiz')startQuiz(); if(t==='learn')startLearn(); if(t==='admin')drawList(); if(t==='book')drawBook(); if(t==='home')drawStreak(); if(t==='settings')drawSettings();
+  if(t==='flash')startFlash(); if(t==='quiz')startQuiz(); if(t==='learn')startLearn(); if(t==='admin')drawList(); if(t==='book')drawBook(); if(t==='home')drawStreak(); if(t==='settings')drawSettings(); if(t==='stats')drawStats(); if(t==='instructor')drawInstructor();
   $('#cog').classList.toggle('on',t==='settings');
 }
 
@@ -386,6 +407,7 @@ function drawList(){
     '<div class="row"><select onchange="setChap('+i+',this.value)" aria-label="Chapter for this question">'+chOptions(true,c.ch)+'</select><button class="b alt" onclick="editIdx='+i+';drawList()" aria-label="Edit question">Edit</button><button class="b alt" onclick="del('+i+')" aria-label="Delete question">Delete</button></div></div>').join('')
     :'<p class="sub">No questions yet. Add some above.</p>';
   drawSync();
+  drawInstructorAdmin();
 }
 function moveProg(o,n){['wb-learn','wb-know','wb-miss'].forEach(k=>{const d=lsGet(k,{});if(d&&d[o]!==undefined){d[n]=d[o];delete d[o];lsSet(k,d);}});}
 function saveEdit(i){
@@ -731,7 +753,9 @@ function applyTheme(){const t=themeNow(),d=THEMES.find(x=>x[0]===t)?t:'cap';docu
 applyTheme();
 function drawSettings(){
   const el=$('#settings'),qn=lsGet('wb-qn',20);
-  let h='<div class="box"><h2>Settings</h2><p class="sub">These are saved on this device only.</p></div>';
+  let h='<div class="box"><h2>Settings</h2><p class="sub">Some preferences are saved on this device. Your study progress syncs when you connect a sync code.</p></div>';
+  const share=localStorage.getItem('wb-share-instructors')==='true';
+  h+='<div class="box"><h2>Progress privacy</h2><label class="field"><input type="checkbox" id="shareInstructorProgress" '+(share?'checked':'')+'> Allow approved squadron instructors to view my study progress</label><p class="sub">Off by default. When enabled, instructors can see your initials, progress, missed-topic counts, study activity, and latest practice-test score. You can turn this off at any time.</p><p class="sub" id="shareStatus">'+(syncCode()?'Your sync profile is connected.':'Connect a sync code before changing sharing.')+'</p></div>';
   if(chapters().length)h+='<div class="box"><h2>Study chapter</h2><p class="sub">Flashcards and Memorize use the chapter you pick. The Practice Test always uses all chapters.</p>'+chapBar()+'</div>';
   {const t=themeNow(),cur=THEMES.find(x=>x[0]===t)||THEMES[0];
    h+='<div class="box"><h2>Look of the site</h2><div class="chips" role="group" aria-label="Look of the site">'+THEMES.map(x=>'<button class="chip'+(x[0]===cur[0]?' on':'')+'" aria-pressed="'+(x[0]===cur[0])+'" onclick="setTheme(\''+x[0]+'\')"><span class="sw" style="background:'+x[3]+'"></span>'+x[1]+'</button>').join('')+'</div><p class="sub">'+cur[2]+' Saved on this device only.</p></div>';}
@@ -743,6 +767,7 @@ function drawSettings(){
   h+='<div class="box"><h2>Your progress</h2><div class="row">'+
     '<button class="b alt" id="r1">Reset Memorize progress</button><button class="b alt" id="r2">Reset flashcard marks</button><button class="b alt" id="r3">Clear my misses list</button><button class="b alt" id="r4">Reset study streak</button></div></div>';
   el.innerHTML=h;
+  const shareBox=$('#shareInstructorProgress');if(shareBox){shareBox.disabled=!syncCode();shareBox.onchange=async()=>{const st=$('#shareStatus');try{st.textContent='Saving privacy setting…';await sbRpc('cadet_set_sharing',{p_sync_code:syncCode(),p_share:shareBox.checked});localStorage.setItem('wb-share-instructors',shareBox.checked?'true':'false');st.textContent=shareBox.checked?'Your progress is shared with approved instructors.':'Your individual progress is private from instructors.';}catch(e){shareBox.checked=!shareBox.checked;st.textContent='Could not save this setting: '+(e.message||'Unknown error');}};}
   const sc=$('#syncCreate');if(sc)sc.onclick=createSyncProfile;
   const si=$('#syncConnect');if(si)si.onclick=async()=>{try{setSyncStatus('Connecting…');await connectSyncCode($('#syncCodeInput').value);}catch(e){setSyncStatus(e.message||'Could not connect.');}};
   $('#sqn').onchange=e=>lsSet('wb-qn',+e.target.value);
@@ -751,6 +776,18 @@ function drawSettings(){
   $('#r3').onclick=()=>wipe(['wb-miss'],'Clear your misses list?');
   $('#r4').onclick=()=>wipe(['wb-days'],'Reset your study streak?');
 }
+
+/* Statistics and squadron instructor dashboards */
+function statData(progress){const p=progress||{},learn=p['wb-learn']||{},know=p['wb-know']||{},miss=p['wb-miss']||{},days=p['wb-days']||[],last=p['wb-last']||null;const total=deck.length;const learned=Object.keys(learn).filter(q=>{const v=learn[q];return Array.isArray(v)&&(v[0]||v[1]);}).length;const known=Object.keys(know).filter(q=>know[q]===1).length;const missed=Object.keys(miss).filter(q=>(miss[q]||0)>0);const topics={};deck.forEach(c=>{const k=c.ch?'Chapter '+c.ch:'Uncategorized';topics[k]??={total:0,known:0,misses:0};topics[k].total++;if(know[c.q]===1)topics[k].known++;topics[k].misses+=Number(miss[c.q]||0);});const weak=Object.entries(topics).sort((a,b)=>b[1].misses-a[1].misses||a[1].known/a[1].total-b[1].known/a[1].total);return {total,learned,known,missed:missed.length,missCount:Object.values(miss).reduce((a,b)=>a+Number(b||0),0),days:Array.isArray(days)?days.length:0,last,topics,weak};}
+function drawStats(){const el=$('#stats');const p=statData(cloudSnapshot()),pct=p.total?Math.round(p.known/p.total*100):0;const cards=[['Questions mastered',p.known+'/'+p.total,pct+'%'],['Memorize progress',p.learned,'questions started'],['Questions to revisit',p.missed,'distinct questions'],['Study days',p.days,'recorded days']];let h='<div class="box"><h2>Your Statistics</h2><p class="sub">Your personal study report, based on progress saved to this device and your connected sync profile.</p></div><div class="tiles">'+cards.map(x=>'<div class="box"><p class="sub">'+x[0]+'</p><div class="score">'+x[1]+'</div><p class="sub">'+x[2]+'</p></div>').join('')+'</div><div class="box"><h2>Overall mastery</h2><div class="bar"><i style="width:'+pct+'%"></i></div><p><b>'+pct+'%</b> of questions marked as known in Flashcards.</p>'+(p.last?'<p>Latest practice test: <b>'+p.last.pct+'%</b> ('+(p.last.n||0)+' questions). Best: <b>'+(p.last.best||p.last.pct)+'%</b>.</p>':'<p class="sub">No completed practice test recorded yet.</p>')+'</div><div class="box"><h2>Topic breakdown</h2>'+(Object.keys(p.topics).length?Object.entries(p.topics).map(([k,v])=>{const n=v.total?Math.round(v.known/v.total*100):0;return '<div class="item"><div style="flex:1"><b>'+esc(k)+'</b><div class="bar"><i style="width:'+n+'%"></i></div><span class="sub">'+v.known+'/'+v.total+' marked known · '+v.misses+' recorded misses</span></div><b>'+n+'%</b></div>';}).join(''):'<p class="sub">No questions are loaded yet.</p>')+'</div><div class="box"><h2>What to study next</h2>'+(p.weak.length?p.weak.slice(0,3).map(([k,v])=>'<p><b>'+esc(k)+'</b> — '+v.misses+' recorded misses, '+(v.total-v.known)+' questions not yet marked known.</p>').join(''):'<p class="sub">Keep practicing. Topic recommendations will appear as you answer questions.</p>')+'<button class="b" id="statsMissed">Practice missed questions</button><button class="b alt" id="statsFlash">Review flashcards</button></div>';
+el.innerHTML=h;$('#statsMissed').onclick=()=>{show('quiz');startQuiz('misses');};$('#statsFlash').onclick=()=>show('flash');}
+function drawInstructor(){const el=$('#instructor');if(!instructorRole){el.innerHTML='<div class="box"><h2>Instructor Dashboard</h2><p class="sub">Sign in with an approved instructor account. Instructor accounts are created by signing up and then approved by a squadron administrator.</p><div id="instructorLogin"></div></div>';drawInstructorLogin($('#instructorLogin'));return;}el.innerHTML='<div class="box"><div class="row"><h2 style="margin:0">Squadron Instructor Dashboard</h2><button class="b alt" id="instRefresh">Refresh</button><button class="b alt" id="instOut">Sign out</button></div><p class="sub">Only cadets who have opted in are included. Last refreshed data is not a live activity feed.</p><div id="instructorReport">Loading squadron data…</div></div>';$('#instRefresh').onclick=loadInstructorDashboard;$('#instOut').onclick=instructorSignOut;loadInstructorDashboard();}
+function drawInstructorLogin(el){if(!el)return;el.innerHTML='<label class="field">Email <input type="text" id="instEmail" autocomplete="email"></label><label class="field">Password <input type="password" id="instPassword" autocomplete="current-password"></label><button class="b" id="instLogin">Sign in</button><button class="b alt" id="instSignup">Request an instructor account</button><p class="sub" id="instMsg"></p>';$('#instLogin').onclick=async()=>{const m=$('#instMsg');try{m.textContent='Signing in…';await instructorSignIn($('#instEmail').value.trim(),$('#instPassword').value);show('instructor');}catch(e){m.textContent=e.message||'Sign-in failed.';}};$('#instSignup').onclick=async()=>{const m=$('#instMsg');try{m.textContent='Submitting account request…';await instructorSignUp($('#instEmail').value.trim(),$('#instPassword').value);m.textContent='Account created. Verify your email if prompted, then ask an administrator to approve this email for instructor access.';}catch(e){m.textContent=e.message||'Could not create account.';}};}
+async function loadInstructorDashboard(){const out=$('#instructorReport');if(!out)return;out.textContent='Loading squadron data…';try{const r=await instructorRpc('instructor_dashboard');instructorDashboardData=Array.isArray(r)?r[0]:r;const cadets=instructorDashboardData?.cadets||[];const stats=cadets.map(c=>statData(c.progress));const avg=stats.length?Math.round(stats.reduce((a,x)=>a+(x.total?x.known/x.total*100:0),0)/stats.length):0;const studyDays=stats.reduce((a,x)=>a+x.days,0);const subjectMap={};stats.forEach(x=>Object.entries(x.topics).forEach(([k,v])=>{subjectMap[k]??=0;subjectMap[k]+=v.misses;}));const subjects=Object.entries(subjectMap).map(([subject,misses])=>({subject,misses})).sort((a,b)=>b.misses-a.misses);out.innerHTML='<div class="tiles"><div class="box"><p class="sub">Participating cadets</p><div class="score">'+cadets.length+'</div></div><div class="box"><p class="sub">Average mastery</p><div class="score">'+avg+'%</div></div><div class="box"><p class="sub">Total study days recorded</p><div class="score">'+studyDays+'</div></div></div><div class="box"><h2>Cadet list</h2>'+(cadets.length?cadets.map((c,i)=>{const st=statData(c.progress);const pc=st.total?Math.round(st.known/st.total*100):0;return '<div class="item"><div><b>'+esc(c.first_initial)+'. '+esc(c.last_initial)+'.</b><div class="sub">'+pc+'% mastery · '+st.missed+' topics/questions to revisit · '+st.days+' study days</div></div><button class="b alt" onclick="showCadetReport('+i+')">View report</button></div>';}).join(''):'<p class="sub">No cadets have opted in yet.</p>')+'</div><div class="box"><h2>Squadron subject analysis</h2>'+(subjects.length?subjects.map(x=>'<div class="item"><b>'+esc(x.subject)+'</b><span>'+x.misses+' recorded misses</span></div>').join(''):'<p class="sub">Not enough shared data yet.</p>')+'</div><div class="box" id="cadetDetail"><p class="sub">Select a cadet to view an individual report.</p></div>'; }catch(e){out.innerHTML='<p class="badtxt">Could not load instructor data: '+esc(e.message||'Unknown error')+'</p>'+(e.message&&e.message.includes('approved')?'<p class="sub">Your account may still be awaiting administrator approval.</p>':'');}}
+function showCadetReport(i){const c=(instructorDashboardData?.cadets||[])[i];if(!c)return;const st=statData(c.progress),pc=st.total?Math.round(st.known/st.total*100):0;$('#cadetDetail').innerHTML='<h2>Individual cadet report</h2><p><b>'+esc(c.first_initial)+'. '+esc(c.last_initial)+'.</b></p><p>Mastery: <b>'+pc+'%</b> · Questions marked known: '+st.known+'/'+st.total+' · Recorded misses: '+st.missCount+' · Study days: '+st.days+'</p>'+(st.last?'<p>Latest test: '+st.last.pct+'% · Best: '+(st.last.best||st.last.pct)+'%</p>':'<p class="sub">No practice-test score recorded.</p>')+Object.entries(st.topics).map(([k,v])=>'<div class="item"><b>'+esc(k)+'</b><span>'+v.known+'/'+v.total+' known · '+v.misses+' misses</span></div>').join('');}
+function drawInstructorAdmin(){const el=$('#instructorAdminContent');if(!el)return;if(!instructorRole||instructorRole.role!=='admin'){el.innerHTML='<p class="sub">Administrator account required to approve instructor requests or change roles.</p><div id="instructorAdminLogin"></div>';drawInstructorLogin($('#instructorAdminLogin'));return;}el.innerHTML='<p class="sub">Signed in as '+esc(instructorRole.email||'administrator')+'. Accounts must first sign up on the Instructor page. Approve only verified squadron staff.</p><button class="b" id="loadAccess">Load instructor accounts</button><div id="accessList"></div>';$('#loadAccess').onclick=loadInstructorAccess;loadInstructorAccess();}
+async function loadInstructorAccess(){const el=$('#accessList');if(!el)return;el.textContent='Loading accounts…';try{const rows=await instructorRpc('instructor_list_access');instructorRows=Array.isArray(rows)?rows:[];el.innerHTML=instructorRows.length?instructorRows.map((r,i)=>'<div class="item"><div><b>'+esc(r.email)+'</b><div class="sub">'+esc(r.role)+' · '+(r.approved?'Approved':'Pending / disabled')+'</div></div><div class="row"><select id="accessRole'+i+'"><option value="instructor"'+(r.role==='instructor'?' selected':'')+'>Instructor</option><option value="admin"'+(r.role==='admin'?' selected':'')+'>Administrator</option></select><button class="b alt" onclick="saveInstructorAccess('+i+',true)">Save / approve</button><button class="b alt" onclick="saveInstructorAccess('+i+',false)">Revoke</button></div></div>').join(''):'<p class="sub">No instructor accounts have been approved yet. New sign-ups appear here after the user has confirmed their email.</p>'; }catch(e){el.innerHTML='<p class="badtxt">'+esc(e.message||'Could not load accounts.')+'</p>';}}
+async function saveInstructorAccess(i,approve){const r=instructorRows[i];if(!r)return;try{const role=$('#accessRole'+i)?.value||'instructor';await instructorRpc('instructor_set_access',{p_email:r.email,p_role:role,p_approved:approve});await loadInstructorAccess();}catch(e){alert(e.message||'Could not update access.');}}
 
 /* keyboard: 1-4 answer, arrow or Enter for next (Quiz and Memorize) */
 document.addEventListener('keydown',e=>{
