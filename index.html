@@ -152,6 +152,10 @@ mark{background:var(--mk);color:#14213d;border-radius:3px;padding:0 .1rem}
 .bok{background:var(--ok);color:var(--onb);border-color:var(--ok)}
 .bno{background:var(--bad);color:var(--onb);border-color:var(--bad)}
 @media(max-width:700px){.facts div{grid-template-columns:1fr;gap:.1rem}}
+.audio-player{display:grid;gap:.65rem;width:100%;padding:.85rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.audio-player audio{display:none}.audio-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.audio-controls{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}.audio-controls button{margin:0}.audio-progress{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem;font-variant-numeric:tabular-nums}.audio-progress input{width:100%;margin:0}.audio-speed{min-width:5rem;padding:.45rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+.activity-row{display:flex;justify-content:space-between;gap:.7rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--line)}
+
 html[data-theme=eservices] .box>h2:first-child{margin:-1rem -1rem .8rem;padding:.55rem 1rem;background:#0a1a2e;color:#fff;font-size:1rem;border-radius:7px 7px 0 0}
 html[data-theme=eservices] .box{overflow:hidden}
 .two{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
@@ -239,8 +243,8 @@ html[data-theme=eservices] .box{overflow:hidden}
     <p class="sub">Changes are saved in this browser only. To publish them to every cadet, click Export deck.json and upload that file to the GitHub repo (Add file, then Upload files).</p>
   </div>
   <div class="box" id="instructorAdmin">
-    <h2>Squadron Staff Dashboard</h2>
-    <p class="sub">Staff access uses the same password as the squadron logo Admin sign-in. Only cadets who explicitly opt in are included in individual reports.</p>
+    <h2>Staff Access</h2>
+    <p class="sub">Staff access uses the squadron logo Admin password. Open the Statistics tab for the squadron dashboard and cadet reports.</p>
     <div id="instructorAdminContent"></div>
     <div id="instructorDashboardAdmin" style="margin-top:1rem"></div>
   </div>
@@ -282,12 +286,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 let deck=[],admin=false,pend=[];
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){};if(['wb-learn','wb-know','wb-miss','wb-days','wb-last'].includes(k))scheduleCloudSave();};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){};if(['wb-learn','wb-know','wb-miss','wb-days','wb-last','wb-activity'].includes(k))scheduleCloudSave();};
 
 /* Supabase progress sync. The publishable key is designed to be used in browser code. */
 const SB_URL='https://fbvwcdhxcicoqgajwivz.supabase.co';
 const SB_KEY='sb_publishable_rMmh3ajvtkb-2cnO3XWTag_QyuxQeHj';
-const SYNC_KEYS=['wb-learn','wb-know','wb-miss','wb-days','wb-last'];
+const SYNC_KEYS=['wb-learn','wb-know','wb-miss','wb-days','wb-last','wb-activity'];
 let cloudReady=false,cloudTimer=null,cloudBusy=false,cloudQueued=false;
 let staffSession=localStorage.getItem('wb-staff-session')||'',instructorDashboardData=null;
 const STAFF_FUNCTION_URL=SB_URL+'/functions/v1/staff-access';
@@ -388,7 +392,7 @@ function drawSync(){
 
 /* study streak and missed-question tracking (saved in this browser) */
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function markStudy(){const t=dkey(new Date()),d=lsGet('wb-days',[]);if(!d.includes(t)){d.push(t);lsSet('wb-days',d.slice(-400));}drawStreak();}
+function markStudy(){const t=dkey(new Date()),d=lsGet('wb-days',[]);if(!d.includes(t)){d.push(t);lsSet('wb-days',d.slice(-400));}lsSet('wb-activity',Date.now());drawStreak();}
 function streakInfo(){
   const d=new Set(lsGet('wb-days',[])),x=new Date(),today=d.has(dkey(x));
   if(!today)x.setDate(x.getDate()-1);
@@ -842,17 +846,28 @@ function drawSettings(){
 
 /* Statistics and squadron instructor dashboards */
 function statData(progress){const p=progress||{},learn=p['wb-learn']||{},know=p['wb-know']||{},miss=p['wb-miss']||{},days=p['wb-days']||[],last=p['wb-last']||null;const total=deck.length;const learned=Object.keys(learn).filter(q=>{const v=learn[q];return Array.isArray(v)&&(v[0]||v[1]);}).length;const known=Object.keys(know).filter(q=>know[q]===1).length;const missed=Object.keys(miss).filter(q=>(miss[q]||0)>0);const topics={};deck.forEach(c=>{const k=c.ch?'Chapter '+c.ch:'Uncategorized';topics[k]??={total:0,known:0,misses:0};topics[k].total++;if(know[c.q]===1)topics[k].known++;topics[k].misses+=Number(miss[c.q]||0);});const weak=Object.entries(topics).sort((a,b)=>b[1].misses-a[1].misses||a[1].known/a[1].total-b[1].known/a[1].total);return {total,learned,known,missed:missed.length,missCount:Object.values(miss).reduce((a,b)=>a+Number(b||0),0),days:Array.isArray(days)?days.length:0,last,topics,weak};}
-function drawStats(){const el=$('#stats');const p=statData(cloudSnapshot()),pct=p.total?Math.round(p.known/p.total*100):0;const cards=[['Questions mastered',p.known+'/'+p.total,pct+'%'],['Memorize progress',p.learned,'questions started'],['Questions to revisit',p.missed,'distinct questions'],['Study days',p.days,'recorded days']];let h='<div class="box"><h2>Your Statistics</h2><p class="sub">Your personal study report, based on progress saved to this device and your connected sync profile.</p></div><div class="tiles">'+cards.map(x=>'<div class="box"><p class="sub">'+x[0]+'</p><div class="score">'+x[1]+'</div><p class="sub">'+x[2]+'</p></div>').join('')+'</div><div class="box"><h2>Overall mastery</h2><div class="bar"><i style="width:'+pct+'%"></i></div><p><b>'+pct+'%</b> of questions marked as known in Flashcards.</p>'+(p.last?'<p>Latest practice test: <b>'+p.last.pct+'%</b> ('+(p.last.n||0)+' questions). Best: <b>'+(p.last.best||p.last.pct)+'%</b>.</p>':'<p class="sub">No completed practice test recorded yet.</p>')+'</div><div class="box"><h2>Topic breakdown</h2>'+(Object.keys(p.topics).length?Object.entries(p.topics).map(([k,v])=>{const n=v.total?Math.round(v.known/v.total*100):0;return '<div class="item"><div style="flex:1"><b>'+esc(k)+'</b><div class="bar"><i style="width:'+n+'%"></i></div><span class="sub">'+v.known+'/'+v.total+' marked known · '+v.misses+' recorded misses</span></div><b>'+n+'%</b></div>';}).join(''):'<p class="sub">No questions are loaded yet.</p>')+'</div><div class="box"><h2>What to study next</h2>'+(p.weak.length?p.weak.slice(0,3).map(([k,v])=>'<p><b>'+esc(k)+'</b> — '+v.misses+' recorded misses, '+(v.total-v.known)+' questions not yet marked known.</p>').join(''):'<p class="sub">Keep practicing. Topic recommendations will appear as you answer questions.</p>')+'<button class="b" id="statsMissed">Practice missed questions</button><button class="b alt" id="statsFlash">Review flashcards</button></div>';
-el.innerHTML=h;$('#statsMissed').onclick=()=>{show('quiz');startQuiz('misses');};$('#statsFlash').onclick=()=>show('flash');}
+function drawStats(){
+  const el=$('#stats'),p=statData(cloudSnapshot()),pct=p.total?Math.round(p.known/p.total*100):0;
+  const cards=[['Questions mastered',p.known+'/'+p.total,pct+'%'],['Memorize progress',p.learned,'questions started'],['Questions to revisit',p.missed,'distinct questions'],['Study days',p.days,'recorded days']];
+  let h='<div class="box"><h2>Personal Progress Dashboard</h2><p class="sub">Your personal study report, saved to this device and your connected sync profile.</p></div><div class="tiles">'+cards.map(x=>'<div class="box"><p class="sub">'+x[0]+'</p><div class="score">'+x[1]+'</div><p class="sub">'+x[2]+'</p></div>').join('')+'</div><div class="box"><h2>Overall mastery</h2><div class="bar"><i style="width:'+pct+'%"></i></div><p><b>'+pct+'%</b> of questions marked as known in Flashcards.</p>'+(p.last?'<p>Latest practice test: <b>'+p.last.pct+'%</b> ('+(p.last.n||0)+' questions). Best: <b>'+(p.last.best||p.last.pct)+'%</b>.</p>':'<p class="sub">No completed practice test recorded yet.</p>')+'</div><div class="box"><h2>Topic breakdown</h2>'+(Object.keys(p.topics).length?Object.entries(p.topics).map(([k,v])=>{const n=v.total?Math.round(v.known/v.total*100):0;return '<div class="item"><div style="flex:1"><b>'+esc(k)+'</b><div class="bar"><i style="width:'+n+'%"></i></div><span class="sub">'+v.known+'/'+v.total+' marked known · '+v.misses+' recorded misses</span></div><b>'+n+'%</b></div>';}).join(''):'<p class="sub">No questions are loaded yet.</p>')+'</div><div class="box"><h2>What to study next</h2>'+(p.weak.length?p.weak.slice(0,3).map(([k,v])=>'<p><b>'+esc(k)+'</b> — '+v.misses+' recorded misses, '+(v.total-v.known)+' questions not yet marked known.</p>').join(''):'<p class="sub">Keep practicing. Topic recommendations will appear as you answer questions.</p>')+'<button class="b" id="statsMissed">Practice missed questions</button><button class="b alt" id="statsFlash">Review flashcards</button></div>';
+  if(admin&&staffSession)h+='<div class="box"><div class="row"><div><h2 style="margin:0">Squadron Statistics Dashboard</h2><p class="sub">Staff view · only cadets who opted in are included</p></div><button class="b alt" id="staffStatsRefresh">Refresh</button></div><div id="instructorReport"><p class="sub">Loading squadron data…</p></div></div>';
+  el.innerHTML=h;$('#statsMissed').onclick=()=>{show('quiz');startQuiz('misses');};$('#statsFlash').onclick=()=>show('flash');
+  const refresh=$('#staffStatsRefresh');if(refresh){refresh.onclick=loadInstructorDashboard;loadInstructorDashboard();}
+}
 async function loadInstructorDashboard(){
   const out=$('#instructorReport');if(!out)return;out.textContent='Loading squadron data…';
   try{
     const r=await staffApi('dashboard');instructorDashboardData=r;const cadets=instructorDashboardData?.cadets||[];
     const stats=cadets.map(c=>statData(c.progress));const avg=stats.length?Math.round(stats.reduce((a,x)=>a+(x.total?x.known/x.total*100:0),0)/stats.length):0;
-    const studyDays=stats.reduce((a,x)=>a+x.days,0);const subjectMap={};
-    stats.forEach(x=>Object.entries(x.topics).forEach(([k,v])=>{subjectMap[k]??=0;subjectMap[k]+=v.misses;}));
+    const studyDays=stats.reduce((a,x)=>a+x.days,0),subjectMap={};let active7=0,withActivity=0,totalMisses=0;
+    const now=Date.now(),week=7*24*60*60*1000;
+    stats.forEach((x,i)=>{Object.entries(x.topics).forEach(([k,v])=>{subjectMap[k]??=0;subjectMap[k]+=v.misses;});totalMisses+=x.missCount;const raw=Number(cadets[i].progress?.['wb-activity']||0);if(raw){withActivity++;if(now-raw<=week)active7++;}});
     const subjects=Object.entries(subjectMap).map(([subject,misses])=>({subject,misses})).sort((a,b)=>b.misses-a.misses);
-    out.innerHTML='<div class="tiles"><div class="box"><p class="sub">Cadets sharing progress</p><div class="score">'+cadets.length+'</div></div><div class="box"><p class="sub">Average mastery</p><div class="score">'+avg+'%</div></div><div class="box"><p class="sub">Total study days recorded</p><div class="score">'+studyDays+'</div></div></div><div class="box"><h2>Cadet list</h2>'+(cadets.length?cadets.map((c,i)=>{const st=statData(c.progress);const pc=st.total?Math.round(st.known/st.total*100):0;return '<div class="item"><div><b>'+esc(c.first_initial)+'. '+esc(c.last_name||c.last_initial)+ '</b><div class="sub">CAPID: '+esc(c.capid||'Not entered')+' · '+pc+'% mastery · '+st.missed+' topics/questions to revisit · '+st.days+' study days</div></div><div class="row"><button class="b alt" onclick="showCadetReport('+i+')">View report</button><button class="b danger" onclick="deleteCadet('+i+')">Delete</button></div></div>';}).join(''):'<p class="sub">No cadets have opted in yet.</p>')+'</div><div class="box"><h2>Squadron subject analysis</h2>'+(subjects.length?subjects.map(x=>'<div class="item"><b>'+esc(x.subject)+'</b><span>'+x.misses+' recorded misses</span></div>').join(''):'<p class="sub">Not enough shared data yet.</p>')+'</div><div class="box" id="cadetDetail"><p class="sub">Select a cadet to view an individual report.</p></div>';
+    const recent=cadets.map((c,i)=>{const raw=Number(c.progress?.['wb-activity']||0);const days=c.progress?.['wb-days']||[];const fallback=Array.isArray(days)&&days.length?days.slice().sort().at(-1):'';return {c,i,raw,when:raw?new Date(raw).toLocaleString():fallback||'No activity recorded'};}).sort((a,b)=>b.raw-a.raw);
+    out.innerHTML='<div class="tiles"><div class="box"><p class="sub">Cadets sharing progress</p><div class="score">'+cadets.length+'</div></div><div class="box"><p class="sub">Average mastery</p><div class="score">'+avg+'%</div></div><div class="box"><p class="sub">Study days recorded</p><div class="score">'+studyDays+'</div></div><div class="box"><p class="sub">Active in last 7 days</p><div class="score">'+active7+'</div><p class="sub">of '+cadets.length+' cadets</p></div></div>'+
+    '<div class="box"><h2>Cadet overview</h2>'+(cadets.length?cadets.map((c,i)=>{const st=stats[i],pc=st.total?Math.round(st.known/st.total*100):0;return '<div class="item"><div style="flex:1"><b>'+esc(c.first_initial)+'. '+esc(c.last_name||c.last_initial)+'</b><div class="sub">CAPID: '+esc(c.capid||'Not entered')+' · '+pc+'% mastery · '+st.missed+' questions to revisit · '+st.days+' study days</div><div class="bar"><i style="width:'+pc+'%"></i></div></div><div class="row"><button class="b alt" onclick="showCadetReport('+i+')">View report</button><button class="b danger" onclick="deleteCadet('+i+')">Delete</button></div></div>';}).join(''):'<p class="sub">No cadets have opted in yet.</p>')+'</div>'+
+    '<div class="box"><h2>Squadron statistics</h2><p>Average mastery: <b>'+avg+'%</b> · Total recorded missed-question events: <b>'+totalMisses+'</b> · Combined study days: <b>'+studyDays+'</b></p><h3>Topics needing the most attention</h3>'+(subjects.length?subjects.slice(0,6).map(x=>'<div class="activity-row"><b>'+esc(x.subject)+'</b><span>'+x.misses+' misses</span></div>').join(''):'<p class="sub">Not enough shared data yet.</p>')+'</div>'+
+    '<div class="box"><h2>Activity monitoring</h2><p class="sub">Most recent study activity reported by each cadet. New activity timestamps are synced automatically; older profiles may only have study-day records.</p><p><b>'+active7+'</b> cadets active in the last 7 days · <b>'+withActivity+'</b> with timestamp tracking available.</p>'+(recent.length?recent.map(x=>'<div class="activity-row"><div><b>'+esc(x.c.first_initial)+'. '+esc(x.c.last_name||x.c.last_initial)+'</b><div class="sub">'+x.when+'</div></div><span>'+stats[x.i].days+' study days</span></div>').join(''):'<p class="sub">No activity to display yet.</p>')+'</div><div class="box" id="cadetDetail"><p class="sub">Select a cadet to view an individual report.</p></div>';
   }catch(e){out.innerHTML='<p class="badtxt">Could not load squadron data: '+esc(e.message||'Unknown error')+'</p><p class="sub">If this is the first setup, deploy the staff-access Edge Function and run its SQL setup script.</p>';}
 }
 async function deleteCadet(i){
@@ -877,10 +892,9 @@ async function deleteCadet(i){
 function showCadetReport(i){const c=(instructorDashboardData?.cadets||[])[i];if(!c)return;const st=statData(c.progress),pc=st.total?Math.round(st.known/st.total*100):0;$('#cadetDetail').innerHTML='<h2>Individual cadet report</h2><p><b>'+esc(c.first_initial)+'. '+esc(c.last_name||c.last_initial)+'</b></p><p>CAPID: <b>'+esc(c.capid||'Not entered')+'</b></p><p>Mastery: <b>'+pc+'%</b> · Questions marked known: '+st.known+'/'+st.total+' · Recorded misses: '+st.missCount+' · Study days: '+st.days+'</p>'+(st.last?'<p>Latest test: '+st.last.pct+'% · Best: '+(st.last.best||st.last.pct)+'%</p>':'<p class="sub">No practice-test score recorded.</p>')+Object.entries(st.topics).map(([k,v])=>'<div class="item"><b>'+esc(k)+'</b><span>'+v.known+'/'+v.total+' known · '+v.misses+' misses</span></div>').join('');}
 function drawInstructorAdmin(){
   const el=$('#instructorAdminContent'),dash=$('#instructorDashboardAdmin');if(!el)return;
-  if(!admin||!staffSession){el.innerHTML='<p class="sub">Unlock Admin with the squadron logo password to view staff reports.</p>';if(dash)dash.innerHTML='';return;}
-  el.innerHTML='<div class="row"><p class="sub">Staff session active · All staff have the same permissions.</p><button class="b alt" id="instRefresh">Refresh dashboard</button></div>';
-  if(dash)dash.innerHTML='<div class="box"><h2>Squadron Dashboard</h2><p class="sub">Only cadets who have opted in are included. Cadets can turn sharing off at any time in Settings.</p><div id="instructorReport">Loading squadron data…</div></div>';
-  $('#instRefresh').onclick=loadInstructorDashboard;loadInstructorDashboard();
+  if(!admin||!staffSession){el.innerHTML='<p class="sub">Unlock Admin with the squadron logo password to access staff tools.</p>';if(dash)dash.innerHTML='';return;}
+  el.innerHTML='<p class="sub">Staff dashboard moved to the Statistics tab. Open Statistics while Staff access is unlocked to view cadet overview, squadron statistics, and activity monitoring.</p>';
+  if(dash)dash.innerHTML='';
 }
 
 
@@ -947,11 +961,11 @@ async function drawBook(){
   else h+='<div class="box"><h2>The book</h2>'+shown.map(i=>{const b=book[i];return '<div class="item"><div><b>'+esc(b.title)+'</b>'+(admin&&isTxt(b.file)?'<div class="sub">Search text. Cadets cannot see this file, it is only searched.</div>':'')+(admin&&!pub(b.file)?'<div class="sub">Not published yet. Only you can see this one.</div>':'')+'</div><div class="row">'+
     (['txt','md'].includes(bookExt(b.file))?'<button class="b" onclick="readText('+i+')">Read</button>':'<a class="b" href="'+esc(bookUrls[i])+(b.page?'#page='+b.page:'')+'" target="_blank" rel="noopener">Open</a>')+
     (admin?'<button class="tiny" onclick="bkMove('+i+',-1)">Up</button><button class="tiny" onclick="bkMove('+i+',1)">Down</button><button class="tiny" onclick="bkDel('+i+')">Remove</button>':'')+'</div></div>';}).join('')+'</div>';
-  h+='<div class="box"><h2>Audiobook</h2><p class="sub">Listen to Learn to Lead, Volume 1, chapters 1–3. Use the player controls to play, pause, or adjust the volume.</p>'+[
-    ['Chapter 1','Learn To Lead Chapter 1.mp3'],
-    ['Chapter 2','Learn To Lead Chapter 2.mp3'],
-    ['Chapter 3','Learn To Lead Chapter 3.mp3']
-  ].map(a=>'<div class="item"><div><b>'+a[0]+'</b></div><audio controls preload="metadata" style="display:block;width:100%;max-width:100%;margin-top:.5rem"><source src="'+a[1]+'" type="audio/mpeg">Your browser does not support audio playback.</audio></div>').join('')+'</div>';
+  h+='<div class="box"><h2>Audiobook</h2><p class="sub">Learn to Lead, Volume 1 · Chapters 1–3. Playback position is saved on this device, so you can pick up where you left off.</p>'+[
+    ['Chapter 1','Learn To Lead Chapter 1.mp3','wb-audio-ch1'],
+    ['Chapter 2','Learn To Lead Chapter 2.mp3','wb-audio-ch2'],
+    ['Chapter 3','Learn To Lead Chapter 3.mp3','wb-audio-ch3']
+  ].map(a=>'<div class="audio-player" data-audio-card="'+a[2]+'"><div class="audio-top"><b>'+a[0]+'</b><span class="sub" data-audio-status>Ready to listen</span></div><audio preload="metadata" id="'+a[2]+'"><source src="'+a[1]+'" type="audio/mpeg">Your browser does not support audio playback.</audio><div class="audio-progress"><span data-current>0:00</span><input type="range" min="0" max="100" value="0" step="0.1" aria-label="'+a[0]+' playback position" data-seek><span data-duration>--:--</span></div><div class="audio-controls"><button class="b" data-play>Play</button><button class="b alt" data-back>−15s</button><button class="b alt" data-forward>+15s</button><label class="sub">Speed <select class="audio-speed" data-speed aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label></div></div>').join('')+'</div>';
   if(admin){
     const diff=hasLocalBook&&JSON.stringify(book)!==JSON.stringify(bookRemote||[]);
     h+='<div class="box"><h2>Add files (admin)</h2><p class="sub">Choose PDF, text, Word or image files. Add the book as a PDF for cadets to open, and add .txt versions of the chapters so search can look through them. Cadets see only the PDF files. The .txt files are used only for searching.</p>'+
@@ -962,6 +976,21 @@ async function drawBook(){
       (diff?'<p class="sub"><b>Your list differs from the published book.json.</b> Cadets only see what is published.</p>':'')+'</div>';
   }
   el.innerHTML=h;
+  document.querySelectorAll('[data-audio-card]').forEach(card=>{
+    const audio=card.querySelector('audio'),play=card.querySelector('[data-play]'),seek=card.querySelector('[data-seek]'),speed=card.querySelector('[data-speed]'),current=card.querySelector('[data-current]'),duration=card.querySelector('[data-duration]'),status=card.querySelector('[data-audio-status]');
+    const fmt=t=>{if(!Number.isFinite(t))return '--:--';const m=Math.floor(t/60),sec=Math.floor(t%60);return m+':'+String(sec).padStart(2,'0');};
+    const saved=lsGet('wb-audio-progress',{}),key=audio.id;
+    audio.addEventListener('loadedmetadata',()=>{duration.textContent=fmt(audio.duration);const pos=Number(saved[key]||0);if(pos>0&&pos<audio.duration-2)audio.currentTime=pos;});
+    audio.addEventListener('timeupdate',()=>{current.textContent=fmt(audio.currentTime);if(Number.isFinite(audio.duration)&&audio.duration>0)seek.value=audio.currentTime/audio.duration*100;const all=lsGet('wb-audio-progress',{});all[key]=audio.currentTime;lsSet('wb-audio-progress',all);});
+    audio.addEventListener('play',()=>{document.querySelectorAll('.audio-player audio').forEach(other=>{if(other!==audio)other.pause();});play.textContent='Pause';status.textContent='Playing';});
+    audio.addEventListener('pause',()=>{play.textContent='Play';if(!audio.ended)status.textContent='Paused';});
+    audio.addEventListener('ended',()=>{play.textContent='Play';status.textContent='Finished';});
+    play.onclick=()=>audio.paused?audio.play().catch(()=>status.textContent='Could not play this file'):audio.pause();
+    card.querySelector('[data-back]').onclick=()=>{audio.currentTime=Math.max(0,audio.currentTime-15);};
+    card.querySelector('[data-forward]').onclick=()=>{audio.currentTime=Math.min(audio.duration||audio.currentTime+15,audio.currentTime+15);};
+    seek.oninput=()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=audio.duration*Number(seek.value)/100;};
+    speed.onchange=()=>{audio.playbackRate=Number(speed.value);};
+  });
   {const sb=$('#srch');let tm;sb.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>doSearch(sb.value),250);};}
   if(admin){
     $('#badd').onclick=async()=>{
