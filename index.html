@@ -182,6 +182,17 @@ html[data-theme=eservices] .box{overflow:hidden}
   <p class="badtxt" id="pwe"></p>
   <button class="b" id="pwok">Unlock</button><button class="b alt" id="pwx">Cancel</button>
 </dialog>
+<dialog id="cadetWelcome" aria-labelledby="cadetWelcomeTitle">
+  <h2 id="cadetWelcomeTitle">Welcome to Wright Brothers Prep</h2>
+  <p>Before continuing, enter your initials and allow your study progress to be shared with approved squadron staff. Staff will see your initials and study progress, not your full name.</p>
+  <div class="row">
+    <label class="field">First initial <input id="welcomeFirst" maxlength="1" autocomplete="given-name" autocapitalize="characters" aria-label="First initial"></label>
+    <label class="field">Last initial <input id="welcomeLast" maxlength="1" autocomplete="family-name" autocapitalize="characters" aria-label="Last initial"></label>
+  </div>
+  <p class="sub">Sharing includes study progress, missed questions/topics, study activity, and practice-test results. You must agree to sharing to use this study site.</p>
+  <p class="badtxt" id="welcomeError" role="alert"></p>
+  <button class="b" id="welcomeContinue">Allow Study Data Sharing &amp; Continue</button>
+</dialog>
 <main>
 
 <section id="home" class="on">
@@ -295,6 +306,39 @@ function scheduleCloudSave(){if(!cloudReady||!syncCode())return;clearTimeout(clo
 async function saveCloudProgress(){if(!cloudReady||!syncCode())return;if(cloudBusy){cloudQueued=true;return;}cloudBusy=true;try{await sbRpc('save_cadet_progress',{p_sync_code:syncCode(),p_progress:cloudSnapshot()});setSyncStatus('Progress synced.');}catch(e){setSyncStatus('Could not sync right now. Your progress is still saved on this device.');}finally{cloudBusy=false;if(cloudQueued){cloudQueued=false;scheduleCloudSave();}}}
 async function connectSyncCode(code){const c=String(code||'').trim().toUpperCase();if(!c)throw new Error('Enter your sync code.');const result=await sbRpc('get_cadet_progress',{p_sync_code:c});const row=Array.isArray(result)?result[0]:result;if(!row||!row.progress)throw new Error('That sync code was not found. Check it and try again.');localStorage.setItem('wb-sync-code',c);applyCloudProgress(row.progress);localStorage.setItem('wb-share-instructors',row.share_with_instructors?'true':'false');cloudReady=true;await saveCloudProgress();setSyncStatus('Connected. Your progress is synced on this device.');show('home');}
 async function createSyncProfile(){const first=($('#syncFirst')?.value||'').trim().toUpperCase(),last=($('#syncLast')?.value||'').trim().toUpperCase();if(!/^[A-Z]$/.test(first)||!/^[A-Z]$/.test(last)){setSyncStatus('Enter one letter for each initial.');return;}try{setSyncStatus('Creating your sync profile…');const result=await sbRpc('create_cadet_profile',{p_first_initial:first,p_last_initial:last});const code=typeof result==='string'?result:(Array.isArray(result)?result[0]:result);const sync=typeof code==='string'?code:(code?.create_cadet_profile||code?.sync_code||'');if(!sync)throw new Error('Profile was created, but the code could not be read. Check Supabase function output.');localStorage.setItem('wb-sync-code',sync);cloudReady=true;await saveCloudProgress();drawSettings();setSyncStatus('Your sync code is '+sync+'. Save it somewhere safe so you can use it on another device.');}catch(e){setSyncStatus('Setup failed: '+(e.message||'Unknown error'));}}
+async function completeCadetWelcome(){
+  const first=($('#welcomeFirst').value||'').trim().toUpperCase();
+  const last=($('#welcomeLast').value||'').trim().toUpperCase();
+  const err=$('#welcomeError'),btn=$('#welcomeContinue');
+  if(!/^[A-Z]$/.test(first)||!/^[A-Z]$/.test(last)){err.textContent='Enter one letter for each initial.';return;}
+  btn.disabled=true;err.textContent='Setting up your shared study profile…';
+  try{
+    let code=syncCode();
+    if(code){
+      const result=await sbRpc('get_cadet_progress',{p_sync_code:code});
+      const row=Array.isArray(result)?result[0]:result;
+      if(!row)throw new Error('Your saved sync profile could not be found. Check your connection or use your sync code in Settings.');
+      if(String(row.first_initial||'').toUpperCase()!==first||String(row.last_initial||'').toUpperCase()!==last){
+        throw new Error('Those initials do not match the sync profile already saved on this device. Please enter the initials for that profile.');
+      }
+    }else{
+      const result=await sbRpc('create_cadet_profile',{p_first_initial:first,p_last_initial:last});
+      const value=typeof result==='string'?result:(Array.isArray(result)?result[0]:result);
+      code=typeof value==='string'?value:(value?.create_cadet_profile||value?.sync_code||'');
+      if(!code)throw new Error('The study profile was created, but its sync code could not be read. Please try again.');
+      localStorage.setItem('wb-sync-code',code);
+    }
+    await sbRpc('cadet_set_sharing',{p_sync_code:code,p_share:true});
+    localStorage.setItem('wb-share-instructors','true');
+    localStorage.setItem('wb-cadet-onboarding-complete','true');
+    cloudReady=true;
+    await saveCloudProgress();
+    $('#cadetWelcome').close();
+    show('home');
+  }catch(e){err.textContent=e.message||'Could not finish setup. Check your internet connection and try again.';}
+  finally{btn.disabled=false;}
+}
+
 function setSyncStatus(msg){const el=$('#syncStatus');if(el)el.textContent=msg;}
 async function initCloudSync(){const c=syncCode();if(!c)return;try{await connectSyncCode(c);}catch(e){cloudReady=false;console.warn('Cloud sync:',e.message);}}
 
@@ -323,6 +367,10 @@ async function init(){
   if(Array.isArray(lb)){book=lb;hasLocalBook=true;}else book=bookRemote||[];
   await initCloudSync();
   show('home');
+  if(localStorage.getItem('wb-cadet-onboarding-complete')!=='true'){
+    $('#cadetWelcome').showModal();
+    $('#welcomeFirst').focus();
+  }
 }
 function save(){try{localStorage.setItem('wb-deck',JSON.stringify(deck))}catch(e){}hasLocal=true;drawList();}
 function drawSync(){
@@ -371,6 +419,11 @@ function show(t){
   if(t==='flash')startFlash(); if(t==='quiz')startQuiz(); if(t==='learn')startLearn(); if(t==='admin')drawList(); if(t==='book')drawBook(); if(t==='home')drawStreak(); if(t==='settings')drawSettings(); if(t==='stats')drawStats();
   $('#cog').classList.toggle('on',t==='settings');
 }
+
+$('#welcomeContinue').onclick=completeCadetWelcome;
+$('#cadetWelcome').addEventListener('cancel',e=>e.preventDefault());
+$('#welcomeFirst').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);});
+$('#welcomeLast').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);});
 
 /* Admin and staff access are verified by the Supabase Edge Function. */
 $('#cog').onclick=()=>show('settings');
@@ -759,8 +812,7 @@ applyTheme();
 function drawSettings(){
   const el=$('#settings'),qn=lsGet('wb-qn',20);
   let h='<div class="box"><h2>Settings</h2><p class="sub">Some preferences are saved on this device. Your study progress syncs when you connect a sync code.</p></div>';
-  const share=localStorage.getItem('wb-share-instructors')==='true';
-  h+='<div class="box"><h2>Progress privacy</h2><label class="field"><input type="checkbox" id="shareInstructorProgress" '+(share?'checked':'')+'> Allow approved squadron instructors to view my study progress</label><p class="sub">Off by default. When enabled, instructors can see your initials, progress, missed-topic counts, study activity, and latest practice-test score. You can turn this off at any time.</p><p class="sub" id="shareStatus">'+(syncCode()?'Your sync profile is connected.':'Connect a sync code before changing sharing.')+'</p></div>';
+  h+='<div class="box"><h2>Study data sharing</h2><p>Study data sharing is required to use this site. Approved squadron staff can see your initials, study progress, missed topics/questions, study activity, and practice-test results.</p><p class="sub">Your full name, email address, and other personal details are not collected by this study profile.</p><p class="sub">'+(localStorage.getItem('wb-share-instructors')==='true'?'Sharing is enabled for this profile.':'Complete the welcome step to enable sharing.')+'</p></div>';
   if(chapters().length)h+='<div class="box"><h2>Study chapter</h2><p class="sub">Flashcards and Memorize use the chapter you pick. The Practice Test always uses all chapters.</p>'+chapBar()+'</div>';
   {const t=themeNow(),cur=THEMES.find(x=>x[0]===t)||THEMES[0];
    h+='<div class="box"><h2>Look of the site</h2><div class="chips" role="group" aria-label="Look of the site">'+THEMES.map(x=>'<button class="chip'+(x[0]===cur[0]?' on':'')+'" aria-pressed="'+(x[0]===cur[0])+'" onclick="setTheme(\''+x[0]+'\')"><span class="sw" style="background:'+x[3]+'"></span>'+x[1]+'</button>').join('')+'</div><p class="sub">'+cur[2]+' Saved on this device only.</p></div>';}
@@ -772,7 +824,6 @@ function drawSettings(){
   h+='<div class="box"><h2>Your progress</h2><div class="row">'+
     '<button class="b alt" id="r1">Reset Memorize progress</button><button class="b alt" id="r2">Reset flashcard marks</button><button class="b alt" id="r3">Clear my misses list</button><button class="b alt" id="r4">Reset study streak</button></div></div>';
   el.innerHTML=h;
-  const shareBox=$('#shareInstructorProgress');if(shareBox){shareBox.disabled=!syncCode();shareBox.onchange=async()=>{const st=$('#shareStatus');try{st.textContent='Saving privacy setting…';await sbRpc('cadet_set_sharing',{p_sync_code:syncCode(),p_share:shareBox.checked});localStorage.setItem('wb-share-instructors',shareBox.checked?'true':'false');st.textContent=shareBox.checked?'Your progress is shared with approved instructors.':'Your individual progress is private from instructors.';}catch(e){shareBox.checked=!shareBox.checked;st.textContent='Could not save this setting: '+(e.message||'Unknown error');}};}
   const sc=$('#syncCreate');if(sc)sc.onclick=createSyncProfile;
   const si=$('#syncConnect');if(si)si.onclick=async()=>{try{setSyncStatus('Connecting…');await connectSyncCode($('#syncCodeInput').value);}catch(e){setSyncStatus(e.message||'Could not connect.');}};
   $('#sqn').onchange=e=>lsSet('wb-qn',+e.target.value);
