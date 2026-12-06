@@ -48,6 +48,7 @@ textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:va
 textarea{min-height:130px}
 button.b{background:var(--navy);color:var(--onb);border:0;border-radius:6px;padding:.55rem 1rem;font:inherit;cursor:pointer;margin:.4rem .4rem 0 0}
 button.b.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.b.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sub{color:var(--mute);font-size:.9rem;margin:.3rem 0}
 .fc{min-height:240px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.3rem;padding:1.5rem;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:10px;margin:.6rem 0;transition:transform .2s}
@@ -845,8 +846,20 @@ async function loadInstructorDashboard(){
     const studyDays=stats.reduce((a,x)=>a+x.days,0);const subjectMap={};
     stats.forEach(x=>Object.entries(x.topics).forEach(([k,v])=>{subjectMap[k]??=0;subjectMap[k]+=v.misses;}));
     const subjects=Object.entries(subjectMap).map(([subject,misses])=>({subject,misses})).sort((a,b)=>b.misses-a.misses);
-    out.innerHTML='<div class="tiles"><div class="box"><p class="sub">Cadets sharing progress</p><div class="score">'+cadets.length+'</div></div><div class="box"><p class="sub">Average mastery</p><div class="score">'+avg+'%</div></div><div class="box"><p class="sub">Total study days recorded</p><div class="score">'+studyDays+'</div></div></div><div class="box"><h2>Cadet list</h2>'+(cadets.length?cadets.map((c,i)=>{const st=statData(c.progress);const pc=st.total?Math.round(st.known/st.total*100):0;return '<div class="item"><div><b>'+esc(c.first_initial)+'. '+esc(c.last_initial)+'.</b><div class="sub">'+pc+'% mastery · '+st.missed+' topics/questions to revisit · '+st.days+' study days</div></div><button class="b alt" onclick="showCadetReport('+i+')">View report</button></div>';}).join(''):'<p class="sub">No cadets have opted in yet.</p>')+'</div><div class="box"><h2>Squadron subject analysis</h2>'+(subjects.length?subjects.map(x=>'<div class="item"><b>'+esc(x.subject)+'</b><span>'+x.misses+' recorded misses</span></div>').join(''):'<p class="sub">Not enough shared data yet.</p>')+'</div><div class="box" id="cadetDetail"><p class="sub">Select a cadet to view an individual report.</p></div>';
+    out.innerHTML='<div class="tiles"><div class="box"><p class="sub">Cadets sharing progress</p><div class="score">'+cadets.length+'</div></div><div class="box"><p class="sub">Average mastery</p><div class="score">'+avg+'%</div></div><div class="box"><p class="sub">Total study days recorded</p><div class="score">'+studyDays+'</div></div></div><div class="box"><h2>Cadet list</h2>'+(cadets.length?cadets.map((c,i)=>{const st=statData(c.progress);const pc=st.total?Math.round(st.known/st.total*100):0;return '<div class="item"><div><b>'+esc(c.first_initial)+'. '+esc(c.last_initial)+'.</b><div class="sub">'+pc+'% mastery · '+st.missed+' topics/questions to revisit · '+st.days+' study days</div></div><div class="row"><button class="b alt" onclick="showCadetReport('+i+')">View report</button><button class="b danger" onclick="deleteCadet('+i+')">Delete</button></div></div>';}).join(''):'<p class="sub">No cadets have opted in yet.</p>')+'</div><div class="box"><h2>Squadron subject analysis</h2>'+(subjects.length?subjects.map(x=>'<div class="item"><b>'+esc(x.subject)+'</b><span>'+x.misses+' recorded misses</span></div>').join(''):'<p class="sub">Not enough shared data yet.</p>')+'</div><div class="box" id="cadetDetail"><p class="sub">Select a cadet to view an individual report.</p></div>';
   }catch(e){out.innerHTML='<p class="badtxt">Could not load squadron data: '+esc(e.message||'Unknown error')+'</p><p class="sub">If this is the first setup, deploy the staff-access Edge Function and run its SQL setup script.</p>';}
+}
+async function deleteCadet(i){
+  const c=(instructorDashboardData?.cadets||[])[i];if(!c)return;
+  const initials=String(c.first_initial||'')+'. '+String(c.last_initial||'')+'.';
+  if(!c.id){alert('This profile does not include a database ID. Refresh the dashboard and try again.');return;}
+  if(!confirm('Permanently delete cadet '+initials+' and all study progress saved to this profile? This cannot be undone.'))return;
+  try{
+    await staffApi('delete_cadet',{cadet_id:c.id});
+    instructorDashboardData.cadets=instructorDashboardData.cadets.filter(x=>x.id!==c.id);
+    const detail=$('#cadetDetail');if(detail)detail.innerHTML='<p class="sub">The selected cadet profile was deleted.</p>';
+    await loadInstructorDashboard();
+  }catch(e){alert('Could not delete this cadet: '+(e.message||'Unknown error'));}
 }
 function showCadetReport(i){const c=(instructorDashboardData?.cadets||[])[i];if(!c)return;const st=statData(c.progress),pc=st.total?Math.round(st.known/st.total*100):0;$('#cadetDetail').innerHTML='<h2>Individual cadet report</h2><p><b>'+esc(c.first_initial)+'. '+esc(c.last_initial)+'.</b></p><p>Mastery: <b>'+pc+'%</b> · Questions marked known: '+st.known+'/'+st.total+' · Recorded misses: '+st.missCount+' · Study days: '+st.days+'</p>'+(st.last?'<p>Latest test: '+st.last.pct+'% · Best: '+(st.last.best||st.last.pct)+'%</p>':'<p class="sub">No practice-test score recorded.</p>')+Object.entries(st.topics).map(([k,v])=>'<div class="item"><b>'+esc(k)+'</b><span>'+v.known+'/'+v.total+' known · '+v.misses+' misses</span></div>').join('');}
 function drawInstructorAdmin(){
