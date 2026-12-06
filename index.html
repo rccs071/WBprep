@@ -861,7 +861,14 @@ async function deleteCadet(i){
   if(!c.id){alert('This profile does not include a database ID. Refresh the dashboard and try again.');return;}
   if(!confirm('Permanently delete cadet '+initials+' and all study progress saved to this profile? This cannot be undone.'))return;
   try{
-    await staffApi('delete_cadet',{cadet_id:c.id});
+    const result=await staffApi('delete_cadet',{cadet_id:c.id,current_sync_code:syncCode()});
+    if(result.was_current_profile){
+      cloudReady=false;clearTimeout(cloudTimer);cloudQueued=false;
+      localStorage.removeItem('wb-sync-code');
+      localStorage.removeItem('wb-share-instructors');
+      localStorage.removeItem('wb-cadet-onboarding-v2');
+      setSyncStatus('Your cloud profile and sync code were deleted. Your study progress remains saved only on this device.');
+    }
     instructorDashboardData.cadets=instructorDashboardData.cadets.filter(x=>x.id!==c.id);
     const detail=$('#cadetDetail');if(detail)detail.innerHTML='<p class="sub">The selected cadet profile was deleted.</p>';
     await loadInstructorDashboard();
@@ -940,6 +947,11 @@ async function drawBook(){
   else h+='<div class="box"><h2>The book</h2>'+shown.map(i=>{const b=book[i];return '<div class="item"><div><b>'+esc(b.title)+'</b>'+(admin&&isTxt(b.file)?'<div class="sub">Search text. Cadets cannot see this file, it is only searched.</div>':'')+(admin&&!pub(b.file)?'<div class="sub">Not published yet. Only you can see this one.</div>':'')+'</div><div class="row">'+
     (['txt','md'].includes(bookExt(b.file))?'<button class="b" onclick="readText('+i+')">Read</button>':'<a class="b" href="'+esc(bookUrls[i])+(b.page?'#page='+b.page:'')+'" target="_blank" rel="noopener">Open</a>')+
     (admin?'<button class="tiny" onclick="bkMove('+i+',-1)">Up</button><button class="tiny" onclick="bkMove('+i+',1)">Down</button><button class="tiny" onclick="bkDel('+i+')">Remove</button>':'')+'</div></div>';}).join('')+'</div>';
+  h+='<div class="box"><h2>Audiobook</h2><p class="sub">Listen to Learn to Lead, Volume 1, chapters 1–3. Use the player controls to play, pause, or adjust the volume.</p>'+[
+    ['Chapter 1','Learn To Lead Chapter 1.mp3'],
+    ['Chapter 2','Learn To Lead Chapter 2.mp3'],
+    ['Chapter 3','Learn To Lead Chapter 3.mp3']
+  ].map(a=>'<div class="item"><div><b>'+a[0]+'</b></div><audio controls preload="metadata" style="display:block;width:100%;max-width:100%;margin-top:.5rem"><source src="'+a[1]+'" type="audio/mpeg">Your browser does not support audio playback.</audio></div>').join('')+'</div>';
   if(admin){
     const diff=hasLocalBook&&JSON.stringify(book)!==JSON.stringify(bookRemote||[]);
     h+='<div class="box"><h2>Add files (admin)</h2><p class="sub">Choose PDF, text, Word or image files. Add the book as a PDF for cadets to open, and add .txt versions of the chapters so search can look through them. Cadets see only the PDF files. The .txt files are used only for searching.</p>'+
