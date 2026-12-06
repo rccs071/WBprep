@@ -844,31 +844,119 @@ function drawSettings(){
   $('#r4').onclick=()=>wipe(['wb-days'],'Reset your study streak?');
 }
 
-/* Statistics and squadron instructor dashboards */
-function statData(progress){const p=progress||{},learn=p['wb-learn']||{},know=p['wb-know']||{},miss=p['wb-miss']||{},days=p['wb-days']||[],last=p['wb-last']||null;const total=deck.length;const learned=Object.keys(learn).filter(q=>{const v=learn[q];return Array.isArray(v)&&(v[0]||v[1]);}).length;const known=Object.keys(know).filter(q=>know[q]===1).length;const missed=Object.keys(miss).filter(q=>(miss[q]||0)>0);const topics={};deck.forEach(c=>{const k=c.ch?'Chapter '+c.ch:'Uncategorized';topics[k]??={total:0,known:0,misses:0};topics[k].total++;if(know[c.q]===1)topics[k].known++;topics[k].misses+=Number(miss[c.q]||0);});const weak=Object.entries(topics).sort((a,b)=>b[1].misses-a[1].misses||a[1].known/a[1].total-b[1].known/a[1].total);return {total,learned,known,missed:missed.length,missCount:Object.values(miss).reduce((a,b)=>a+Number(b||0),0),days:Array.isArray(days)?days.length:0,last,topics,weak};}
+/* Statistics and squadron staff dashboards */
+function dayStampMs(value){
+  const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m)return 0;
+  const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),23,59,59,999);
+  return Number.isNaN(d.getTime())?0:d.getTime();
+}
+function streakForDays(days){
+  const set=new Set(Array.isArray(days)?days:[]);let d=new Date();
+  if(!set.has(dkey(d)))d.setDate(d.getDate()-1);
+  let n=0;while(set.has(dkey(d))){n++;d.setDate(d.getDate()-1);}
+  return n;
+}
+function statData(progress){
+  const p=progress&&typeof progress==='object'?progress:{};
+  const learn=p['wb-learn']&&typeof p['wb-learn']==='object'?p['wb-learn']:{};
+  const know=p['wb-know']&&typeof p['wb-know']==='object'?p['wb-know']:{};
+  const miss=p['wb-miss']&&typeof p['wb-miss']==='object'?p['wb-miss']:{};
+  const days=Array.isArray(p['wb-days'])?p['wb-days']:[];
+  const total=deck.length;
+  const learned=deck.filter(c=>{const v=learn[c.q];return Array.isArray(v)&&(Number(v[0])>0||Number(v[1])>0);}).length;
+  const known=deck.filter(c=>know[c.q]===1).length;
+  const missedQuestions=deck.filter(c=>Number(miss[c.q]||0)>0);
+  const missCount=deck.reduce((sum,c)=>sum+Math.max(0,Number(miss[c.q]||0)||0),0);
+  const topics={};
+  deck.forEach(c=>{
+    const k=c.ch?'Chapter '+c.ch:'Uncategorized';
+    topics[k]??={total:0,known:0,misses:0,learned:0};
+    topics[k].total++;
+    if(know[c.q]===1)topics[k].known++;
+    if(Array.isArray(learn[c.q])&&(Number(learn[c.q][0])>0||Number(learn[c.q][1])>0))topics[k].learned++;
+    topics[k].misses+=Math.max(0,Number(miss[c.q]||0)||0);
+  });
+  const weak=Object.entries(topics).sort((a,b)=>b[1].misses-a[1].misses||((a[1].total?a[1].known/a[1].total:0)-(b[1].total?b[1].known/b[1].total:0)));
+  const activity=Number(p['wb-activity']||0);
+  return {total,learned,known,missed:missedQuestions.length,missCount,days:days.length,streak:streakForDays(days),last:p['wb-last']||null,topics,weak,lastActivity:Number.isFinite(activity)?activity:0};
+}
 function drawStats(){
-  const el=$('#stats'),p=statData(cloudSnapshot()),pct=p.total?Math.round(p.known/p.total*100):0;
-  const cards=[['Questions mastered',p.known+'/'+p.total,pct+'%'],['Memorize progress',p.learned,'questions started'],['Questions to revisit',p.missed,'distinct questions'],['Study days',p.days,'recorded days']];
-  let h='<div class="box"><h2>Personal Progress Dashboard</h2><p class="sub">Your personal study report, saved to this device and your connected sync profile.</p></div><div class="tiles">'+cards.map(x=>'<div class="box"><p class="sub">'+x[0]+'</p><div class="score">'+x[1]+'</div><p class="sub">'+x[2]+'</p></div>').join('')+'</div><div class="box"><h2>Overall mastery</h2><div class="bar"><i style="width:'+pct+'%"></i></div><p><b>'+pct+'%</b> of questions marked as known in Flashcards.</p>'+(p.last?'<p>Latest practice test: <b>'+p.last.pct+'%</b> ('+(p.last.n||0)+' questions). Best: <b>'+(p.last.best||p.last.pct)+'%</b>.</p>':'<p class="sub">No completed practice test recorded yet.</p>')+'</div><div class="box"><h2>Topic breakdown</h2>'+(Object.keys(p.topics).length?Object.entries(p.topics).map(([k,v])=>{const n=v.total?Math.round(v.known/v.total*100):0;return '<div class="item"><div style="flex:1"><b>'+esc(k)+'</b><div class="bar"><i style="width:'+n+'%"></i></div><span class="sub">'+v.known+'/'+v.total+' marked known · '+v.misses+' recorded misses</span></div><b>'+n+'%</b></div>';}).join(''):'<p class="sub">No questions are loaded yet.</p>')+'</div><div class="box"><h2>What to study next</h2>'+(p.weak.length?p.weak.slice(0,3).map(([k,v])=>'<p><b>'+esc(k)+'</b> — '+v.misses+' recorded misses, '+(v.total-v.known)+' questions not yet marked known.</p>').join(''):'<p class="sub">Keep practicing. Topic recommendations will appear as you answer questions.</p>')+'<button class="b" id="statsMissed">Practice missed questions</button><button class="b alt" id="statsFlash">Review flashcards</button></div>';
-  if(admin&&staffSession)h+='<div class="box"><div class="row"><div><h2 style="margin:0">Squadron Statistics Dashboard</h2><p class="sub">Staff view · only cadets who opted in are included</p></div><button class="b alt" id="staffStatsRefresh">Refresh</button></div><div id="instructorReport"><p class="sub">Loading squadron data…</p></div></div>';
-  el.innerHTML=h;$('#statsMissed').onclick=()=>{show('quiz');startQuiz('misses');};$('#statsFlash').onclick=()=>show('flash');
+  const el=$('#stats');if(!el)return;
+  const p=statData(cloudSnapshot()),pct=p.total?Math.round(p.known/p.total*100):0;
+  const learnPct=p.total?Math.round(p.learned/p.total*100):0;
+  const lastDate=p.last&&p.last.d?new Date(p.last.d).toLocaleDateString():'';
+  const activityText=p.lastActivity?new Date(p.lastActivity).toLocaleString():'No recent activity recorded yet';
+  const cards=[
+    ['Questions mastered',p.known+'/'+p.total,pct+'% of the deck'],
+    ['Memorize started',p.learned+'/'+p.total,learnPct+'% started'],
+    ['Questions to revisit',p.missed,'distinct questions'],
+    ['Study days',p.days,p.streak+' day current streak']
+  ];
+  let h='<div class="box"><h2>Personal Progress Dashboard</h2><p class="sub">Your personal study report, based on the questions currently published on this site. Your progress stays with your profile when sync is connected.</p></div>'+
+    '<div class="tiles">'+cards.map(x=>'<div class="box"><p class="sub">'+x[0]+'</p><div class="score">'+x[1]+'</div><p class="sub">'+x[2]+'</p></div>').join('')+'</div>'+
+    '<div class="box"><h2>Overall mastery</h2><div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemax="100" aria-label="Flashcard mastery"><i style="width:'+pct+'%"></i></div><p><b>'+pct+'%</b> of the current question deck is marked as known in Flashcards.</p><p class="sub">The Wright Brothers practice-test pass target is 80%. This bar tracks flashcard mastery, not a practice-test score.</p>'+
+    (p.last?'<div class="facts"><div><b>Latest practice test</b><span><strong>'+Number(p.last.pct||0)+'%</strong> · '+Number(p.last.n||0)+' questions'+(lastDate?' · '+lastDate:'')+'</span></div><div><b>Best recorded score</b><span><strong>'+Number(p.last.best||p.last.pct||0)+'%</strong></span></div></div>':'<p class="sub">No completed practice test is recorded yet.</p>')+
+    '<p class="sub">Last study activity: '+esc(activityText)+'</p></div>'+
+    '<div class="box"><h2>Chapter breakdown</h2>'+(Object.keys(p.topics).length?Object.entries(p.topics).map(([k,v])=>{const n=v.total?Math.round(v.known/v.total*100):0;return '<div class="item"><div style="flex:1"><b>'+esc(k)+'</b><div class="bar"><i style="width:'+n+'%"></i></div><span class="sub">'+v.known+'/'+v.total+' mastered · '+v.learned+' started in Memorize · '+v.misses+' recorded misses</span></div><b>'+n+'%</b></div>';}).join(''):'<p class="sub">No questions are loaded yet.</p>')+'</div>'+
+    '<div class="box"><h2>Recommended next steps</h2>'+(p.weak.some(x=>x[1].misses>0)?p.weak.filter(x=>x[1].misses>0).slice(0,3).map(([k,v])=>'<p><b>'+esc(k)+'</b> — '+v.misses+' recorded misses and '+(v.total-v.known)+' questions not yet mastered.</p>').join(''):'<p class="sub">No weak chapter has been identified from your recorded misses. Keep working through the deck and take a practice test when you are ready.</p>')+
+    '<button class="b" id="statsMissed" '+(p.missed?'':'disabled')+'>Practice missed questions ('+p.missed+')</button><button class="b alt" id="statsFlash">Review flashcards</button><button class="b alt" id="statsLearn">Continue Memorize</button></div>';
+  if(admin&&staffSession){
+    h+='<div class="box"><div class="row"><div><h2 style="margin:0">Squadron Statistics Dashboard</h2><p class="sub">Staff-only view · includes profiles with study-data sharing enabled</p></div><button class="b alt" id="staffStatsRefresh">Refresh data</button></div><div id="instructorReport"><p class="sub">Loading squadron data…</p></div></div>';
+  }else{
+    h+='<div class="box"><h2>Squadron dashboard</h2><p class="sub">Cadet overview, squadron statistics, and activity monitoring are available to approved staff. Unlock Staff access with the squadron logo at the bottom of the page.</p></div>';
+  }
+  el.innerHTML=h;
+  const missed=$('#statsMissed');if(missed)missed.onclick=()=>{show('quiz');startQuiz('misses');};
+  const flash=$('#statsFlash');if(flash)flash.onclick=()=>show('flash');
+  const learn=$('#statsLearn');if(learn)learn.onclick=()=>show('learn');
   const refresh=$('#staffStatsRefresh');if(refresh){refresh.onclick=loadInstructorDashboard;loadInstructorDashboard();}
 }
 async function loadInstructorDashboard(){
-  const out=$('#instructorReport');if(!out)return;out.textContent='Loading squadron data…';
+  const out=$('#instructorReport');if(!out)return;
+  out.textContent='Loading squadron data…';
   try{
-    const r=await staffApi('dashboard');instructorDashboardData=r;const cadets=instructorDashboardData?.cadets||[];
-    const stats=cadets.map(c=>statData(c.progress));const avg=stats.length?Math.round(stats.reduce((a,x)=>a+(x.total?x.known/x.total*100:0),0)/stats.length):0;
-    const studyDays=stats.reduce((a,x)=>a+x.days,0),subjectMap={};let active7=0,withActivity=0,totalMisses=0;
+    const r=await staffApi('dashboard');
+    instructorDashboardData=r;
+    const cadets=Array.isArray(r?.cadets)?r.cadets:[];
+    const stats=cadets.map(c=>statData(c.progress));
+    const avg=stats.length?Math.round(stats.reduce((sum,x)=>sum+(x.total?x.known/x.total*100:0),0)/stats.length):0;
+    const studyDays=stats.reduce((sum,x)=>sum+x.days,0),subjectMap={};
+    let active7=0,withActivity=0,totalMisses=0;
     const now=Date.now(),week=7*24*60*60*1000;
-    stats.forEach((x,i)=>{Object.entries(x.topics).forEach(([k,v])=>{subjectMap[k]??=0;subjectMap[k]+=v.misses;});totalMisses+=x.missCount;const raw=Number(cadets[i].progress?.['wb-activity']||0);if(raw){withActivity++;if(now-raw<=week)active7++;}});
+    const recent=cadets.map((c,i)=>{
+      const st=stats[i],raw=Number(c.progress?.['wb-activity']||0);
+      const days=Array.isArray(c.progress?.['wb-days'])?c.progress['wb-days']:[];
+      const lastDay=days.slice().sort().at(-1)||'';
+      const lastMs=raw>0?raw:dayStampMs(lastDay);
+      const active=!!(lastMs&&now-lastMs<=week&&now-lastMs>=-60*60*1000);
+      if(raw>0)withActivity++;
+      if(active)active7++;
+      return {c,i,raw,lastMs,active,when:raw>0?new Date(raw).toLocaleString():(lastDay||'No activity recorded')};
+    }).sort((a,b)=>b.lastMs-a.lastMs);
+    stats.forEach(x=>{
+      Object.entries(x.topics).forEach(([k,v])=>{subjectMap[k]??=0;subjectMap[k]+=v.misses;});
+      totalMisses+=x.missCount;
+    });
     const subjects=Object.entries(subjectMap).map(([subject,misses])=>({subject,misses})).sort((a,b)=>b.misses-a.misses);
-    const recent=cadets.map((c,i)=>{const raw=Number(c.progress?.['wb-activity']||0);const days=c.progress?.['wb-days']||[];const fallback=Array.isArray(days)&&days.length?days.slice().sort().at(-1):'';return {c,i,raw,when:raw?new Date(raw).toLocaleString():fallback||'No activity recorded'};}).sort((a,b)=>b.raw-a.raw);
-    out.innerHTML='<div class="tiles"><div class="box"><p class="sub">Cadets sharing progress</p><div class="score">'+cadets.length+'</div></div><div class="box"><p class="sub">Average mastery</p><div class="score">'+avg+'%</div></div><div class="box"><p class="sub">Study days recorded</p><div class="score">'+studyDays+'</div></div><div class="box"><p class="sub">Active in last 7 days</p><div class="score">'+active7+'</div><p class="sub">of '+cadets.length+' cadets</p></div></div>'+
-    '<div class="box"><h2>Cadet overview</h2>'+(cadets.length?cadets.map((c,i)=>{const st=stats[i],pc=st.total?Math.round(st.known/st.total*100):0;return '<div class="item"><div style="flex:1"><b>'+esc(c.first_initial)+'. '+esc(c.last_name||c.last_initial)+'</b><div class="sub">CAPID: '+esc(c.capid||'Not entered')+' · '+pc+'% mastery · '+st.missed+' questions to revisit · '+st.days+' study days</div><div class="bar"><i style="width:'+pc+'%"></i></div></div><div class="row"><button class="b alt" onclick="showCadetReport('+i+')">View report</button><button class="b danger" onclick="deleteCadet('+i+')">Delete</button></div></div>';}).join(''):'<p class="sub">No cadets have opted in yet.</p>')+'</div>'+
-    '<div class="box"><h2>Squadron statistics</h2><p>Average mastery: <b>'+avg+'%</b> · Total recorded missed-question events: <b>'+totalMisses+'</b> · Combined study days: <b>'+studyDays+'</b></p><h3>Topics needing the most attention</h3>'+(subjects.length?subjects.slice(0,6).map(x=>'<div class="activity-row"><b>'+esc(x.subject)+'</b><span>'+x.misses+' misses</span></div>').join(''):'<p class="sub">Not enough shared data yet.</p>')+'</div>'+
-    '<div class="box"><h2>Activity monitoring</h2><p class="sub">Most recent study activity reported by each cadet. New activity timestamps are synced automatically; older profiles may only have study-day records.</p><p><b>'+active7+'</b> cadets active in the last 7 days · <b>'+withActivity+'</b> with timestamp tracking available.</p>'+(recent.length?recent.map(x=>'<div class="activity-row"><div><b>'+esc(x.c.first_initial)+'. '+esc(x.c.last_name||x.c.last_initial)+'</b><div class="sub">'+x.when+'</div></div><span>'+stats[x.i].days+' study days</span></div>').join(''):'<p class="sub">No activity to display yet.</p>')+'</div><div class="box" id="cadetDetail"><p class="sub">Select a cadet to view an individual report.</p></div>';
-  }catch(e){out.innerHTML='<p class="badtxt">Could not load squadron data: '+esc(e.message||'Unknown error')+'</p><p class="sub">If this is the first setup, deploy the staff-access Edge Function and run its SQL setup script.</p>';}
+    const cadetRows=cadets.map((c,i)=>{
+      const st=stats[i],pc=st.total?Math.round(st.known/st.total*100):0;
+      const test=st.last&&Number.isFinite(Number(st.last.pct))?Number(st.last.pct)+'%':'No test yet';
+      return '<div class="item"><div style="flex:1;min-width:220px"><b>'+esc((c.first_initial||'?')+'. '+(c.last_name||c.last_initial||'Cadet'))+'</b><div class="sub">CAPID: '+esc(c.capid||'Not entered')+' · '+pc+'% mastery · '+st.missed+' questions to revisit · '+st.days+' study days · latest test: '+test+'</div><div class="bar"><i style="width:'+pc+'%"></i></div></div><div class="row"><button class="b alt" onclick="showCadetReport('+i+')">View report</button><button class="b danger" onclick="deleteCadet('+i+')">Delete</button></div></div>';
+    }).join('');
+    const attention=subjects.filter(x=>x.misses>0).slice(0,6);
+    out.innerHTML='<div class="tiles">'+
+      '<div class="box"><p class="sub">Cadets sharing progress</p><div class="score">'+cadets.length+'</div></div>'+
+      '<div class="box"><p class="sub">Average mastery</p><div class="score">'+avg+'%</div></div>'+
+      '<div class="box"><p class="sub">Combined study days</p><div class="score">'+studyDays+'</div></div>'+
+      '<div class="box"><p class="sub">Active in last 7 days</p><div class="score">'+active7+'</div><p class="sub">of '+cadets.length+' cadets</p></div></div>'+
+      '<div class="box"><h2>Cadet overview</h2>'+(cadets.length?cadetRows:'<p class="sub">No cadets have enabled study-data sharing yet.</p>')+'</div>'+
+      '<div class="box"><h2>Squad stats</h2><p>Average flashcard mastery: <b>'+avg+'%</b> · Recorded missed-question events: <b>'+totalMisses+'</b> · Combined study days: <b>'+studyDays+'</b></p><h3>Chapters needing the most attention</h3>'+(attention.length?attention.map(x=>'<div class="activity-row"><b>'+esc(x.subject)+'</b><span>'+x.misses+' misses</span></div>').join(''):'<p class="sub">No missed-question trends have been recorded yet.</p>')+'</div>'+
+      '<div class="box"><h2>Activity monitoring</h2><p class="sub">Recent activity from flashcards, Memorize, practice tests, and audiobook listening. Older profiles may show a study date without an exact time.</p><p><b>'+active7+'</b> cadets active in the last 7 days · <b>'+withActivity+'</b> profiles with exact activity timestamps.</p>'+(recent.length?recent.map(x=>'<div class="activity-row"><div><b>'+esc((x.c.first_initial||'?')+'. '+(x.c.last_name||x.c.last_initial||'Cadet'))+'</b><div class="sub">'+esc(x.when)+'</div></div><span class="tag">'+(x.active?'Active · 7 days':x.lastMs?'No recent activity':'No activity')+'</span></div>').join(''):'<p class="sub">No activity to display yet.</p>')+'</div>'+
+      '<div class="box" id="cadetDetail"><p class="sub">Select a cadet to view an individual report.</p></div>';
+  }catch(e){
+    out.innerHTML='<p class="badtxt">Could not load squadron data: '+esc(e.message||'Unknown error')+'</p><p class="sub">Check that the staff-access function is deployed and that this staff session is still valid.</p>';
+  }
 }
 async function deleteCadet(i){
   const c=(instructorDashboardData?.cadets||[])[i];if(!c)return;
@@ -982,7 +1070,7 @@ async function drawBook(){
     const saved=lsGet('wb-audio-progress',{}),key=audio.id;
     audio.addEventListener('loadedmetadata',()=>{duration.textContent=fmt(audio.duration);const pos=Number(saved[key]||0);if(pos>0&&pos<audio.duration-2)audio.currentTime=pos;});
     audio.addEventListener('timeupdate',()=>{current.textContent=fmt(audio.currentTime);if(Number.isFinite(audio.duration)&&audio.duration>0)seek.value=audio.currentTime/audio.duration*100;const all=lsGet('wb-audio-progress',{});all[key]=audio.currentTime;lsSet('wb-audio-progress',all);});
-    audio.addEventListener('play',()=>{document.querySelectorAll('.audio-player audio').forEach(other=>{if(other!==audio)other.pause();});play.textContent='Pause';status.textContent='Playing';});
+    audio.addEventListener('play',()=>{markStudy();document.querySelectorAll('.audio-player audio').forEach(other=>{if(other!==audio)other.pause();});play.textContent='Pause';status.textContent='Playing';});
     audio.addEventListener('pause',()=>{play.textContent='Play';if(!audio.ended)status.textContent='Paused';});
     audio.addEventListener('ended',()=>{play.textContent='Play';status.textContent='Finished';});
     play.onclick=()=>audio.paused?audio.play().catch(()=>status.textContent='Could not play this file'):audio.pause();
