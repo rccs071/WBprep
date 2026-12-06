@@ -699,6 +699,7 @@ async function bkDel(i){if(!confirm('Remove "'+book[i].title+'" from the book li
 const bookTxt={};let lastTerm='',sTok=0;
 const hl=(txt,term)=>{const e=esc(txt);if(!term)return e;return e.replace(new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>');};
 async function chapText(i){const f=book[i].file;if(bookTxt[f]!=null)return bookTxt[f];try{bookTxt[f]=await (await fetch(bookUrls[i])).text();}catch(e){bookTxt[f]='';}return bookTxt[f];}
+const pdfIdx=i=>{const f=book[i].pdf;let j=f?book.findIndex(b=>b.file===f):-1;if(j<0)j=book.findIndex(b=>!['txt','md'].includes(bookExt(b.file)));return j;};
 async function doSearch(term){
   const out=$('#sres'),tok=++sTok;term=term.trim();lastTerm=term;
   if(!out)return;
@@ -708,11 +709,11 @@ async function doSearch(term){
     if(!['txt','md'].includes(bookExt(book[i].file))){skipped=true;continue;}
     const tx=await chapText(i);if(tok!==sTok)return;
     const lo=tx.toLowerCase();let p=lo.indexOf(t),n=0;
-    while(p>=0&&n<3&&hits.length<15){hits.push({i,snip:tx.slice(Math.max(0,p-160),p+t.length+260).replace(/\s+/g,' ')});n++;p=lo.indexOf(t,p+t.length+120);}
+    while(p>=0&&n<3&&hits.length<15){const hd=[...tx.slice(0,p).matchAll(/^=== (.+?) ===$/gm)].pop();hits.push({i,lab:hd?hd[1]:'',snip:tx.slice(Math.max(0,p-160),p+t.length+260).replace(/\s+/g,' ')});n++;p=lo.indexOf(t,p+t.length+120);}
   }
   const qs=deck.filter(c=>(c.q+' '+c.a+' '+(c.e||'')).toLowerCase().includes(t));
   let h='';
-  h+='<h2 style="margin-top:1rem">In the chapters</h2>'+(hits.length?hits.map(x=>'<div class="hit"><b>'+esc(book[x.i].title)+'</b><div class="sub">&hellip;'+hl(x.snip,term)+'&hellip;</div></div>').join(''):'<p class="sub">No matches in the text chapters.</p>');
+  h+='<h2 style="margin-top:1rem">In the chapters</h2>'+(hits.length?hits.map(x=>'<div class="hit"><b>'+esc(x.lab||book[x.i].title)+'</b><div class="sub">&hellip;'+hl(x.snip,term)+'&hellip;</div>'+(pdfIdx(x.i)>=0?'<a class="tiny" style="display:inline-block;margin:.3rem 0 0" href="'+esc(bookUrls[pdfIdx(x.i)])+'" target="_blank" rel="noopener">Open the PDF</a>':'')+'</div>').join(''):'<p class="sub">No matches in the text chapters.</p>');
   h+='<h2 style="margin-top:1rem">In the questions ('+qs.length+')</h2>'+(qs.length?qs.slice(0,8).map(c=>'<div class="hit"><b>'+hl(c.q,term)+'</b><div class="sub">Answer: '+hl(c.a,term)+(c.ch?' <span class="tag">Ch. '+c.ch+'</span>':'')+'</div></div>').join('')+(qs.length>8?'<p class="sub">Showing the first 8. Type more to narrow it down.</p>':''):'<p class="sub">No matching questions.</p>');
   out.innerHTML=h;
 }
