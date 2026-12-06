@@ -142,7 +142,7 @@ mark{background:var(--gold);color:#14213d;border-radius:3px;padding:0 .1rem}
     <button data-t="flash">Flashcards</button>
     <button data-t="quiz">Practice Test</button>
     <button data-t="learn">Memorize</button>
-    <button data-t="book">Search</button>
+    <button data-t="book">Read</button>
   </nav>
 </header>
 <dialog id="pw">
@@ -157,11 +157,11 @@ mark{background:var(--gold);color:#14213d;border-radius:3px;padding:0 .1rem}
   <div class="box">
     <h2>Welcome, cadets</h2>
     <p>This site helps you get ready for the Wright Brothers exam, a closed-book test on Learn to Lead, Volume 1, chapters 1 to 3. You need 80% or higher to pass.</p>
-    <p class="sub">How to use it: look things up in Search, learn the material with Flashcards and Memorize, then check yourself with a Practice Test.</p>
+    <p class="sub">How to use it: read the book, learn the material with Flashcards and Memorize, then check yourself with a Practice Test.</p>
     <p class="sub" id="streak"></p>
   </div>
   <div class="tiles">
-  <button class="go" data-go="book"><b>Search</b><span>Look up any topic from the Learn to Lead chapters.</span></button>
+  <button class="go" data-go="book"><b>Read</b><span>Open the Learn to Lead book and search the chapters.</span></button>
   <button class="go" data-go="flash"><b>Flashcards</b><span>Flip through questions and answers at your own pace.</span></button>
   <button class="go" data-go="quiz"><b>Practice Test</b><span>Multiple-choice questions with a score at the end.</span></button>
   <button class="go" data-go="learn"><b>Memorize</b><span>Practice that repeats what you miss until you know it.</span></button>
@@ -445,7 +445,7 @@ document.addEventListener('keydown',e=>{
 
 /* quiz: 2x2 grid (1 column on phones), answers shuffled every time */
 let Q=null;
-const qPool=()=>deck.filter(c=>c.w&&c.w.length&&inCh(c));
+const qPool=()=>deck.filter(c=>c.w&&c.w.length);
 const qLen=()=>{const n=lsGet('wb-qn',20);return n>0?n:0;};
 function startQuiz(mode){
   if(!deck.some(c=>c.w&&c.w.length)){$('#quiz').innerHTML='<div class="box"><p>No practice test questions have been added yet.</p></div>';Q=null;return;}
@@ -456,26 +456,18 @@ function startQuiz(mode){
   const n=qLen();if(mode==='full'&&n&&n<pool.length)pool=pool.slice(0,n);
   Q={mode,order:pool,i:0,score:0,res:null,opts:null,missed:[]};qAsk();
 }
-function setQLen(v){lsSet('wb-qn',+v);startQuiz();}
 function quizMenu(total){
-  const k=missCount(),n=qLen(),len=n?Math.min(n,total):total,need=Math.ceil(len*0.8),scope=CH==null?'all chapters':'Chapter '+CH;
-  let h=chapBar()+'<div class="box"><h2>Practice Test</h2>';
-  if(!total){$('#quiz').innerHTML=h+'<p>No test questions in '+(CH==null?'the deck':'this chapter')+' yet.</p></div>';return;}
-  h+='<p class="sub">Read this, then begin when you are ready.</p><div class="facts">'+
-    '<div><b>Questions</b><span>'+len+' question'+(len===1?'':'s')+', picked at random from '+scope+'</span></div>'+
-    '<div><b>Format</b><span>Multiple choice with four answers, one question at a time</span></div>'+
-    '<div><b>Passing score</b><span>80% or higher ('+need+' of '+len+' correct)</span></div>'+
-    '<div><b>Time limit</b><span>None. Take your time.</span></div>'+
-    '<div><b>As you go</b><span>You see right or wrong after each answer, and a reason when you miss one</span></div>'+
-    '<div><b>At the end</b><span>Your score, a PASS or NOT YET message, and a list of the questions you missed</span></div></div>'+
-    '<label class="field">Questions per test <select id="qlen" onchange="setQLen(this.value)">'+[10,20,30,40,50,0].map(x=>'<option value="'+x+'"'+(x===n?' selected':'')+'>'+(x||'All')+'</option>').join('')+'</select></label><br>'+
+  const k=missCount(),n=qLen(),len=n?Math.min(n,total):total,need=Math.ceil(len*0.8);
+  $('#quiz').innerHTML='<div class="box"><h2>Practice Test</h2><div class="facts">'+
+    '<div><b>Questions</b><span>'+len+' question'+(len===1?'':'s')+', picked at random from all chapters</span></div>'+
+    '<div><b>Passing score</b><span>80% or higher ('+need+' of '+len+' correct)</span></div></div>'+
     '<button class="b" onclick="startQuiz(\'full\')">Begin practice test</button>'+
     '<button class="b alt" '+(k?'':'disabled')+' onclick="startQuiz(\'misses\')">Practice my misses ('+k+')</button>'+
-    '<p class="sub">Questions you miss are remembered on this device and come off the list when you get them right. <span class="kb">On a computer, press 1 to 4 to answer.</span></p></div>';
-  $('#quiz').innerHTML=h;
+    '<p class="sub">You can change the number of questions in Settings. <span class="kb">On a computer, press 1 to 4 to answer.</span></p></div>';
 }
 function qAsk(){const c=Q.order[Q.i];Q.res=null;Q.opts=shuf([c.a,...shuf(c.w).slice(0,3)]);drawQuiz();}
-function qPick(k){const c=Q.order[Q.i],ok=Q.opts[k]===c.a;if(ok)Q.score++;else Q.missed.push({q:c.q,a:c.a,got:Q.opts[k],e:c.e});noteMiss(c.q,ok);markStudy();Q.res={ok,k};drawQuiz();}
+function qPick(k){const c=Q.order[Q.i],ok=Q.opts[k]===c.a;if(ok)Q.score++;else Q.missed.push({q:c.q,a:c.a,got:Q.opts[k],e:c.e});noteMiss(c.q,ok);markStudy();Q.res=null;qNext();}
+function showMistakes(){Q.show=true;drawQuiz();}
 function qNext(){Q.i++;if(Q.i<Q.order.length)qAsk();else drawQuiz();}
 function drawQuiz(){
   const el=$('#quiz');
@@ -484,10 +476,10 @@ function drawQuiz(){
     el.innerHTML='<div class="box '+(full?(pass?'pass':'fail'):'')+'"><h2>'+(full?'Practice test finished':'Misses practice finished')+'</h2><div class="score">'+pct+'%</div>'+
       '<p>You got '+Q.score+' of '+n+' correct.</p>'+
       (full?'<p class="'+(pass?'good':'badtxt')+'">'+(pass?'PASS: You scored 80% or higher. You are ready for the Wright Brothers exam. Keep reviewing so it stays fresh.'
-        :'NOT YET: You need 80% to pass. Review the questions you missed below, then try again.')+'</p>'
+        :'NOT YET: You need 80% to pass. Use Show mistakes to review what you missed, then try again.')+'</p>'
         :'<p class="sub">Questions you got right are off your misses list now.</p>')+
-      '<button class="b" onclick="startQuiz(\''+Q.mode+'\')">Try again</button><button class="b alt" onclick="startQuiz()">Back to menu</button></div>'+
-      (Q.missed.length?'<div class="box"><h2>Questions to review</h2>'+Q.missed.map(m=>'<div class="miss"><b>'+esc(m.q)+'</b><div class="badtxt">Your answer: '+esc(m.got)+'</div><div class="good">Correct: '+esc(m.a)+'</div>'+(m.e?'<div class="expl"><b>Why:</b> '+esc(m.e)+'</div>':'')+'</div>').join('')+'</div>':'');
+      (Q.missed.length&&!Q.show?'<button class="b alt" onclick="showMistakes()">Show mistakes ('+Q.missed.length+')</button>':'')+'<button class="b" onclick="startQuiz(\''+Q.mode+'\')">Try again</button><button class="b alt" onclick="startQuiz()">Back to menu</button></div>'+
+      (Q.missed.length&&Q.show?'<div class="box"><h2>Mistakes</h2>'+Q.missed.map(m=>'<div class="miss"><b>'+esc(m.q)+'</b><div class="badtxt">Your answer: '+esc(m.got)+'</div><div class="good">Correct: '+esc(m.a)+'</div>'+(m.e?'<div class="expl"><b>Why:</b> '+esc(m.e)+'</div>':'')+'</div>').join('')+'</div>':'');
     return;
   }
   const c=Q.order[Q.i],r=Q.res;
@@ -661,7 +653,7 @@ function wipe(keys,msg){if(!confirm(msg))return;keys.forEach(k=>{try{localStorag
 function drawSettings(){
   const el=$('#settings'),qn=lsGet('wb-qn',20);
   let h='<div class="box"><h2>Settings</h2><p class="sub">These are saved on this device only.</p></div>';
-  if(chapters().length)h+='<div class="box"><h2>Study chapter</h2><p class="sub">Flashcards, Memorize and the Practice Test use the chapter you pick.</p>'+chapBar()+'</div>';
+  if(chapters().length)h+='<div class="box"><h2>Study chapter</h2><p class="sub">Flashcards and Memorize use the chapter you pick. The Practice Test always uses all chapters.</p>'+chapBar()+'</div>';
   h+='<div class="box"><h2>Practice test length</h2><label class="field">Questions per test <select id="sqn">'+[10,20,30,40,50,0].map(n=>'<option value="'+n+'"'+(n===qn?' selected':'')+'>'+(n||'All')+'</option>').join('')+'</select></label><p class="sub">Each test pulls random questions. If there are fewer available, it uses all of them.</p></div>';
   h+='<div class="box"><h2>Your progress</h2><div class="row">'+
     '<button class="b alt" id="r1">Reset Memorize progress</button><button class="b alt" id="r2">Reset flashcard marks</button><button class="b alt" id="r3">Clear my misses list</button><button class="b alt" id="r4">Reset study streak</button></div></div>';
@@ -680,7 +672,7 @@ document.addEventListener('keydown',e=>{
   const n=parseInt(e.key,10);
   if($('#quiz').classList.contains('on')&&Q&&Q.i<Q.order.length){
     if(!Q.res&&n>=1&&n<=Q.opts.length)qPick(n-1);
-    else if(Q.res&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight')){e.preventDefault();qNext();}
+    
   }else if($('#learn').classList.contains('on')&&lmode()==='memorize'&&L&&!L.done&&L.cur&&L.res&&(e.key==='Enter'||e.key==='ArrowRight')){nextQ();}
   else if($('#learn').classList.contains('on')&&lmode()==='memorize'&&L&&!L.done&&L.cur&&L.cur.mode==='mc'&&!L.res&&n>=1&&n<=L.cur.opts.length)pick(n-1);
 });
@@ -699,7 +691,7 @@ async function bkDel(i){if(!confirm('Remove "'+book[i].title+'" from the book li
 const bookTxt={};let lastTerm='',sTok=0;
 const hl=(txt,term)=>{const e=esc(txt);if(!term)return e;return e.replace(new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>');};
 async function chapText(i){const f=book[i].file;if(bookTxt[f]!=null)return bookTxt[f];try{bookTxt[f]=await (await fetch(bookUrls[i])).text();}catch(e){bookTxt[f]='';}return bookTxt[f];}
-const pdfIdx=i=>{const f=book[i].pdf;let j=f?book.findIndex(b=>b.file===f):-1;if(j<0)j=book.findIndex(b=>!['txt','md'].includes(bookExt(b.file)));return j;};
+const pdfIdx=(i,lab)=>{const m=/Chapter (\d+)/i.exec(lab||'');if(m){const j=book.findIndex(b=>+b.ch===+m[1]);if(j>=0)return j;}const f=book[i].pdf;let j=f?book.findIndex(b=>b.file===f):-1;if(j<0)j=book.findIndex(b=>!['txt','md'].includes(bookExt(b.file)));return j;};
 async function doSearch(term){
   const out=$('#sres'),tok=++sTok;term=term.trim();lastTerm=term;
   if(!out)return;
@@ -713,7 +705,7 @@ async function doSearch(term){
   }
   const qs=deck.filter(c=>(c.q+' '+c.a+' '+(c.e||'')).toLowerCase().includes(t));
   let h='';
-  h+='<h2 style="margin-top:1rem">In the chapters</h2>'+(hits.length?hits.map(x=>'<div class="hit"><b>'+esc(x.lab||book[x.i].title)+'</b><div class="sub">&hellip;'+hl(x.snip,term)+'&hellip;</div>'+(pdfIdx(x.i)>=0?'<a class="tiny" style="display:inline-block;margin:.3rem 0 0" href="'+esc(bookUrls[pdfIdx(x.i)])+'" target="_blank" rel="noopener">Open the PDF</a>':'')+'</div>').join(''):'<p class="sub">No matches in the text chapters.</p>');
+  h+='<h2 style="margin-top:1rem">In the chapters</h2>'+(hits.length?hits.map(x=>'<div class="hit"><b>'+esc(x.lab||book[x.i].title)+'</b><div class="sub">&hellip;'+hl(x.snip,term)+'&hellip;</div>'+(pdfIdx(x.i,x.lab)>=0?'<a class="tiny" style="display:inline-block;margin:.3rem 0 0" href="'+esc(bookUrls[pdfIdx(x.i,x.lab)])+(book[pdfIdx(x.i,x.lab)].page?'#page='+book[pdfIdx(x.i,x.lab)].page:'')+'" target="_blank" rel="noopener">Open this chapter in the book</a>':'')+'</div>').join(''):'<p class="sub">No matches in the text chapters.</p>');
   h+='<h2 style="margin-top:1rem">In the questions ('+qs.length+')</h2>'+(qs.length?qs.slice(0,8).map(c=>'<div class="hit"><b>'+hl(c.q,term)+'</b><div class="sub">Answer: '+hl(c.a,term)+(c.ch?' <span class="tag">Ch. '+c.ch+'</span>':'')+'</div></div>').join('')+(qs.length>8?'<p class="sub">Showing the first 8. Type more to narrow it down.</p>':''):'<p class="sub">No matching questions.</p>');
   out.innerHTML=h;
 }
@@ -728,13 +720,13 @@ async function drawBook(){
   const el=$('#book');bookUrls=[];Object.keys(bookTxt).forEach(k=>delete bookTxt[k]);
   for(const b of book){let u=b.file;try{const blob=await idbGet(b.file);if(blob)u=URL.createObjectURL(blob);}catch(e){}bookUrls.push(u);}
   const pub=f=>!!(bookRemote&&bookRemote.some(x=>x.file===f));
-  let h='<div class="box"><h2>Learn to Lead, Volume 1</h2><p class="sub">Open the book below, or type a word or phrase to find where it comes up in the chapters and which practice questions use it.</p></div>'+
+  let h='<div class="box"><h2>Read: Learn to Lead, Volume 1</h2><p class="sub">Open the book below, or type a word or phrase to find where it comes up in the chapters and which practice questions use it.</p></div>'+
     '<div class="box"><input type="text" id="srch" placeholder="Search the chapters and the questions" aria-label="Search the chapters and the questions" autocomplete="off"><div id="sres"></div></div><div id="bkview"></div>';
   const isTxt=f=>['txt','md'].includes(bookExt(f)),shown=book.map((b,i)=>i).filter(i=>admin||!isTxt(book[i].file));
   if(!admin&&!shown.length)h+='<div class="box"><p class="sub">The book files have not been added yet.</p></div>';
   else if(!book.length)h+='<div class="box"><p>No chapters have been added yet.</p></div>';
   else h+='<div class="box"><h2>The book</h2>'+shown.map(i=>{const b=book[i];return '<div class="item"><div><b>'+esc(b.title)+'</b>'+(admin&&isTxt(b.file)?'<div class="sub">Search text. Cadets cannot see this file, it is only searched.</div>':'')+(admin&&!pub(b.file)?'<div class="sub">Not published yet. Only you can see this one.</div>':'')+'</div><div class="row">'+
-    (['txt','md'].includes(bookExt(b.file))?'<button class="b" onclick="readText('+i+')">Read</button>':'<a class="b" href="'+esc(bookUrls[i])+'" target="_blank" rel="noopener">Open</a>')+
+    (['txt','md'].includes(bookExt(b.file))?'<button class="b" onclick="readText('+i+')">Read</button>':'<a class="b" href="'+esc(bookUrls[i])+(b.page?'#page='+b.page:'')+'" target="_blank" rel="noopener">Open</a>')+
     (admin?'<button class="tiny" onclick="bkMove('+i+',-1)">Up</button><button class="tiny" onclick="bkMove('+i+',1)">Down</button><button class="tiny" onclick="bkDel('+i+')">Remove</button>':'')+'</div></div>';}).join('')+'</div>';
   if(admin){
     const diff=hasLocalBook&&JSON.stringify(book)!==JSON.stringify(bookRemote||[]);
