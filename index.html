@@ -185,12 +185,13 @@ html[data-theme=eservices] .box{overflow:hidden}
 </dialog>
 <dialog id="cadetWelcome" aria-labelledby="cadetWelcomeTitle">
   <h2 id="cadetWelcomeTitle">Welcome to Wright Brothers Prep</h2>
-  <p>Before continuing, enter your initials and allow your study progress to be shared with approved squadron staff. Staff will see your initials and study progress, not your full name.</p>
+  <p>Before continuing, enter your first initial, full last name, and CAPID. By continuing, you allow approved squadron staff to see these identifiers and your study progress.</p>
   <div class="row">
     <label class="field">First initial <input id="welcomeFirst" maxlength="1" autocomplete="given-name" autocapitalize="characters" aria-label="First initial"></label>
-    <label class="field">Last initial <input id="welcomeLast" maxlength="1" autocomplete="family-name" autocapitalize="characters" aria-label="Last initial"></label>
+    <label class="field">Last name <input id="welcomeLast" maxlength="80" autocomplete="family-name" autocapitalize="words" aria-label="Last name"></label>
+    <label class="field">CAPID <input id="welcomeCapid" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="CAPID" placeholder="6-digit CAPID"></label>
   </div>
-  <p class="sub">Sharing includes study progress, missed questions/topics, study activity, and practice-test results. You must agree to sharing to use this study site.</p>
+  <p class="sub">Sharing includes your first initial, last name, full CAPID, study progress, missed questions/topics, study activity, and practice-test results. You must agree to sharing to use this study site. Only approved squadron staff can view your individual profile.</p>
   <p class="badtxt" id="welcomeError" role="alert"></p>
   <button class="b" id="welcomeContinue">Allow Study Data Sharing &amp; Continue</button>
 </dialog>
@@ -306,12 +307,15 @@ function applyCloudProgress(progress){if(!progress||typeof progress!=='object'||
 function scheduleCloudSave(){if(!cloudReady||!syncCode())return;clearTimeout(cloudTimer);cloudTimer=setTimeout(saveCloudProgress,900);}
 async function saveCloudProgress(){if(!cloudReady||!syncCode())return;if(cloudBusy){cloudQueued=true;return;}cloudBusy=true;try{await sbRpc('save_cadet_progress',{p_sync_code:syncCode(),p_progress:cloudSnapshot()});setSyncStatus('Progress synced.');}catch(e){setSyncStatus('Could not sync right now. Your progress is still saved on this device.');}finally{cloudBusy=false;if(cloudQueued){cloudQueued=false;scheduleCloudSave();}}}
 async function connectSyncCode(code){const c=String(code||'').trim().toUpperCase();if(!c)throw new Error('Enter your sync code.');const result=await sbRpc('get_cadet_progress',{p_sync_code:c});const row=Array.isArray(result)?result[0]:result;if(!row||!row.progress)throw new Error('That sync code was not found. Check it and try again.');localStorage.setItem('wb-sync-code',c);applyCloudProgress(row.progress);localStorage.setItem('wb-share-instructors',row.share_with_instructors?'true':'false');cloudReady=true;await saveCloudProgress();setSyncStatus('Connected. Your progress is synced on this device.');show('home');}
-async function createSyncProfile(){const first=($('#syncFirst')?.value||'').trim().toUpperCase(),last=($('#syncLast')?.value||'').trim().toUpperCase();if(!/^[A-Z]$/.test(first)||!/^[A-Z]$/.test(last)){setSyncStatus('Enter one letter for each initial.');return;}try{setSyncStatus('Creating your sync profile…');const result=await sbRpc('create_cadet_profile',{p_first_initial:first,p_last_initial:last});const code=typeof result==='string'?result:(Array.isArray(result)?result[0]:result);const sync=typeof code==='string'?code:(code?.create_cadet_profile||code?.sync_code||'');if(!sync)throw new Error('Profile was created, but the code could not be read. Check Supabase function output.');localStorage.setItem('wb-sync-code',sync);cloudReady=true;await saveCloudProgress();drawSettings();setSyncStatus('Your sync code is '+sync+'. Save it somewhere safe so you can use it on another device.');}catch(e){setSyncStatus('Setup failed: '+(e.message||'Unknown error'));}}
+async function createSyncProfile(){const first=($('#syncFirst')?.value||'').trim().toUpperCase(),last=($('#syncLast')?.value||'').trim(),capid=($('#syncCapid')?.value||'').trim();if(!/^[A-Z]$/.test(first)||!last||!/^[0-9]{6}$/.test(capid)){setSyncStatus('Enter one first initial, your full last name, and a 6-digit CAPID.');return;}try{setSyncStatus('Creating your sync profile…');const result=await sbRpc('create_cadet_profile',{p_first_initial:first,p_last_name:last,p_capid:capid});const code=typeof result==='string'?result:(Array.isArray(result)?result[0]:result);const sync=typeof code==='string'?code:(code?.create_cadet_profile||code?.sync_code||'');if(!sync)throw new Error('Profile was created, but the code could not be read. Check Supabase function output.');localStorage.setItem('wb-sync-code',sync);cloudReady=true;await saveCloudProgress();drawSettings();setSyncStatus('Your sync code is '+sync+'. Save it somewhere safe so you can use it on another device.');}catch(e){setSyncStatus('Setup failed: '+(e.message||'Unknown error'));}}
 async function completeCadetWelcome(){
   const first=($('#welcomeFirst').value||'').trim().toUpperCase();
-  const last=($('#welcomeLast').value||'').trim().toUpperCase();
+  const last=($('#welcomeLast').value||'').trim().replace(/\s+/g,' ');
+  const capid=($('#welcomeCapid').value||'').trim();
   const err=$('#welcomeError'),btn=$('#welcomeContinue');
-  if(!/^[A-Z]$/.test(first)||!/^[A-Z]$/.test(last)){err.textContent='Enter one letter for each initial.';return;}
+  if(!/^[A-Z]$/.test(first)){err.textContent='Enter one letter for your first initial.';return;}
+  if(!last||last.length>80||!/^[\p{L}][\p{L}' -]*$/u.test(last)){err.textContent='Enter your full last name using letters, spaces, apostrophes, or hyphens.';return;}
+  if(!/^[0-9]{6}$/.test(capid)){err.textContent='Enter your 6-digit CAPID.';return;}
   btn.disabled=true;err.textContent='Setting up your shared study profile…';
   try{
     let code=syncCode();
@@ -319,11 +323,12 @@ async function completeCadetWelcome(){
       const result=await sbRpc('get_cadet_progress',{p_sync_code:code});
       const row=Array.isArray(result)?result[0]:result;
       if(!row)throw new Error('Your saved sync profile could not be found. Check your connection or use your sync code in Settings.');
-      if(String(row.first_initial||'').toUpperCase()!==first||String(row.last_initial||'').toUpperCase()!==last){
-        throw new Error('Those initials do not match the sync profile already saved on this device. Please enter the initials for that profile.');
+      if(String(row.first_initial||'').toUpperCase()!==first||String(row.last_initial||'').toUpperCase()!==last.charAt(0).toUpperCase()){
+        throw new Error('Your first initial or the first letter of your last name does not match the saved sync profile.');
       }
+      await sbRpc('cadet_update_identity',{p_sync_code:code,p_first_initial:first,p_last_name:last,p_capid:capid});
     }else{
-      const result=await sbRpc('create_cadet_profile',{p_first_initial:first,p_last_initial:last});
+      const result=await sbRpc('create_cadet_profile',{p_first_initial:first,p_last_name:last,p_capid:capid});
       const value=typeof result==='string'?result:(Array.isArray(result)?result[0]:result);
       code=typeof value==='string'?value:(value?.create_cadet_profile||value?.sync_code||'');
       if(!code)throw new Error('The study profile was created, but its sync code could not be read. Please try again.');
@@ -331,7 +336,7 @@ async function completeCadetWelcome(){
     }
     await sbRpc('cadet_set_sharing',{p_sync_code:code,p_share:true});
     localStorage.setItem('wb-share-instructors','true');
-    localStorage.setItem('wb-cadet-onboarding-complete','true');
+    localStorage.setItem('wb-cadet-onboarding-v2','true');
     cloudReady=true;
     await saveCloudProgress();
     $('#cadetWelcome').close();
@@ -368,7 +373,7 @@ async function init(){
   if(Array.isArray(lb)){book=lb;hasLocalBook=true;}else book=bookRemote||[];
   await initCloudSync();
   show('home');
-  if(localStorage.getItem('wb-cadet-onboarding-complete')!=='true'){
+  if(localStorage.getItem('wb-cadet-onboarding-v2')!=='true'){
     $('#cadetWelcome').showModal();
     $('#welcomeFirst').focus();
   }
@@ -424,7 +429,8 @@ function show(t){
 $('#welcomeContinue').onclick=completeCadetWelcome;
 $('#cadetWelcome').addEventListener('cancel',e=>e.preventDefault());
 $('#welcomeFirst').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);});
-$('#welcomeLast').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);});
+$('#welcomeLast').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^\p{L}' -]/gu,'').slice(0,80);});
+$('#welcomeCapid').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);});
 
 /* Admin and staff access are verified by the Supabase Edge Function. */
 $('#cog').onclick=()=>show('settings');
@@ -813,13 +819,13 @@ applyTheme();
 function drawSettings(){
   const el=$('#settings'),qn=lsGet('wb-qn',20);
   let h='<div class="box"><h2>Settings</h2><p class="sub">Some preferences are saved on this device. Your study progress syncs when you connect a sync code.</p></div>';
-  h+='<div class="box"><h2>Study data sharing</h2><p>Study data sharing is required to use this site. Approved squadron staff can see your initials, study progress, missed topics/questions, study activity, and practice-test results.</p><p class="sub">Your full name, email address, and other personal details are not collected by this study profile.</p><p class="sub">'+(localStorage.getItem('wb-share-instructors')==='true'?'Sharing is enabled for this profile.':'Complete the welcome step to enable sharing.')+'</p></div>';
+  h+='<div class="box"><h2>Study data sharing</h2><p>Study data sharing is required to use this site. Approved squadron staff can see your first initial, full last name, full CAPID, study progress, missed topics/questions, study activity, and practice-test results.</p><p class="sub">Your last name and CAPID are stored with your study profile and are visible only to approved squadron staff.</p><p class="sub">'+(localStorage.getItem('wb-share-instructors')==='true'?'Sharing is enabled for this profile.':'Complete the welcome step to enable sharing.')+'</p></div>';
   if(chapters().length)h+='<div class="box"><h2>Study chapter</h2><p class="sub">Flashcards and Memorize use the chapter you pick. The Practice Test always uses all chapters.</p>'+chapBar()+'</div>';
   {const t=themeNow(),cur=THEMES.find(x=>x[0]===t)||THEMES[0];
    h+='<div class="box"><h2>Look of the site</h2><div class="chips" role="group" aria-label="Look of the site">'+THEMES.map(x=>'<button class="chip'+(x[0]===cur[0]?' on':'')+'" aria-pressed="'+(x[0]===cur[0])+'" onclick="setTheme(\''+x[0]+'\')"><span class="sw" style="background:'+x[3]+'"></span>'+x[1]+'</button>').join('')+'</div><p class="sub">'+cur[2]+' Saved on this device only.</p></div>';}
   const savedCode=syncCode();
   h+='<div class="box"><h2>Sync progress across devices</h2><p class="sub">Your study progress can follow you to another device. Your questions, settings, and files are not included.</p>'+
-    (savedCode?'<p><b>Sync code:</b> <code>'+esc(savedCode)+'</code></p><p class="sub">Keep this code private. Anyone with it can access and change this progress.</p>':'<div class="row"><label class="field">First initial <input id="syncFirst" maxlength="1" autocomplete="off"></label><label class="field">Last initial <input id="syncLast" maxlength="1" autocomplete="off"></label><button class="b" id="syncCreate">Create sync code</button></div><p class="sub">Already have a code? Enter it below to load your progress.</p>')+
+    (savedCode?'<p><b>Sync code:</b> <code>'+esc(savedCode)+'</code></p><p class="sub">Keep this code private. Anyone with it can access and change this progress.</p>':'<div class="row"><label class="field">First initial <input id="syncFirst" maxlength="1" autocomplete="off"></label><label class="field">Last name <input id="syncLast" maxlength="80" autocomplete="family-name"></label><label class="field">CAPID <input id="syncCapid" maxlength="6" inputmode="numeric" autocomplete="off"></label><button class="b" id="syncCreate">Create sync code</button></div><p class="sub">Already have a code? Enter it below to load your progress.</p>')+
     '<div class="row"><input id="syncCodeInput" type="text" placeholder="Enter your sync code (CD-…)" autocomplete="off" aria-label="Sync code"><button class="b alt" id="syncConnect">Use sync code</button></div><p class="sub" id="syncStatus">'+(savedCode?'This device is set up to sync.':'Not connected yet.')+'</p></div>';
   h+='<div class="box"><h2>Practice test length</h2><label class="field">Questions per test <select id="sqn">'+[10,20,30,40,50,0].map(n=>'<option value="'+n+'"'+(n===qn?' selected':'')+'>'+(n||'All')+'</option>').join('')+'</select></label><p class="sub">Each test pulls random questions. If there are fewer available, it uses all of them.</p></div>';
   h+='<div class="box"><h2>Your progress</h2><div class="row">'+
@@ -846,12 +852,12 @@ async function loadInstructorDashboard(){
     const studyDays=stats.reduce((a,x)=>a+x.days,0);const subjectMap={};
     stats.forEach(x=>Object.entries(x.topics).forEach(([k,v])=>{subjectMap[k]??=0;subjectMap[k]+=v.misses;}));
     const subjects=Object.entries(subjectMap).map(([subject,misses])=>({subject,misses})).sort((a,b)=>b.misses-a.misses);
-    out.innerHTML='<div class="tiles"><div class="box"><p class="sub">Cadets sharing progress</p><div class="score">'+cadets.length+'</div></div><div class="box"><p class="sub">Average mastery</p><div class="score">'+avg+'%</div></div><div class="box"><p class="sub">Total study days recorded</p><div class="score">'+studyDays+'</div></div></div><div class="box"><h2>Cadet list</h2>'+(cadets.length?cadets.map((c,i)=>{const st=statData(c.progress);const pc=st.total?Math.round(st.known/st.total*100):0;return '<div class="item"><div><b>'+esc(c.first_initial)+'. '+esc(c.last_initial)+'.</b><div class="sub">'+pc+'% mastery · '+st.missed+' topics/questions to revisit · '+st.days+' study days</div></div><div class="row"><button class="b alt" onclick="showCadetReport('+i+')">View report</button><button class="b danger" onclick="deleteCadet('+i+')">Delete</button></div></div>';}).join(''):'<p class="sub">No cadets have opted in yet.</p>')+'</div><div class="box"><h2>Squadron subject analysis</h2>'+(subjects.length?subjects.map(x=>'<div class="item"><b>'+esc(x.subject)+'</b><span>'+x.misses+' recorded misses</span></div>').join(''):'<p class="sub">Not enough shared data yet.</p>')+'</div><div class="box" id="cadetDetail"><p class="sub">Select a cadet to view an individual report.</p></div>';
+    out.innerHTML='<div class="tiles"><div class="box"><p class="sub">Cadets sharing progress</p><div class="score">'+cadets.length+'</div></div><div class="box"><p class="sub">Average mastery</p><div class="score">'+avg+'%</div></div><div class="box"><p class="sub">Total study days recorded</p><div class="score">'+studyDays+'</div></div></div><div class="box"><h2>Cadet list</h2>'+(cadets.length?cadets.map((c,i)=>{const st=statData(c.progress);const pc=st.total?Math.round(st.known/st.total*100):0;return '<div class="item"><div><b>'+esc(c.first_initial)+'. '+esc(c.last_name||c.last_initial)+ '</b><div class="sub">CAPID: '+esc(c.capid||'Not entered')+' · '+pc+'% mastery · '+st.missed+' topics/questions to revisit · '+st.days+' study days</div></div><div class="row"><button class="b alt" onclick="showCadetReport('+i+')">View report</button><button class="b danger" onclick="deleteCadet('+i+')">Delete</button></div></div>';}).join(''):'<p class="sub">No cadets have opted in yet.</p>')+'</div><div class="box"><h2>Squadron subject analysis</h2>'+(subjects.length?subjects.map(x=>'<div class="item"><b>'+esc(x.subject)+'</b><span>'+x.misses+' recorded misses</span></div>').join(''):'<p class="sub">Not enough shared data yet.</p>')+'</div><div class="box" id="cadetDetail"><p class="sub">Select a cadet to view an individual report.</p></div>';
   }catch(e){out.innerHTML='<p class="badtxt">Could not load squadron data: '+esc(e.message||'Unknown error')+'</p><p class="sub">If this is the first setup, deploy the staff-access Edge Function and run its SQL setup script.</p>';}
 }
 async function deleteCadet(i){
   const c=(instructorDashboardData?.cadets||[])[i];if(!c)return;
-  const initials=String(c.first_initial||'')+'. '+String(c.last_initial||'')+'.';
+  const initials=String(c.first_initial||'')+'. '+String(c.last_name||c.last_initial||'');
   if(!c.id){alert('This profile does not include a database ID. Refresh the dashboard and try again.');return;}
   if(!confirm('Permanently delete cadet '+initials+' and all study progress saved to this profile? This cannot be undone.'))return;
   try{
@@ -861,7 +867,7 @@ async function deleteCadet(i){
     await loadInstructorDashboard();
   }catch(e){alert('Could not delete this cadet: '+(e.message||'Unknown error'));}
 }
-function showCadetReport(i){const c=(instructorDashboardData?.cadets||[])[i];if(!c)return;const st=statData(c.progress),pc=st.total?Math.round(st.known/st.total*100):0;$('#cadetDetail').innerHTML='<h2>Individual cadet report</h2><p><b>'+esc(c.first_initial)+'. '+esc(c.last_initial)+'.</b></p><p>Mastery: <b>'+pc+'%</b> · Questions marked known: '+st.known+'/'+st.total+' · Recorded misses: '+st.missCount+' · Study days: '+st.days+'</p>'+(st.last?'<p>Latest test: '+st.last.pct+'% · Best: '+(st.last.best||st.last.pct)+'%</p>':'<p class="sub">No practice-test score recorded.</p>')+Object.entries(st.topics).map(([k,v])=>'<div class="item"><b>'+esc(k)+'</b><span>'+v.known+'/'+v.total+' known · '+v.misses+' misses</span></div>').join('');}
+function showCadetReport(i){const c=(instructorDashboardData?.cadets||[])[i];if(!c)return;const st=statData(c.progress),pc=st.total?Math.round(st.known/st.total*100):0;$('#cadetDetail').innerHTML='<h2>Individual cadet report</h2><p><b>'+esc(c.first_initial)+'. '+esc(c.last_name||c.last_initial)+'</b></p><p>CAPID: <b>'+esc(c.capid||'Not entered')+'</b></p><p>Mastery: <b>'+pc+'%</b> · Questions marked known: '+st.known+'/'+st.total+' · Recorded misses: '+st.missCount+' · Study days: '+st.days+'</p>'+(st.last?'<p>Latest test: '+st.last.pct+'% · Best: '+(st.last.best||st.last.pct)+'%</p>':'<p class="sub">No practice-test score recorded.</p>')+Object.entries(st.topics).map(([k,v])=>'<div class="item"><b>'+esc(k)+'</b><span>'+v.known+'/'+v.total+' known · '+v.misses+' misses</span></div>').join('');}
 function drawInstructorAdmin(){
   const el=$('#instructorAdminContent'),dash=$('#instructorDashboardAdmin');if(!el)return;
   if(!admin||!staffSession){el.innerHTML='<p class="sub">Unlock Admin with the squadron logo password to view staff reports.</p>';if(dash)dash.innerHTML='';return;}
