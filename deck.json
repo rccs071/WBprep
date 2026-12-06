@@ -6,7 +6,8 @@
    "Rank",
    "Charisma",
    "Experience"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "The Air Force describes the warrior spirit as a condition of the what?",
@@ -15,7 +16,8 @@
    "Mind",
    "Body",
    "Uniform"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "In the warrior spirit, what does a warrior defend?",
@@ -24,7 +26,8 @@
    "Their rank",
    "Their squadron's reputation",
    "Their territory"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which is NOT a benefit of the warrior spirit listed in Chapter 1?",
@@ -33,7 +36,8 @@
    "A clear conscience",
    "A good reputation",
    "An environment of trust and respect"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which is NOT one of CAP's four Core Values?",
@@ -42,7 +46,8 @@
    "Integrity First",
    "Excellence in All We Do",
    "Respect"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which Core Value is the willingness to do what is right even when no one is looking?",
@@ -51,7 +56,8 @@
    "Volunteer Service",
    "Respect",
    "Excellence in All We Do"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which Core Value is described as 'selflessness'?",
@@ -60,7 +66,8 @@
    "Integrity First",
    "Respect",
    "Excellence in All We Do"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which Core Value calls for continuous self-improvement and your best effort?",
@@ -69,7 +76,8 @@
    "Integrity First",
    "Volunteer Service",
    "Respect"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which Core Value challenges cadets to defend human dignity?",
@@ -78,7 +86,8 @@
    "Integrity First",
    "Volunteer Service",
    "Excellence in All We Do"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "The book calls the Core Values the ___ to CAP.",
@@ -87,7 +96,8 @@
    "Ticket to promotion",
    "Foundation for rank",
    "Final exam"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "How do the Core Values relate to religion?",
@@ -96,7 +106,8 @@
    "They replace religious beliefs",
    "They are based on one specific religion",
    "They conflict with most religions"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "What is self-awareness?",
@@ -105,7 +116,8 @@
    "The ability to control other people's actions",
    "Knowing the rules of drill",
    "Confidence in front of a crowd"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which term means the ability to direct your thoughts, emotions, and actions toward a meaningful purpose?",
@@ -114,7 +126,8 @@
    "Self-awareness",
    "Attitude",
    "Accountability"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "The word 'discipline' traces back to 'disciple.' What is a disciple?",
@@ -123,7 +136,8 @@
    "A person who gives orders",
    "A member of the military",
    "A young leader"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which activities does Chapter 1 say help cadets build self-discipline?",
@@ -132,7 +146,8 @@
    "Avoiding anything unpleasant",
    "Skipping meetings when tired",
    "Memorizing the chain of command"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "What is attitude?",
@@ -141,7 +156,8 @@
    "A person's rank",
    "A set of written rules",
    "A person's natural talent"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Why is a positive attitude especially important for leaders?",
@@ -150,7 +166,8 @@
    "It guarantees promotion",
    "It replaces training",
    "It means never disagreeing"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "A positive attitude begins with realizing what?",
@@ -159,7 +176,8 @@
    "Attitude is inherited",
    "Attitude depends on rank",
    "Attitude cannot be changed"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "What is an oath?",
@@ -168,7 +186,8 @@
    "A casual agreement",
    "A military order",
    "A written contract"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Under the Cadet Oath, when would a cadet NOT have to obey an officer?",
@@ -177,7 +196,8 @@
    "When they disagree with the order",
    "When the officer is a senior member",
    "When they are tired"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "What is the root of all military customs and courtesies?",
@@ -186,7 +206,8 @@
    "Fear of punishment",
    "Tradition for its own sake",
    "Differences in rank"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Are customs and courtesies, like the salute, a mark of inferiority?",
@@ -195,7 +216,8 @@
    "Yes, they show who is better",
    "Yes, but only for new cadets",
    "Only when saluting officers"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "The salute traces back to which custom?",
@@ -204,7 +226,8 @@
    "Sailors greeting their captains",
    "Roman soldiers honoring emperors",
    "Soldiers showing they were unarmed"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Where are salutes normally exchanged?",
@@ -213,7 +236,8 @@
    "Indoors",
    "Only in formation",
    "Only at ceremonies"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Who initiates a salute?",
@@ -222,7 +246,8 @@
    "The senior person",
    "Whoever notices first",
    "The person closer to the door"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "When in formation, who salutes for the cadets?",
@@ -231,7 +256,8 @@
    "Every cadet individually",
    "The first sergeant only",
    "No one"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which position is the 'position of honor'?",
@@ -240,7 +266,8 @@
    "The left",
    "The front",
    "The center"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "When making an introduction, who is introduced to whom?",
@@ -249,7 +276,8 @@
    "The senior person is introduced to the junior person",
    "The person you know best is introduced first",
    "Rank does not matter"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "When reporting to an officer indoors, how far from the officer or desk do you halt?",
@@ -258,7 +286,8 @@
    "1 pace",
    "3 paces",
    "5 paces"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Wearing the uniform is a ___.",
@@ -267,7 +296,8 @@
    "Right earned at joining",
    "Choice for ceremonies only",
    "Requirement only for formal events"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Why does image matter when you wear the uniform?",
@@ -276,7 +306,8 @@
    "Only your squadron sees you",
    "It determines your promotion date",
    "Uniforms hide individual identity"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "What does a unit's performance on the drill field measure?",
@@ -285,7 +316,8 @@
    "Their physical fitness",
    "Their academic grades",
    "Their uniform costs"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "What is the first important step in learning drill?",
@@ -294,7 +326,8 @@
    "Learning the manual of arms",
    "Commanding a parade",
    "Marching in column"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "What is the chain of command?",
@@ -303,7 +336,8 @@
    "A list of CAP awards",
    "A set of drill commands",
    "The cadet training schedule"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Why does the chain of command give final responsibility to a single individual?",
@@ -312,7 +346,8 @@
    "It is cheaper to run",
    "Committees are not allowed",
    "It is easier to train people"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "What does 'jumping the chain' mean?",
@@ -321,7 +356,8 @@
    "Being promoted two ranks at once",
    "Skipping a drill command",
    "Reporting to an officer indoors"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Where does the chain of command work best at resolving issues?",
@@ -330,7 +366,8 @@
    "At the highest possible level",
    "By committee",
    "By the national commander"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which CAP commander leads all the groups and squadrons in a state?",
@@ -339,7 +376,8 @@
    "Region commander",
    "Group commander",
    "Squadron commander"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which CAP commander leads a handful of wings within a geographic area?",
@@ -348,7 +386,8 @@
    "Wing commander",
    "Group commander",
    "National commander"
-  ]
+  ],
+  "ch": 1
  },
  {
   "q": "Which CAP unit is CAP's 'hometown' organization and regarded as the most important?",
@@ -357,7 +396,635 @@
    "Group",
    "Wing",
    "Region"
-  ]
+  ],
+  "ch": 1
+ },
+ {
+  "q": "Which prisoner of war, held over seven years in the 'Hanoi Hilton,' is the book's example of Integrity First?",
+  "a": "James Bond Stockdale",
+  "w": [
+   "Lou Gehrig",
+   "William Pitsenbarger",
+   "Jimmy Doolittle"
+  ],
+  "e": "Vice Admiral Stockdale's integrity proved stronger than his body, and he received the Medal of Honor.",
+  "ch": 1
+ },
+ {
+  "q": "Which baseball star, diagnosed with ALS at age 37, is the book's example of a positive attitude?",
+  "a": "Lou Gehrig",
+  "w": [
+   "Rick Monday",
+   "Babe Ruth",
+   "Joe DiMaggio"
+  ],
+  "e": "Gehrig still called himself the luckiest man on the face of the earth.",
+  "ch": 1
+ },
+ {
+  "q": "What promise does having a warrior spirit mean you make to yourself?",
+  "a": "You will not lie, cheat, or steal, even if everyone else does",
+  "w": [
+   "You will never lose a fight",
+   "You will always obey every order",
+   "You will win at any cost"
+  ],
+  "e": "A warrior defends personal honor by refusing to lie, cheat, or steal, even when others do.",
+  "ch": 1
+ },
+ {
+  "q": "How does the book compare the warrior spirit to a muscle?",
+  "a": "It grows stronger as you exercise it",
+  "w": [
+   "It weakens the more you use it",
+   "It is fixed at birth",
+   "It only develops in combat"
+  ],
+  "e": "By overcoming small daily challenges you strengthen your character for bigger ones.",
+  "ch": 1
+ },
+ {
+  "q": "Which benefit of the warrior spirit means freedom from shame and embarrassment?",
+  "a": "A clear conscience",
+  "w": [
+   "A good reputation",
+   "An environment of trust and respect",
+   "Faster promotion"
+  ],
+  "e": "With a clear conscience you take pride in your actions.",
+  "ch": 1
+ },
+ {
+  "q": "What does a good reputation do for someone with a warrior spirit?",
+  "a": "Opens doors that are closed to people whose honor is questionable",
+  "w": [
+   "Guarantees a higher rank",
+   "Removes the need for rules",
+   "Keeps others from disagreeing with them"
+  ],
+  "e": "People who display a warrior spirit earn trust and respect, and their leaders take note.",
+  "ch": 1
+ },
+ {
+  "q": "When does CAP expect its members to display the Core Values?",
+  "a": "At all times",
+  "w": [
+   "Only at meetings",
+   "Only while in uniform",
+   "Only during emergency missions"
+  ],
+  "e": "The Core Values are the four basic qualities CAP expects all members to display at all times.",
+  "ch": 1
+ },
+ {
+  "q": "Integrity is described as a ___ guiding your every decision.",
+  "a": "moral compass or inner voice",
+  "w": [
+   "scorecard",
+   "chain of command",
+   "set of orders"
+  ],
+  "e": "Integrity is the willingness to do what is right, even when no one is looking.",
+  "ch": 1
+ },
+ {
+  "q": "Which describes a person of integrity?",
+  "a": "They do not blame others for their mistakes or take credit for others' work",
+  "w": [
+   "They hide mistakes until someone asks",
+   "They take credit for the team's successes",
+   "They follow orders without thinking"
+  ],
+  "e": "A person of integrity is honest and morally courageous and can be counted on to fulfill responsibilities.",
+  "ch": 1
+ },
+ {
+  "q": "Integrity is called the ___ of military service.",
+  "a": "cornerstone",
+  "w": [
+   "reward",
+   "uniform",
+   "ceremony"
+  ],
+  "e": "The book calls integrity the cornerstone of military service.",
+  "ch": 1
+ },
+ {
+  "q": "Why is the Core Value of Volunteer Service especially important to CAP?",
+  "a": "CAP is entrusted with performing life-saving missions",
+  "w": [
+   "CAP members are paid for their work",
+   "It is required on every promotion test",
+   "It replaces the other Core Values"
+  ],
+  "e": "Volunteer Service is about selflessness: the needs of the team and the people we help come first.",
+  "ch": 1
+ },
+ {
+  "q": "Which Core Value is shown when experienced cadets mentor and train new cadets?",
+  "a": "Volunteer Service",
+  "w": [
+   "Respect",
+   "Integrity First",
+   "Excellence in All We Do"
+  ],
+  "e": "Volunteer Service is evident when experienced cadets mentor and train new cadets.",
+  "ch": 1
+ },
+ {
+  "q": "Which Core Value assumes that friends and even strangers act in good faith, giving them the benefit of the doubt?",
+  "a": "Respect",
+  "w": [
+   "Integrity First",
+   "Volunteer Service",
+   "Excellence in All We Do"
+  ],
+  "e": "A respectful person treats others as they would like to be treated and accepts each individual in a spirit of tolerance.",
+  "ch": 1
+ },
+ {
+  "q": "What does genuine self-awareness require?",
+  "a": "Incredible honesty",
+  "w": [
+   "A high rank",
+   "Approval from others",
+   "A good memory"
+  ],
+  "e": "Everyone has strengths and weaknesses, but it is not always easy to admit our shortcomings, even to ourselves.",
+  "ch": 1
+ },
+ {
+  "q": "A self-aware leader who knows they are weak in math should do what?",
+  "a": "Budget more time for math homework",
+  "w": [
+   "Avoid math classes",
+   "Ask someone else to do the work",
+   "Ignore the weakness"
+  ],
+  "e": "Use self-awareness to your advantage by planning around your known weaknesses.",
+  "ch": 1
+ },
+ {
+  "q": "In short, self-discipline is ___.",
+  "a": "willpower",
+  "w": [
+   "luck",
+   "natural talent",
+   "rank"
+  ],
+  "e": "Self-discipline is a deep sense of commitment: if you do not control your emotions, they will control you.",
+  "ch": 1
+ },
+ {
+  "q": "Through self-awareness you monitor your actions. What does self-discipline add?",
+  "a": "It lets you change your behavior to match your long-term goals",
+  "w": [
+   "It lets you give orders to others",
+   "It tells you what others think of you",
+   "It removes the need for goals"
+  ],
+  "e": "Self-discipline takes self-awareness a step further by aligning your behavior with your long-term goals.",
+  "ch": 1
+ },
+ {
+  "q": "Why is self-discipline especially important for a leader?",
+  "a": "If you cannot lead yourself, you cannot be trusted to lead others",
+  "w": [
+   "It earns a higher rank",
+   "It replaces training",
+   "It means never showing emotion"
+  ],
+  "e": "If you cannot control your own actions, how can you be trusted to lead others?",
+  "ch": 1
+ },
+ {
+  "q": "How can other people see your attitude, even though it exists in your mind?",
+  "a": "Through facial expressions, gestures, posture, and tone of voice",
+  "w": [
+   "They cannot see it",
+   "Only through your rank",
+   "Only through what you say out loud"
+  ],
+  "e": "The care you put into your uniform, your test scores, and your work also show your attitude.",
+  "ch": 1
+ },
+ {
+  "q": "Why does a positive attitude often help young leaders get opportunities?",
+  "a": "They are often chosen for prestigious jobs over brighter, more experienced people with poor attitudes",
+  "w": [
+   "It lets them skip training",
+   "It guarantees they win every dispute",
+   "It makes rank unnecessary"
+  ],
+  "e": "If your attitude is positive, people know they can work with you.",
+  "ch": 1
+ },
+ {
+  "q": "According to the book, good attitudes arise from what?",
+  "a": "Understanding",
+  "w": [
+   "Punishment",
+   "Competition",
+   "Seniority"
+  ],
+  "e": "If you understand the reason for drill or the uniform, the rules become more meaningful and appreciation brings a positive attitude.",
+  "ch": 1
+ },
+ {
+  "q": "What does the sports idea of 'home field advantage' illustrate?",
+  "a": "Attitudes and enthusiasm are contagious",
+  "w": [
+   "Rank matters more than skill",
+   "Teams play better alone",
+   "Practice is unnecessary"
+  ],
+  "e": "As fans cheer, their enthusiasm inspires the team, whose performance increases.",
+  "ch": 1
+ },
+ {
+  "q": "According to the book, who must answer for their actions?",
+  "a": "Everyone, regardless of rank",
+  "w": [
+   "Only junior members",
+   "Only cadets",
+   "No one who holds high office"
+  ],
+  "e": "Even the president is accountable to the American people.",
+  "ch": 1
+ },
+ {
+  "q": "In the first line of the Cadet Oath, what does being 'faithful' mean?",
+  "a": "Being true and doing what you say you will do",
+  "w": [
+   "Never missing a meeting",
+   "Obeying all orders",
+   "Wearing the uniform"
+  ],
+  "e": "You are saying you understand what you are getting into and freely choose to become a cadet.",
+  "ch": 1
+ },
+ {
+  "q": "What does the oath line 'participate actively in unit activities' promise?",
+  "a": "To be enthusiastic about what cadets do",
+  "w": [
+   "To lead every activity",
+   "To avoid optional events",
+   "To pay unit dues"
+  ],
+  "e": "You joined CAP looking forward to great activities, so naturally you intend to take part.",
+  "ch": 1
+ },
+ {
+  "q": "How does the book define the word 'cadet'?",
+  "a": "A young person in training to become a leader",
+  "w": [
+   "A junior member of the Air Force",
+   "A person who obeys without question",
+   "A student of drill"
+  ],
+  "e": "A cadet's primary job is to learn how to lead.",
+  "ch": 1
+ },
+ {
+  "q": "Why does the book say everything CAP does is 'altruistic'?",
+  "a": "It is for the benefit of others, not ourselves personally",
+  "w": [
+   "It is done for pay",
+   "It is required by law",
+   "It is only for cadets"
+  ],
+  "e": "CAP is a volunteer organization whose main purpose is community service.",
+  "ch": 1
+ },
+ {
+  "q": "What do American military officers pledge to defend?",
+  "a": "The Constitution",
+  "w": [
+   "Their commander",
+   "The president personally",
+   "Their unit's honor"
+  ],
+  "e": "In America, oaths support noble principles and democratic ideals rather than a person.",
+  "ch": 1
+ },
+ {
+  "q": "Which is an example the book gives of someone swearing an oath?",
+  "a": "A witness testifying in court",
+  "w": [
+   "A student taking a quiz",
+   "A cadet saluting an officer",
+   "A customer paying a bill"
+  ],
+  "e": "Others include the president taking office and military members enlisting or being commissioned.",
+  "ch": 1
+ },
+ {
+  "q": "When walking with an officer, where does the junior person walk?",
+  "a": "On the left",
+  "w": [
+   "On the right",
+   "Directly behind",
+   "Wherever is closest to the door"
+  ],
+  "e": "The right is the position of honor.",
+  "ch": 1
+ },
+ {
+  "q": "If an officer who outranks everyone present enters a room, who commands 'Room, ATTENTION'?",
+  "a": "The first person to notice",
+  "w": [
+   "The senior cadet only",
+   "The officer",
+   "The flight commander only"
+  ],
+  "e": "In a classroom or work setting, these customs are usually relaxed.",
+  "ch": 1
+ },
+ {
+  "q": "Indoors, when do you salute officers?",
+  "a": "Only when formally reporting",
+  "w": [
+   "Every time you pass one",
+   "Never",
+   "Only at ceremonies"
+  ],
+  "e": "Salutes are normally exchanged only outdoors.",
+  "ch": 1
+ },
+ {
+  "q": "What does the book say to do when in doubt about whether to salute?",
+  "a": "Salute",
+  "w": [
+   "Wait for the officer to act first",
+   "Come to attention instead",
+   "Ask a friend"
+  ],
+  "e": "Anyone may render a salute at any time if they believe one is warranted.",
+  "ch": 1
+ },
+ {
+  "q": "Why did the right hand become the hand used to salute?",
+  "a": "It was the sword hand, so raising it was a sign of trust",
+  "w": [
+   "Kings always used their right hands",
+   "It was the hand closest to the heart",
+   "The left hand carried a flag in battle"
+  ],
+  "e": "Etiquette decreed that friendly knights salute with their right hands.",
+  "ch": 1
+ },
+ {
+  "q": "How many times do you knock when reporting to an officer's door?",
+  "a": "Twice",
+  "w": [
+   "Once",
+   "Three times",
+   "You do not knock"
+  ],
+  "e": "First check your uniform, then knock twice and wait for permission to enter.",
+  "ch": 1
+ },
+ {
+  "q": "When reporting to an officer, what do you say after you salute?",
+  "a": "Sir, Cadet (Last Name) reporting as ordered",
+  "w": [
+   "Cadet (Last Name) is here",
+   "Reporting for duty, sir",
+   "Permission to speak, sir"
+  ],
+  "e": "Halt 2 paces from the officer or desk, salute, and report.",
+  "ch": 1
+ },
+ {
+  "q": "After an officer says 'Dismissed,' what do you do before saluting?",
+  "a": "Come to attention and take one step backward",
+  "w": [
+   "Turn around and leave",
+   "Take two steps forward",
+   "Say thank you and stand at ease"
+  ],
+  "e": "Then salute, wait for the officer to return it, perform an about face, and exit.",
+  "ch": 1
+ },
+ {
+  "q": "As a rule of thumb, who is introduced to whom when people have no military grade?",
+  "a": "Younger people are introduced to older people",
+  "w": [
+   "Older people are introduced to younger people",
+   "The person you know best is introduced first",
+   "It does not matter"
+  ],
+  "e": "People without a formal title are also introduced to those who have one.",
+  "ch": 1
+ },
+ {
+  "q": "The book calls the uniform what?",
+  "a": "The Core Values in cloth form",
+  "w": [
+   "A badge of rank",
+   "A costume",
+   "A requirement for school"
+  ],
+  "e": "Uniforms are a visual representation of a person's commitment to the team.",
+  "ch": 1
+ },
+ {
+  "q": "By paying attention to uniform details, what do cadets learn to value?",
+  "a": "Accuracy and precision",
+  "w": [
+   "Speed",
+   "Competition",
+   "Fashion"
+  ],
+  "e": "Details like chevron placement may seem petty, but they teach attention to detail.",
+  "ch": 1
+ },
+ {
+  "q": "CAP is the U.S. Air Force ___.",
+  "a": "Auxiliary",
+  "w": [
+   "Reserve",
+   "Academy",
+   "Honor Guard"
+  ],
+  "e": "Because CAP is the Air Force Auxiliary and cadets wear an Air Force-style uniform, there is a special obligation to wear it properly.",
+  "ch": 1
+ },
+ {
+  "q": "Which is one of the book's tips for looking sharp in uniform?",
+  "a": "Prepare your uniform the night before",
+  "w": [
+   "Lean against things to rest",
+   "Skip ironing",
+   "Wear it loose for comfort"
+  ],
+  "e": "Other tips: keep track of your insignia and ask a buddy to tell you if anything is incorrect.",
+  "ch": 1
+ },
+ {
+  "q": "Which group is nicknamed 'Ambassadors in Blue'?",
+  "a": "The U.S. Air Force Honor Guard Drill Team",
+  "w": [
+   "CAP squadron commanders",
+   "Cadet NCOs",
+   "Air Force Academy cadets"
+  ],
+  "e": "Drill Team members know they represent the entire Air Force, and their standard is perfection.",
+  "ch": 1
+ },
+ {
+  "q": "What does the book say about authority and responsibility?",
+  "a": "They are always linked",
+  "w": [
+   "Authority comes without responsibility",
+   "Only responsibility matters",
+   "They apply only to officers"
+  ],
+  "e": "If you get one, you get the other.",
+  "ch": 1
+ },
+ {
+  "q": "What does the story of General Eisenhower on D-Day illustrate?",
+  "a": "The chain of command in action",
+  "w": [
+   "The great man theory",
+   "Procrastination",
+   "The ethical trap"
+  ],
+  "e": "After years of planning, Eisenhower issued no commands on D-Day and waited for news to come up the chain.",
+  "ch": 1
+ },
+ {
+  "q": "Which CAP units are optional and usually found in large states?",
+  "a": "Groups",
+  "w": [
+   "Squadrons",
+   "Wings",
+   "Regions"
+  ],
+  "e": "A group commander leads a handful of squadrons.",
+  "ch": 1
+ },
+ {
+  "q": "What is the usual grade of CAP's national commander?",
+  "a": "Major General",
+  "w": [
+   "Colonel",
+   "Brigadier General",
+   "Lieutenant Colonel"
+  ],
+  "e": "The national commander leads all CAP units.",
+  "ch": 1
+ },
+ {
+  "q": "Who created the CAP Board of Governors?",
+  "a": "The U.S. Congress",
+  "w": [
+   "The Air Force Chief of Staff",
+   "The national commander",
+   "The wing commanders"
+  ],
+  "e": "It is a committee of Air Force, CAP, and community leaders who oversee and govern CAP.",
+  "ch": 1
+ },
+ {
+  "q": "To whom are all public institutions, including CAP, ultimately accountable?",
+  "a": "The American people",
+  "w": [
+   "The president",
+   "Congress",
+   "The Air Force"
+  ],
+  "e": "America is built on democratic principles.",
+  "ch": 1
+ },
+ {
+  "q": "Which cadet position supervises the cadet support staff and manages the corps' administrative programs?",
+  "a": "Cadet Executive Officer",
+  "w": [
+   "Cadet First Sergeant",
+   "Cadet Deputy Commander",
+   "Cadet Flight Commander"
+  ],
+  "e": "The Executive Officer typically holds the grade of C/Maj to C/Lt Col.",
+  "ch": 1
+ },
+ {
+  "q": "Which cadet position takes charge of the squadron in the commander's absence?",
+  "a": "Cadet Deputy Commander",
+  "w": [
+   "Cadet Executive Officer",
+   "Cadet First Sergeant",
+   "Cadet Flight Sergeant"
+  ],
+  "e": "The Deputy Commander also supervises and mentors the flight commanders.",
+  "ch": 1
+ },
+ {
+  "q": "Which cadet position is NOT in a basic cadet's direct chain of command?",
+  "a": "Cadet Executive Officer",
+  "w": [
+   "Cadet Flight Commander",
+   "Cadet Flight Sergeant",
+   "Cadet Element Leader"
+  ],
+  "e": "The First Sergeant, Executive Officer, and Deputy Commander are not in the basic cadet's direct chain.",
+  "ch": 1
+ },
+ {
+  "q": "Which grades typically serve as Cadet Flight Commanders?",
+  "a": "C/2nd Lt to C/Capt",
+  "w": [
+   "C/AB to C/TSgt",
+   "C/MSgt to C/CMSgt",
+   "C/Maj to C/Col"
+  ],
+  "e": "Flight commanders supervise the flight sergeant and element leaders and develop their leadership skills.",
+  "ch": 1
+ },
+ {
+  "q": "According to the book, a person's leadership ability comes from which two sources?",
+  "a": "Natural talent, and leadership education, training, and experience",
+  "w": [
+   "Rank and seniority",
+   "Family and wealth",
+   "Luck and timing"
+  ],
+  "e": "Leadership can be developed by everyone through careful study and hands-on training.",
+  "ch": 1
+ },
+ {
+  "q": "What is Volume One of the cadet leadership program called?",
+  "a": "Personal Leadership",
+  "w": [
+   "Team Leadership",
+   "Command and Control",
+   "Character Building"
+  ],
+  "e": "The first step in a cadet's journey is learning how to lead yourself.",
+  "ch": 1
+ },
+ {
+  "q": "What is infinitely more important for a leader than how they think or what they say?",
+  "a": "How they act",
+  "w": [
+   "Their rank",
+   "Their appearance",
+   "Their education"
+  ],
+  "e": "A good leader leads by example.",
+  "ch": 1
+ },
+ {
+  "q": "What is the simplest form of military courtesy?",
+  "a": "The salute",
+  "w": [
+   "Coming to attention",
+   "Reporting to an officer",
+   "Making introductions"
+  ],
+  "e": "Centuries after its creation, the salute remains a sign of friendship and mutual respect.",
+  "ch": 1
  },
  {
   "q": "Where does the title 'cadet' originate?",
@@ -366,7 +1033,8 @@
    "The Roman army",
    "The British navy",
    "The first U.S. military academy"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is self-management?",
@@ -375,7 +1043,8 @@
    "Managing a team's schedule",
    "Following orders without question",
    "Delegating your tasks to others"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "A goal is described as a dream with a what?",
@@ -384,7 +1053,8 @@
    "Reward",
    "Plan",
    "Partner"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is a 'future picture'?",
@@ -393,7 +1063,8 @@
    "A photo of your cadet achievements",
    "A schedule of upcoming events",
    "A list of past successes"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is the best way to set goals, according to Chapter 2?",
@@ -402,7 +1073,8 @@
    "Start with today's tasks and build up",
    "Copy a friend's goals",
    "Set only short-range goals"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is the first step in the goal-setting process?",
@@ -411,7 +1083,8 @@
    "Write the steps down",
    "Set a deadline",
    "Ask for rewards"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is step 1 of the ethical decision-making process?",
@@ -420,7 +1093,8 @@
    "Get the facts",
    "Brainstorm options",
    "Decide and act"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is step 2 of the ethical decision-making process?",
@@ -429,7 +1103,8 @@
    "Weigh your options",
    "Consider your values",
    "Re-evaluate the decision"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "While brainstorming, what should you NOT do?",
@@ -438,7 +1113,8 @@
    "Include silly ideas",
    "Ask others for help",
    "List many options"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is the final step of the ethical decision-making process?",
@@ -447,7 +1123,8 @@
    "Decide and act",
    "Weigh your options",
    "Brainstorm options"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "Which statement is an opinion?",
@@ -456,7 +1133,8 @@
    "Two plus two equals four",
    "Cadets who exercise regularly will pass the fitness test",
    "June 14 is Flag Day"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What did Kennedy's team find as a 'third option' in the Cuban missile crisis?",
@@ -465,7 +1143,8 @@
    "An invasion of Cuba",
    "Ignoring the missiles",
    "A nuclear strike"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is the 'ethical trap'?",
@@ -474,7 +1153,8 @@
    "A rule that forbids decisions",
    "A dilemma with no solution",
    "A trick question on a test"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is time management?",
@@ -483,7 +1163,8 @@
    "Working every minute of the day",
    "Doing tasks as fast as possible",
    "Letting others schedule you"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "In time management, what is 'downtime'?",
@@ -492,7 +1173,8 @@
    "Time spent sleeping",
    "Time spent studying",
    "Time spent on hobbies"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is procrastination?",
@@ -501,7 +1183,8 @@
    "Planning tasks carefully",
    "Working too slowly",
    "Skipping optional tasks"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "Which is a way to beat procrastination?",
@@ -510,7 +1193,8 @@
    "Wait until you feel motivated",
    "Do only the easiest task",
    "Work on several jobs at once"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is stress?",
@@ -519,7 +1203,8 @@
    "A mental illness",
    "A sign of weakness",
    "Fear of failing"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is a stressor?",
@@ -528,7 +1213,8 @@
    "A type of exercise",
    "A stress relief technique",
    "A symptom of stress"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is resilience?",
@@ -537,7 +1223,8 @@
    "Avoiding all stress",
    "Never showing emotion",
    "Winning every challenge"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "According to Chapter 2, what is the most important part of a plan to manage stress?",
@@ -546,7 +1233,8 @@
    "Sleep",
    "Avoiding stressors",
    "Relaxation breathing"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "How many hours of sleep do researchers believe teens need each night?",
@@ -555,7 +1243,8 @@
    "5 to 6 hours",
    "7 hours",
    "12 hours"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "In Air Force jargon, what is a wingman?",
@@ -564,7 +1253,8 @@
    "The pilot flying lead",
    "A commander",
    "A crew chief"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is a team?",
@@ -573,7 +1263,8 @@
    "Any group sharing a location",
    "A group led by an officer",
    "A set of people with the same rank"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is synergy?",
@@ -582,7 +1273,8 @@
    "Competition between team members",
    "A leader's authority",
    "Doing the same job twice"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "Which is NOT one of the four characteristics of good team players?",
@@ -591,7 +1283,8 @@
    "Self-discipline",
    "Enthusiasm",
    "Loyalty"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "Which team-player quality means putting the team's needs ahead of your own?",
@@ -600,7 +1293,8 @@
    "Loyalty",
    "Enthusiasm",
    "Self-discipline"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is a mentor?",
@@ -609,7 +1303,8 @@
    "A person who grades you",
    "A commander who gives orders",
    "A classmate your age"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "Which is NOT a way mentors help cadets?",
@@ -618,7 +1313,8 @@
    "They act as role models",
    "They challenge you",
    "They guide you around CAP"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is the main goal of communications?",
@@ -627,7 +1323,8 @@
    "To win arguments",
    "To give orders",
    "To speak as much as possible"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "In communications, what is feedback?",
@@ -636,7 +1333,8 @@
    "Criticizing the speaker",
    "Taking notes",
    "Repeating an order loudly"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "Which communication skill does Chapter 2 call the most neglected?",
@@ -645,7 +1343,8 @@
    "Speaking",
    "Reading",
    "Writing"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "How does listening differ from hearing?",
@@ -654,7 +1353,8 @@
    "Hearing is active; listening is passive",
    "They are the same thing",
    "Listening requires speaking"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "Which is a reason people don't listen well?",
@@ -663,7 +1363,8 @@
    "Speaking too slowly",
    "Taking notes",
    "Sitting up straight"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is the purpose of note-taking when listening?",
@@ -672,7 +1373,8 @@
    "To record every word",
    "To look busy",
    "To prepare an argument"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "Which level of question asks 'Why?'",
@@ -681,7 +1383,8 @@
    "Knowledge",
    "Synthesis",
    "Feedback"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "Which level of question asks 'How?' and explores one topic's relationship with another?",
@@ -690,7 +1393,8 @@
    "Knowledge",
    "Understanding",
    "Feedback"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What is critical reading?",
@@ -699,7 +1403,8 @@
    "Reading as fast as possible",
    "Reading only the key sentences",
    "Memorizing the text"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "What does SQ3R stand for?",
@@ -708,7 +1413,8 @@
    "Scan, Quiz, Read, Repeat, Revise",
    "Survey, Quote, Read, Rewrite, Review",
    "Skim, Question, Reread, Recite, Review"
-  ]
+  ],
+  "ch": 2
  },
  {
   "q": "In SQ3R, what happens in the Survey step?",
@@ -717,7 +1423,866 @@
    "You write a summary after reading",
    "You reread the chapter",
    "You quiz a friend"
-  ]
+  ],
+  "ch": 2
+ },
+ {
+  "q": "In 1802, the first students at which academy proclaimed themselves 'Cadets'?",
+  "a": "West Point",
+  "w": [
+   "The Naval Academy",
+   "The Air Force Academy",
+   "The Virginia Military Institute"
+  ],
+  "e": "When America established its first military academies, the old title 'cadet' had retained its special dignity.",
+  "ch": 2
+ },
+ {
+  "q": "What did George Washington refuse to be called?",
+  "a": "Your Majesty",
+  "w": [
+   "Mr. President",
+   "General",
+   "Sir"
+  ],
+  "e": "America rejects the rule of kings and queens, but kept faith in cadets.",
+  "ch": 2
+ },
+ {
+  "q": "In Renaissance France, what were young sons of distinguished families sent to the palace to learn?",
+  "a": "How to conduct themselves as gentlemen, leaders, and patriots",
+  "w": [
+   "How to farm",
+   "How to build ships",
+   "How to write laws"
+  ],
+  "e": "After gaining maturity and experience, they won commissions as military officers.",
+  "ch": 2
+ },
+ {
+  "q": "Having good self-management skills means being able to control which four things?",
+  "a": "Your goals, decisions, time, and stress",
+  "w": [
+   "Your rank, uniform, drill, and orders",
+   "Your friends, family, school, and job",
+   "Your team, mission, vision, and budget"
+  ],
+  "e": "Self-management means taking ownership of your goals, decisions, use of time, and stress.",
+  "ch": 2
+ },
+ {
+  "q": "What did the Cheshire Cat's reply to Alice teach about goals?",
+  "a": "If you do not know where you are going, it does not matter which way you go",
+  "w": [
+   "Goals should always be changed",
+   "Only the cat knows the way",
+   "Every path leads to the same place"
+  ],
+  "e": "Goals describe where you are going.",
+  "ch": 2
+ },
+ {
+  "q": "How many steps are in the book's goal-setting process?",
+  "a": "Six",
+  "w": [
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "e": "The steps run from 'Dream big' to 'Reward yourself along the way.'",
+  "ch": 2
+ },
+ {
+  "q": "What is step 2 of the goal-setting process?",
+  "a": "Identify a specific goal and write it down",
+  "w": [
+   "Dream big",
+   "Get help and support from others",
+   "Reward yourself"
+  ],
+  "e": "Dreams can be vague, but goals need to be specific.",
+  "ch": 2
+ },
+ {
+  "q": "Why does the goal-setting process have you list the steps needed to reach the goal?",
+  "a": "It makes a seemingly huge project easier to achieve",
+  "w": [
+   "It lets you skip the deadline",
+   "It replaces asking for help",
+   "It proves the goal is easy"
+  ],
+  "e": "The book asks: What's the best way to eat an elephant? One bite at a time.",
+  "ch": 2
+ },
+ {
+  "q": "What do goals give you, according to the book?",
+  "a": "A sense of mission, a rudder, a meaningful purpose",
+  "w": [
+   "A higher rank",
+   "Freedom from stress",
+   "A guaranteed reward"
+  ],
+  "e": "Without goals, you are simply adrift with no direction and no destination.",
+  "ch": 2
+ },
+ {
+  "q": "In the book's example of becoming an Air Force pilot, what is the medium-range goal?",
+  "a": "Earning B's or better this semester",
+  "w": [
+   "Graduating from college",
+   "Keeping up with schoolwork daily",
+   "Becoming an Air Force officer"
+  ],
+  "e": "Working back from the future, the long-range goal is pilot, the short-term goals are daily schoolwork.",
+  "ch": 2
+ },
+ {
+  "q": "How many steps are in the book's ethical decision-making model?",
+  "a": "Seven",
+  "w": [
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "e": "The model runs from 'Stop, think, and define the problem' to 'Re-evaluate the decision.'",
+  "ch": 2
+ },
+ {
+  "q": "The book compares following a decision-making process to doing what?",
+  "a": "Following a recipe to bake a cake",
+  "w": [
+   "Reading a map",
+   "Marching in step",
+   "Packing a bag"
+  ],
+  "e": "Forget an ingredient and the cake comes out wrong; a process helps ensure you do not overlook an important aspect of your problem.",
+  "ch": 2
+ },
+ {
+  "q": "People are apt to make foolish decisions when they are what?",
+  "a": "Under pressure",
+  "w": [
+   "Well rested",
+   "In a group",
+   "Following a process"
+  ],
+  "e": "That is why the first step is to stop and think.",
+  "ch": 2
+ },
+ {
+  "q": "Which step comes right after 'Brainstorm and list your options'?",
+  "a": "Weigh your options",
+  "w": [
+   "Consider your values",
+   "Get the facts",
+   "Decide and act"
+  ],
+  "e": "Consider the pros and cons of each option and how it affects stakeholders.",
+  "ch": 2
+ },
+ {
+  "q": "What are 'stakeholders'?",
+  "a": "People who have a stake in the solution",
+  "w": [
+   "People who lead the team",
+   "People who disagree with you",
+   "Members of your chain of command"
+  ],
+  "e": "Weigh how each decision will affect them.",
+  "ch": 2
+ },
+ {
+  "q": "Which step asks whether you would be proud or ashamed if your decision were reported in the news?",
+  "a": "Consider your values",
+  "w": [
+   "Get the facts",
+   "Weigh your options",
+   "Re-evaluate the decision"
+  ],
+  "e": "Consider how your best solution relates to the Core Values.",
+  "ch": 2
+ },
+ {
+  "q": "What should you do before deciding, if you do not have to choose right away?",
+  "a": "Sleep on it and talk with people you respect",
+  "w": [
+   "Decide immediately",
+   "Ask no one",
+   "Flip a coin"
+  ],
+  "e": "Pause if you can, then decide and act.",
+  "ch": 2
+ },
+ {
+  "q": "The book calls reversing a bad decision a mark of what?",
+  "a": "Strength",
+  "w": [
+   "Weakness",
+   "Failure",
+   "Poor planning"
+  ],
+  "e": "Good leaders re-evaluate their decisions and change course if necessary.",
+  "ch": 2
+ },
+ {
+  "q": "Which statement is an assumption?",
+  "a": "Cadets who exercise regularly will pass the fitness test",
+  "w": [
+   "Two plus two equals four",
+   "The B-2 Spirit is the world's greatest airplane",
+   "June 14 is Flag Day"
+  ],
+  "e": "Be mindful of the difference between facts, opinions, and assumptions.",
+  "ch": 2
+ },
+ {
+  "q": "Which statement is a fact?",
+  "a": "Two plus two equals four",
+  "w": [
+   "Cadets who exercise regularly will pass the fitness test",
+   "The B-2 Spirit is the world's greatest airplane",
+   "Every leader is born, not made"
+  ],
+  "e": "The B-2 statement is an opinion and the fitness-test statement is an assumption.",
+  "ch": 2
+ },
+ {
+  "q": "How does the book define brainstorming?",
+  "a": "A method of generating a large number of creative ideas",
+  "w": [
+   "A method of choosing the best idea",
+   "A way of voting on a decision",
+   "A way of criticizing ideas"
+  ],
+  "e": "Blurt out any idea that comes to mind and do not judge it yet.",
+  "ch": 2
+ },
+ {
+  "q": "During the Cuban missile crisis, how far off the coast of Florida were the Soviet missiles?",
+  "a": "90 miles",
+  "w": [
+   "9 miles",
+   "190 miles",
+   "900 miles"
+  ],
+  "e": "Kennedy's team found a 'third option,' a naval blockade.",
+  "ch": 2
+ },
+ {
+  "q": "According to the book, what ultimately did in President Nixon during Watergate?",
+  "a": "The cover-up",
+  "w": [
+   "The burglary itself",
+   "A lost election",
+   "A military defeat"
+  ],
+  "e": "Nixon was the first U.S. president forced to resign from office.",
+  "ch": 2
+ },
+ {
+  "q": "In the book's cheating example, why does a student who sees cheating and does nothing fall into the ethical trap?",
+  "a": "Others may think they are a cheater, too",
+  "w": [
+   "The cheater becomes angry",
+   "The teacher gives extra credit",
+   "Nothing changes"
+  ],
+  "e": "By not responding, they created a second problem for themselves.",
+  "ch": 2
+ },
+ {
+  "q": "What do studies show people often do when confronted with an ethical problem?",
+  "a": "Less than they believe they should do",
+  "w": [
+   "More than they believe they should",
+   "Exactly what they believe they should",
+   "Nothing at all"
+  ],
+  "e": "If a leader models the Core Values and shows moral courage, the team will be inspired to follow.",
+  "ch": 2
+ },
+ {
+  "q": "What is the starting point of effective time management?",
+  "a": "Goals",
+  "w": [
+   "A calendar",
+   "A watch",
+   "A notepad"
+  ],
+  "e": "Whether you reach your goals depends on how well you manage your time.",
+  "ch": 2
+ },
+ {
+  "q": "The carpenter's saying 'measure twice, cut once' illustrates which efficiency tip?",
+  "a": "Do it right the first time",
+  "w": [
+   "Maximize uptime",
+   "Pay attention",
+   "Sequence the work efficiently"
+  ],
+  "e": "Working too fast may result in so many mistakes you need to start over.",
+  "ch": 2
+ },
+ {
+  "q": "What is 'uptime'?",
+  "a": "The amount of time you are actually working",
+  "w": [
+   "Time spent waiting",
+   "Time spent sleeping",
+   "Time spent planning"
+  ],
+  "e": "Leaders maximize uptime and limit downtime.",
+  "ch": 2
+ },
+ {
+  "q": "In the cake-baking example, how can downtime become uptime?",
+  "a": "Clean up while the cake is baking",
+  "w": [
+   "Wait for the timer",
+   "Skip the cleanup",
+   "Mix more ingredients than needed"
+  ],
+  "e": "Downtime can be transformed into uptime if leaders find ways to keep themselves busy.",
+  "ch": 2
+ },
+ {
+  "q": "Because young people receive many opportunities, what is it vital for them to do?",
+  "a": "Say 'No' to opportunities that distract from their goals",
+  "w": [
+   "Say 'Yes' to every opportunity",
+   "Wait for opportunities to come",
+   "Avoid joining groups"
+  ],
+  "e": "Effective leaders keep asking, Is this moving me toward my goal?",
+  "ch": 2
+ },
+ {
+  "q": "Which is a reason people procrastinate?",
+  "a": "Fear of failure",
+  "w": [
+   "Too much free time",
+   "Being too organized",
+   "Liking unpleasant tasks"
+  ],
+  "e": "Others include not knowing where to start and wanting to work on tasks that are more fun.",
+  "ch": 2
+ },
+ {
+  "q": "Which procrastination strategy schedules an unpleasant task in a way that makes it hard to turn back?",
+  "a": "Publicly commit to the work",
+  "w": [
+   "Use rewards",
+   "Jump right in",
+   "Consider your peace of mind"
+  ],
+  "e": "For example, email someone with a specific day and time to talk.",
+  "ch": 2
+ },
+ {
+  "q": "How long did Leonardo da Vinci take to finish the Mona Lisa?",
+  "a": "20 years",
+  "w": [
+   "2 years",
+   "5 years",
+   "50 years"
+  ],
+  "e": "The book calls him a procrastinator, and says he finished The Last Supper only after his patron threatened to withhold money.",
+  "ch": 2
+ },
+ {
+  "q": "Which time management tool involves noting every activity during the day to see how you spend your time?",
+  "a": "A time inventory",
+  "w": [
+   "A do list",
+   "A calendar",
+   "A watch"
+  ],
+  "e": "At the end of the day, analyze your notes.",
+  "ch": 2
+ },
+ {
+  "q": "What is the first step in creating a prioritized 'do list'?",
+  "a": "List all the tasks you need to complete in the near future",
+  "w": [
+   "Rank the tasks",
+   "Cross off the easy tasks",
+   "Ask a friend to choose"
+  ],
+  "e": "Then identify whether each task is urgent, routine, or low priority, and prioritize within each group.",
+  "ch": 2
+ },
+ {
+  "q": "Why should leaders allow for flexibility and fun when managing time?",
+  "a": "People are not machines and need rest, spontaneity, and relaxation",
+  "w": [
+   "Fun tasks always come first",
+   "It reduces the number of goals",
+   "Schedules should never be used"
+  ],
+  "e": "Not planning every moment also saves time for unexpected tasks.",
+  "ch": 2
+ },
+ {
+  "q": "In the jar-of-rocks exercise, why must the big rocks go in first?",
+  "a": "A jar already full of small rocks and sand cannot hold a big rock",
+  "w": [
+   "Big rocks are the lightest",
+   "Sand cannot be added later",
+   "Little rocks are the most important"
+  ],
+  "e": "The big rocks stand for the goals that matter most.",
+  "ch": 2
+ },
+ {
+  "q": "How can a little stress be helpful?",
+  "a": "It energizes you and can help you achieve more",
+  "w": [
+   "It removes all problems",
+   "It improves your grades automatically",
+   "It is never helpful"
+  ],
+  "e": "In danger, stress gets your adrenaline going so you can move quickly.",
+  "ch": 2
+ },
+ {
+  "q": "Which is a reason young people are more prone to stress than adults?",
+  "a": "They lack the experience to know that ups and downs are normal",
+  "w": [
+   "They have fewer responsibilities",
+   "They always sleep too much",
+   "Their friends never change"
+  ],
+  "e": "Also, growing up and discovering who you are is stressful, and a teen's social world is less stable.",
+  "ch": 2
+ },
+ {
+  "q": "Which cyclist is the book's model of resilience?",
+  "a": "Lance Armstrong",
+  "w": [
+   "Rick Monday",
+   "Lou Gehrig",
+   "Dick Hoyt"
+  ],
+  "e": "Armstrong survived cancer and went on to win the Tour de France seven times.",
+  "ch": 2
+ },
+ {
+  "q": "The book compares resilience to what?",
+  "a": "A rubber band that returns to its normal state",
+  "w": [
+   "A rock that never moves",
+   "A candle that burns down",
+   "A mirror that reflects"
+  ],
+  "e": "You can stretch, twist, and snap it, but it returns to its original form.",
+  "ch": 2
+ },
+ {
+  "q": "Which coping style warns that people who waste energy worrying about things they cannot change have little energy left to fix what they can?",
+  "a": "Let some things go",
+  "w": [
+   "Try to resolve the problem",
+   "Avoid things that bring you down",
+   "Rely on your wingman"
+  ],
+  "e": "Certain things are beyond your control, such as the weather or what others think of you.",
+  "ch": 2
+ },
+ {
+  "q": "Which coping style relies on the fact that your body cannot be calm and in crisis mode at the same time?",
+  "a": "Relax",
+  "w": [
+   "Exercise",
+   "Eat well",
+   "Sleep well"
+  ],
+  "e": "Controlled breathing is one way to turn off racing thoughts.",
+  "ch": 2
+ },
+ {
+  "q": "What effect does eating mostly junk food have on managing stress?",
+  "a": "Highs and lows in energy that harm your ability to manage stress",
+  "w": [
+   "It steadies your energy",
+   "It prevents sleepiness",
+   "It has no effect"
+  ],
+  "e": "Junk food contains sugars and chemicals that excite and then depress the body.",
+  "ch": 2
+ },
+ {
+  "q": "Why are coping skills especially important for leaders?",
+  "a": "If the team believes you cannot manage your own stress, they will lose faith in your ability to lead",
+  "w": [
+   "Leaders never feel stress",
+   "Coping skills earn promotions",
+   "Followers manage stress for the leader"
+  ],
+  "e": "A leader's self-control is always on display.",
+  "ch": 2
+ },
+ {
+  "q": "The wingman concept is the Air Force version of what?",
+  "a": "The buddy system",
+  "w": [
+   "The chain of command",
+   "A color guard",
+   "A flight formation"
+  ],
+  "e": "A wingman is a friend who helps you make good decisions.",
+  "ch": 2
+ },
+ {
+  "q": "What does the 'TEAM' idea in the book stand for?",
+  "a": "Together Everyone Achieves More",
+  "w": [
+   "Trust, Energy, Attitude, Mission",
+   "Teach, Encourage, Assist, Motivate",
+   "Take Every Assignment Methodically"
+  ],
+  "e": "Individuals form teams in the hope of achieving more together.",
+  "ch": 2
+ },
+ {
+  "q": "Why does team diversity make a team stronger?",
+  "a": "One person's strength helps overcome another person's weakness",
+  "w": [
+   "Everyone does the same job",
+   "The leader decides everything",
+   "Talents are kept separate"
+  ],
+  "e": "Everyone on a team is unique and brings their own special talents and personality.",
+  "ch": 2
+ },
+ {
+  "q": "Where do members of a great team look for leadership?",
+  "a": "To one another, not just their boss",
+  "w": [
+   "Only to the boss",
+   "To outside experts",
+   "To no one"
+  ],
+  "e": "They pass information, encourage each other, and solve problems together.",
+  "ch": 2
+ },
+ {
+  "q": "Why is team spirit important?",
+  "a": "It builds trust, so members cooperate and are not afraid to compromise",
+  "w": [
+   "It replaces the mission",
+   "It guarantees promotions",
+   "It removes the need for leaders"
+  ],
+  "e": "The best teams become something like extended families.",
+  "ch": 2
+ },
+ {
+  "q": "Five people waiting at a bus stop share a goal. Why are they not a team?",
+  "a": "They are not committed to working together to achieve it",
+  "w": [
+   "They do not like each other",
+   "They have no leader",
+   "They wear different clothes"
+  ],
+  "e": "A team is a collection of individuals committed to working together to achieve a common goal.",
+  "ch": 2
+ },
+ {
+  "q": "Which team-player quality is described as contagious?",
+  "a": "Enthusiasm",
+  "w": [
+   "Loyalty",
+   "Self-discipline",
+   "Selflessness"
+  ],
+  "e": "If one member has a positive attitude, that sunny outlook spreads to the others.",
+  "ch": 2
+ },
+ {
+  "q": "Which team-player quality means being faithful to the team, supportive of its leader, and committed to the mission?",
+  "a": "Loyalty",
+  "w": [
+   "Enthusiasm",
+   "Self-discipline",
+   "Selflessness"
+  ],
+  "e": "Loyalty holds a person to the team in good times and bad.",
+  "ch": 2
+ },
+ {
+  "q": "Which Air Force pararescueman stayed on the ground in Vietnam treating the wounded and was posthumously awarded the Medal of Honor?",
+  "a": "William Pitsenbarger",
+  "w": [
+   "James Bond Stockdale",
+   "Jimmy Doolittle",
+   "Billy Mitchell"
+  ],
+  "e": "The book uses him as an example of selfless service.",
+  "ch": 2
+ },
+ {
+  "q": "What does 'posthumously' mean?",
+  "a": "After death",
+  "w": [
+   "With great honor",
+   "In secret",
+   "Before the mission"
+  ],
+  "e": "William Pitsenbarger and Billy Mitchell were both awarded the Medal of Honor posthumously.",
+  "ch": 2
+ },
+ {
+  "q": "Which mentor role involves showing you how to act and modeling attitudes, behaviors, and values?",
+  "a": "Role models",
+  "w": [
+   "Tutors",
+   "Guides to CAP",
+   "Graders"
+  ],
+  "e": "Mentors also challenge you, act as friends, guide you around CAP, and tutor you.",
+  "ch": 2
+ },
+ {
+  "q": "Which quality helps make a cadet 'mentor-ready'?",
+  "a": "Being humble",
+  "w": [
+   "Being competitive",
+   "Being outspoken",
+   "Being cautious"
+  ],
+  "e": "The three qualities are being eager to learn, humble, and ambitious.",
+  "ch": 2
+ },
+ {
+  "q": "Because a mentor's job is to help people help themselves, who stays responsible for doing your own work?",
+  "a": "You",
+  "w": [
+   "Your mentor",
+   "Your squadron commander",
+   "Your wingman"
+  ],
+  "e": "You retain responsibility for solving your own problems.",
+  "ch": 2
+ },
+ {
+  "q": "According to George Bernard Shaw, the single biggest problem with communication is what?",
+  "a": "The illusion that it has taken place",
+  "w": [
+   "Speaking too loudly",
+   "Using big words",
+   "Not enough meetings"
+  ],
+  "e": "Leaders share meaning and clear up misunderstandings.",
+  "ch": 2
+ },
+ {
+  "q": "How does the book define listening?",
+  "a": "Receiving, deciphering, and responding to spoken and non-verbal messages",
+  "w": [
+   "Letting sounds enter your ears",
+   "Waiting for your turn to talk",
+   "Memorizing every word"
+  ],
+  "e": "Listening means focusing intently on a speaker's message.",
+  "ch": 2
+ },
+ {
+  "q": "About what share of an average student's communicating time is spent listening?",
+  "a": "About half",
+  "w": [
+   "About a tenth",
+   "About a quarter",
+   "About three quarters"
+  ],
+  "e": "The average student spends about 12 hours a day communicating.",
+  "ch": 2
+ },
+ {
+  "q": "What did one researcher find about how people rate their own listening skills?",
+  "a": "Most rate their own as excellent and everyone else's as poor",
+  "w": [
+   "Most rate their own as poor",
+   "Most rate everyone as excellent",
+   "Most have no opinion"
+  ],
+  "e": "People have highly inflated opinions about their own listening skills.",
+  "ch": 2
+ },
+ {
+  "q": "What does 'having one mouth and two ears' suggest, according to the book?",
+  "a": "We should spend twice as much time listening as talking",
+  "w": [
+   "We should talk more",
+   "We should talk and listen equally",
+   "We should avoid talking"
+  ],
+  "e": "The saying comes from the discussion of why people do not listen well.",
+  "ch": 2
+ },
+ {
+  "q": "Which reason for poor listening involves assuming you already know what the speaker will say?",
+  "a": "Hearing what we expect to hear",
+  "w": [
+   "Not paying attention",
+   "Being prejudiced",
+   "Thinking about what to say next"
+  ],
+  "e": "Try not to make assumptions about what the speaker is about to say.",
+  "ch": 2
+ },
+ {
+  "q": "About what percentage of their day do leaders spend communicating?",
+  "a": "70%",
+  "w": [
+   "20%",
+   "40%",
+   "90%"
+  ],
+  "e": "With leaders spending 70% of their day communicating, listening skills have a huge impact on their success.",
+  "ch": 2
+ },
+ {
+  "q": "Which active listening method means relaying detailed instructions back to your leader?",
+  "a": "Confirm the message",
+  "w": [
+   "Prepare",
+   "Take notes",
+   "Think in context"
+  ],
+  "e": "Respond in a way that reflects your best understanding of the message, and ask good questions to clear up confusion.",
+  "ch": 2
+ },
+ {
+  "q": "What does 'think in context' mean when listening actively?",
+  "a": "Relating the speaker's message to what you already know",
+  "w": [
+   "Repeating each word aloud",
+   "Ignoring non-verbal cues",
+   "Waiting for the speaker to finish talking"
+  ],
+  "e": "Make connections between the speaker's main point and other lessons you have learned.",
+  "ch": 2
+ },
+ {
+  "q": "Which level of question asks 'What?'",
+  "a": "Knowledge",
+  "w": [
+   "Understanding",
+   "Synthesis",
+   "Feedback"
+  ],
+  "e": "Knowledge questions ask for basic facts and data.",
+  "ch": 2
+ },
+ {
+  "q": "What is a 'dialogue'?",
+  "a": "When two or more people reason together about a topic",
+  "w": [
+   "A speech by one person",
+   "A written order",
+   "A silent review"
+  ],
+  "e": "Questions are a form of teamwork where speaker and listener share meaning.",
+  "ch": 2
+ },
+ {
+  "q": "Who wrote, 'The important thing is not to stop questioning'?",
+  "a": "Albert Einstein",
+  "w": [
+   "Winston Churchill",
+   "Mark Twain",
+   "Abraham Lincoln"
+  ],
+  "e": "Questions show you have a curious mind and are working hard to share meaning.",
+  "ch": 2
+ },
+ {
+  "q": "According to the book, what matters more in reading than how fast you read?",
+  "a": "How well you comprehend",
+  "w": [
+   "How many books you finish",
+   "How loudly you read",
+   "How little you underline"
+  ],
+  "e": "If you have good reading comprehension, you understand the author's main points.",
+  "ch": 2
+ },
+ {
+  "q": "In which step of SQ3R do you turn the title and chapter headings into questions?",
+  "a": "Question",
+  "w": [
+   "Survey",
+   "Recall",
+   "Review"
+  ],
+  "e": "For example, turn the chapter 'Mentoring' into 'What is mentoring?'",
+  "ch": 2
+ },
+ {
+  "q": "What is 'annotation' in the Read step of SQ3R?",
+  "a": "Making critical or explanatory notes in the margin of the text",
+  "w": [
+   "Reading the whole text twice",
+   "Copying the text word for word",
+   "Skipping the hard parts"
+  ],
+  "e": "Read with a pencil in hand and 'talk back' to the text.",
+  "ch": 2
+ },
+ {
+  "q": "In the Recall step of SQ3R, what should you try to do?",
+  "a": "Describe the author's main points without looking at your notes",
+  "w": [
+   "Reread the chapter immediately",
+   "Copy your notes",
+   "Skim the headings again"
+  ],
+  "e": "Identify and define the key vocabulary words, too.",
+  "ch": 2
+ },
+ {
+  "q": "Why does the book say SQ3R works better than cramming?",
+  "a": "You study the text one piece at a time and retain more",
+  "w": [
+   "It takes much less time",
+   "It skips the hard sections",
+   "It replaces taking notes"
+  ],
+  "e": "The review stage can be stretched over the few days leading up to a test.",
+  "ch": 2
+ },
+ {
+  "q": "Who wrote, 'The man who doesn't read good books has no advantage over the man who can't read them'?",
+  "a": "Mark Twain",
+  "w": [
+   "George Bernard Shaw",
+   "Albert Einstein",
+   "Winston Churchill"
+  ],
+  "e": "Good leaders read widely and deeply.",
+  "ch": 2
+ },
+ {
+  "q": "According to the Air Force, where does the bulk of an officer's self-education come from?",
+  "a": "Reading",
+  "w": [
+   "Lectures",
+   "Drill",
+   "Competitions"
+  ],
+  "e": "Learning and reading are activities officers participate in throughout their careers.",
+  "ch": 2
+ },
+ {
+  "q": "Which three main topics does Chapter 2 cover?",
+  "a": "Self-management, teamwork, and communications",
+  "w": [
+   "Goals, drill, and uniforms",
+   "Mission, vision, and values",
+   "Rank, command, and discipline"
+  ],
+  "e": "The common thread is that leaders have to take responsibility for themselves.",
+  "ch": 2
  },
  {
   "q": "The Air Force defines leadership as the art and science of doing what?",
@@ -726,7 +2291,8 @@
    "Commanding people to follow rules",
    "Motivating people to reach personal goals",
    "Managing resources to finish tasks"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Why is leadership called an art?",
@@ -735,7 +2301,8 @@
    "It is learned only from books",
    "It follows strict formulas",
    "It depends on natural talent alone"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Why is leadership also called a science?",
@@ -744,7 +2311,8 @@
    "It requires expensive equipment",
    "It never changes",
    "It is based on natural talent"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "What is the mission?",
@@ -753,7 +2321,8 @@
    "A leader's personal goal",
    "A list of daily tasks",
    "The leader's rank"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "What is the leader's most important duty?",
@@ -762,7 +2331,8 @@
    "Being liked by the team",
    "Giving orders",
    "Enforcing every rule"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which three components do most definitions of leadership have in common?",
@@ -771,7 +2341,8 @@
    "Rank, authority, and the mission",
    "Vision, motivation, and expertise",
    "Character, discipline, and attitude"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "What does the Air Force say about leadership and command?",
@@ -780,7 +2351,8 @@
    "Only commanders can lead",
    "Command is the same as leadership",
    "Leaders never command"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Who became a leader in the civil rights cause without any formal authority?",
@@ -789,7 +2361,8 @@
    "Harriet Tubman",
    "Anne Sullivan",
    "Amelia Earhart"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Who said leaders are not born, they are made through hard work?",
@@ -798,7 +2371,8 @@
    "Winston Churchill",
    "Dwight Eisenhower",
    "Billy Mitchell"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which is NOT one of the American assumptions about leadership in Chapter 3?",
@@ -807,7 +2381,8 @@
    "Leaders are accountable",
    "Leaders are not bullies",
    "Leadership must be moral"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Why did President Truman relieve General MacArthur of command?",
@@ -816,7 +2391,8 @@
    "MacArthur lost a major battle",
    "MacArthur asked to retire",
    "Congress ordered it"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "In the 'boss vs. leader' comparison, which word does the leader use?",
@@ -825,7 +2401,8 @@
    "I",
    "Go",
    "Me"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which role of the leader did Billy Mitchell illustrate?",
@@ -834,7 +2411,8 @@
    "Motivator",
    "Expert",
    "Teacher"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which role of the leader did President Kennedy's moon challenge illustrate?",
@@ -843,7 +2421,8 @@
    "Visionary",
    "Communicator",
    "Expert"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which role of the leader did Martin Luther King Jr.'s 'I have a dream' speech illustrate?",
@@ -852,7 +2431,8 @@
    "Motivator",
    "Expert",
    "Teacher"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which role of the leader did Jimmy Doolittle illustrate?",
@@ -861,7 +2441,8 @@
    "Visionary",
    "Motivator",
    "Teacher"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which role of the leader did Anne Sullivan illustrate?",
@@ -870,7 +2451,8 @@
    "Visionary",
    "Communicator",
    "Expert"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "How did Billy Mitchell demonstrate the power of airplanes?",
@@ -879,7 +2461,8 @@
    "He flew across the Atlantic",
    "He bombed Tokyo",
    "He launched bombers from a carrier"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "What was Jimmy Doolittle's most famous accomplishment?",
@@ -888,7 +2471,8 @@
    "Flying solo across the Atlantic",
    "Sinking a battleship from the air",
    "Breaking the sound barrier"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "What does the 'Peter principle' say?",
@@ -897,7 +2481,8 @@
    "Leaders should be promoted by seniority",
    "The best pilot makes the best commander",
    "People work harder when promoted"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "According to great man theory, how is leadership acquired?",
@@ -906,7 +2491,8 @@
    "It is learned through training",
    "It is based on a list of traits",
    "It is determined by rank"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "How does great man theory say you should study leadership?",
@@ -915,7 +2501,8 @@
    "Take leadership classes",
    "List the ideal traits",
    "Practice leading small teams"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which is a criticism of great man theory?",
@@ -924,7 +2511,8 @@
    "It ignores history",
    "It relies too much on science",
    "It treats leadership as learned"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "What is the Air Force view of how leadership develops?",
@@ -933,7 +2521,8 @@
    "Through natural talent only",
    "Through high rank",
    "Through birthright"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "What is trait theory?",
@@ -942,7 +2531,8 @@
    "Studying the lives of great leaders",
    "Defining leadership by rank",
    "Studying the mission"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "What is a major weakness of trait theory?",
@@ -951,7 +2541,8 @@
    "It focuses on the group",
    "It ignores personality",
    "It is too new"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Aristotle's 'golden mean' defines virtue as what?",
@@ -960,7 +2551,8 @@
    "The highest possible level of a trait",
    "Obedience to the law",
    "Following great men"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which is NOT one of the ways CAP transforms cadets into leaders?",
@@ -969,7 +2561,8 @@
    "Academics",
    "Activities",
    "Staff service"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "When did Congress create the U.S. flag?",
@@ -978,7 +2571,8 @@
    "July 4, 1776",
    "June 14, 1812",
    "July 4, 1960"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Which holiday is celebrated on June 14?",
@@ -987,7 +2581,8 @@
    "Independence Day",
    "Veterans Day",
    "Memorial Day"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "When was the current 50-star flag introduced?",
@@ -996,7 +2591,8 @@
    "June 14, 1777",
    "July 4, 1776",
    "December 7, 1941"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "Who wrote 'The Star Spangled Banner' after the attack on Fort McHenry?",
@@ -1005,7 +2601,8 @@
    "Thomas Jefferson",
    "Betsy Ross",
    "Gregory Lee Johnson"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "In Texas v. Johnson, what did the Supreme Court decide?",
@@ -1014,7 +2611,8 @@
    "Flag burning is illegal everywhere",
    "States may punish any protest",
    "The flag has special legal immunity"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "When may the U.S. flag be flown upside down?",
@@ -1023,7 +2621,8 @@
    "On national holidays",
    "During bad weather",
    "When it is being lowered"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "When is the flag normally flown?",
@@ -1032,7 +2631,8 @@
    "Only on holidays",
    "From 9 a.m. to 5 p.m.",
    "Only during ceremonies"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "In a group of flags, where does the U.S. flag belong?",
@@ -1041,7 +2641,8 @@
    "On the far left",
    "At the lowest point",
    "Beside the state flag"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "What should be done with a tattered or dirty flag?",
@@ -1050,7 +2651,8 @@
    "Wash it and keep flying it",
    "Fold it and store it",
    "Cut it up and reuse the fabric"
-  ]
+  ],
+  "ch": 3
  },
  {
   "q": "How do you place a flag at half-staff?",
@@ -1059,6 +2661,898 @@
    "Lower it slowly from the start",
    "Raise it halfway",
    "Fold it first"
-  ]
+  ],
+  "ch": 3
+ },
+ {
+  "q": "As an art, leadership gives leaders freedom to express themselves. As a science, what does it demand?",
+  "a": "That leaders think before they act",
+  "w": [
+   "That leaders follow one formula",
+   "That leaders never use style",
+   "That leaders avoid study"
+  ],
+  "e": "Leadership is an art because it requires imagination and creative skill, and a science because it requires careful study.",
+  "ch": 3
+ },
+ {
+  "q": "Much of what we know about leadership is rooted in which fields?",
+  "a": "Psychology, political science, and sociology",
+  "w": [
+   "Chemistry and physics",
+   "Art and music",
+   "Law and accounting"
+  ],
+  "e": "They try to use the scientific method to study why people behave as they do.",
+  "ch": 3
+ },
+ {
+  "q": "In the end, a leader cares mostly about changing what?",
+  "a": "People's behavior",
+  "w": [
+   "People's rank",
+   "People's appearance",
+   "People's location"
+  ],
+  "e": "A leader shapes thoughts or feelings so that people go and do something.",
+  "ch": 3
+ },
+ {
+  "q": "A mechanic works with tools and an accountant works with numbers. What does a leader work with?",
+  "a": "People",
+  "w": [
+   "Rules",
+   "Orders",
+   "Machines"
+  ],
+  "e": "Leaders find a way to affect people, to get them to do something.",
+  "ch": 3
+ },
+ {
+  "q": "Which company's mission is to 'organize the world's information'?",
+  "a": "Google",
+  "w": [
+   "Apple",
+   "Boeing",
+   "Microsoft"
+  ],
+  "e": "The book uses it to show a broad mission statement; Apple's is to 'spearhead the digital revolution.'",
+  "ch": 3
+ },
+ {
+  "q": "Why is there no universally agreed upon definition of leadership?",
+  "a": "It is partly an art open to interpretation, and still a young academic subject",
+  "w": [
+   "No one has studied it",
+   "The Air Force banned a definition",
+   "Every definition is identical"
+  ],
+  "e": "Most experts do agree that the leader, the followers, and the goal are included.",
+  "ch": 3
+ },
+ {
+  "q": "One expert in the book defines a leader simply as what?",
+  "a": "Someone who has followers",
+  "w": [
+   "Someone with the highest rank",
+   "Someone who gives orders",
+   "Someone who never fails"
+  ],
+  "e": "The book lists several definitions from different experts.",
+  "ch": 3
+ },
+ {
+  "q": "Which two scenes does the book contrast to show how culture influences leadership?",
+  "a": "Napoleon's coronation and Calvin Coolidge's swearing-in by his father",
+  "w": [
+   "Washington's farewell and Lincoln's speech",
+   "Truman firing MacArthur and Kennedy's moon speech",
+   "Churchill's speech and King's speech"
+  ],
+  "e": "Culture influences how we approach leadership; American society is built on democratic values.",
+  "ch": 3
+ },
+ {
+  "q": "In which city did thousands boycott buses after Rosa Parks refused to give up her seat?",
+  "a": "Montgomery, Alabama",
+  "w": [
+   "Birmingham, Alabama",
+   "Selma, Alabama",
+   "Atlanta, Georgia"
+  ],
+  "e": "Parks led without any formal authority or 'command' role.",
+  "ch": 3
+ },
+ {
+  "q": "Why did the founding fathers believe kings become tyrants?",
+  "a": "Kings are accountable to no one",
+  "w": [
+   "Kings are too wealthy",
+   "Kings lack education",
+   "Kings serve too short a term"
+  ],
+  "e": "Americans insist that with power comes responsibility.",
+  "ch": 3
+ },
+ {
+  "q": "How can a free press hold leaders accountable?",
+  "a": "It can expose their misdeeds and hypocrisy in the court of public opinion",
+  "w": [
+   "It can appoint their replacements",
+   "It can set their salaries",
+   "It can vote on their orders"
+  ],
+  "e": "Even a leader without a direct supervisor must answer to the public.",
+  "ch": 3
+ },
+ {
+  "q": "According to Lincoln, to what do genuine leaders appeal?",
+  "a": "The 'better angels of our nature'",
+  "w": [
+   "Fear and punishment",
+   "Wealth and power",
+   "Rank and seniority"
+  ],
+  "e": "Threats, coercion, and extortion are not tools genuine leaders use.",
+  "ch": 3
+ },
+ {
+  "q": "Which theorist wrote, 'Bad leadership implies no leadership'?",
+  "a": "James MacGregor Burns",
+  "w": [
+   "Thomas Carlyle",
+   "Aristotle",
+   "Vince Lombardi"
+  ],
+  "e": "Burns argued that nothing about leadership is neutral; it is valued as a moral necessity.",
+  "ch": 3
+ },
+ {
+  "q": "In the 'leadership must be moral' view, when is leadership taking place?",
+  "a": "When an honorable person pursues goals that broadly serve a public good",
+  "w": [
+   "Whenever anyone gives orders",
+   "Whenever people obey",
+   "Only in the military"
+  ],
+  "e": "The book uses the Nazi enterprise as an example of influence without leadership in this view.",
+  "ch": 3
+ },
+ {
+  "q": "What did General MacArthur publicly advocate during the Korean War?",
+  "a": "Dropping 30 to 50 atomic bombs on the Chinese",
+  "w": [
+   "Withdrawing from Korea",
+   "Invading Cuba",
+   "Ending the war immediately"
+  ],
+  "e": "Truman wanted to keep the war from growing into World War III.",
+  "ch": 3
+ },
+ {
+  "q": "In the 'boss vs. leader' list, what does the boss inspire?",
+  "a": "Fear",
+  "w": [
+   "Enthusiasm",
+   "Teamwork",
+   "Respect"
+  ],
+  "e": "The leader inspires enthusiasm, fixes problems, and says 'Let's go!'",
+  "ch": 3
+ },
+ {
+  "q": "Which is NOT one of the five roles of the leader in Chapter 3?",
+  "a": "Disciplinarian",
+  "w": [
+   "Visionary",
+   "Motivator",
+   "Teacher"
+  ],
+  "e": "The five roles are visionary, motivator, communicator, expert, and teacher.",
+  "ch": 3
+ },
+ {
+  "q": "What do visionary leaders do for the whole team?",
+  "a": "Paint an inspiring future picture",
+  "w": [
+   "Assign every task",
+   "Give daily orders",
+   "Review past mistakes"
+  ],
+  "e": "Without visionary leaders, the team is focused only on the present or even the past.",
+  "ch": 3
+ },
+ {
+  "q": "What does the book say happens without visionary leaders?",
+  "a": "All human progress stops for want of leaders who see the benefit of change",
+  "w": [
+   "Teams become more efficient",
+   "Teams become more disciplined",
+   "Nothing changes"
+  ],
+  "e": "Visionary leaders are creative thinkers and risk takers.",
+  "ch": 3
+ },
+ {
+  "q": "How many years before Pearl Harbor did Billy Mitchell warn Japan could attack Hawaii with carrier-based planes?",
+  "a": "Seventeen",
+  "w": [
+   "Two",
+   "Seven",
+   "Thirty"
+  ],
+  "e": "Few listened to his warning.",
+  "ch": 3
+ },
+ {
+  "q": "What happened to Billy Mitchell after publicly accusing military leaders of incompetence?",
+  "a": "He was court-martialed and dismissed from the Army",
+  "w": [
+   "He was promoted to general",
+   "He was elected to Congress",
+   "He was awarded a medal immediately"
+  ],
+  "e": "Congress awarded him a Medal of Honor posthumously.",
+  "ch": 3
+ },
+ {
+  "q": "What did Billy Mitchell's vision call for?",
+  "a": "An independent air force not subject to the Army or Navy",
+  "w": [
+   "More battleships",
+   "A larger Army",
+   "A merged Army and Navy"
+  ],
+  "e": "Army and Navy officers saw the airplane serving only in supporting roles like reconnaissance.",
+  "ch": 3
+ },
+ {
+  "q": "What is the cautionary note about visionary leaders?",
+  "a": "Their dreams can be so grandiose and far-fetched as to be ridiculous",
+  "w": [
+   "They never make plans",
+   "They always succeed",
+   "They cannot motivate others"
+  ],
+  "e": "Having a vision is one thing; inspiring others to follow it is something else.",
+  "ch": 3
+ },
+ {
+  "q": "Which motivation did Kennedy use when he warned space might be 'governed by a flag of conquest, not a banner of freedom and peace'?",
+  "a": "Competition",
+  "w": [
+   "Money",
+   "Prestige",
+   "Punishment"
+  ],
+  "e": "The Soviet Union landing on the moon first would have been a threat.",
+  "ch": 3
+ },
+ {
+  "q": "What does the book say about forms of motivation?",
+  "a": "There are as many forms as there are people",
+  "w": [
+   "Money works best for everyone",
+   "Praise never works",
+   "Only fear works"
+  ],
+  "e": "Motivation can be money, praise, a prestigious position, awards, or special privileges.",
+  "ch": 3
+ },
+ {
+  "q": "What is the cautionary note about trying too hard to motivate someone?",
+  "a": "You become a nag or a tyrant",
+  "w": [
+   "You become a visionary",
+   "You become an expert",
+   "You become a teacher"
+  ],
+  "e": "Like a circus trainer with a whip, the motivator becomes a tyrant, not a leader.",
+  "ch": 3
+ },
+ {
+  "q": "Who was said to 'mobilise the English language and send it into battle'?",
+  "a": "Winston Churchill",
+  "w": [
+   "Martin Luther King Jr.",
+   "John F. Kennedy",
+   "Abraham Lincoln"
+  ],
+  "e": "The best leader/communicators command the right word at the right time.",
+  "ch": 3
+ },
+ {
+  "q": "Why does good communication help a leader?",
+  "a": "Good communicators are perceived to have orderly minds, which inspires confidence",
+  "w": [
+   "It removes the need for a plan",
+   "It makes the team obey blindly",
+   "It makes the leader popular"
+  ],
+  "e": "A leader who does not communicate well is a mystery to the team.",
+  "ch": 3
+ },
+ {
+  "q": "Where did Martin Luther King Jr. deliver his 'I have a dream' speech?",
+  "a": "In front of the Lincoln Memorial",
+  "w": [
+   "At the U.S. Capitol",
+   "At the Washington Monument",
+   "At Gettysburg"
+  ],
+  "e": "He chose the setting to invite the audience to see him as a modern Lincoln.",
+  "ch": 3
+ },
+ {
+  "q": "What did King's opening, 'Five score years ago,' recall?",
+  "a": "Lincoln's Gettysburg Address",
+  "w": [
+   "The Declaration of Independence",
+   "The Constitution",
+   "The Gettysburg battle"
+  ],
+  "e": "King used language to bring people together.",
+  "ch": 3
+ },
+ {
+  "q": "How did King approach his speech in a time of racial division?",
+  "a": "He projected optimism and a belief in America rather than anger",
+  "w": [
+   "He delivered an angry speech",
+   "He avoided mentioning America",
+   "He spoke only to supporters"
+  ],
+  "e": "Leaders who take a positive approach in tough times seem to succeed more than those whose anger overcomes them.",
+  "ch": 3
+ },
+ {
+  "q": "What is the cautionary note about the leader as communicator?",
+  "a": "Talk is cheap; people judge leaders by their conduct, not their words",
+  "w": [
+   "Leaders should never speak",
+   "Style is the only thing that matters",
+   "Leaders should communicate constantly"
+  ],
+  "e": "A leader who speaks eloquently about integrity and is a known liar will never inspire trust.",
+  "ch": 3
+ },
+ {
+  "q": "Which of the six tips for becoming a better speaker says that if you goofed, you should just keep going?",
+  "a": "Don't apologize",
+  "w": [
+   "Practice",
+   "Relax",
+   "Know your material"
+  ],
+  "e": "The other tips include visualizing yourself and evaluating yourself.",
+  "ch": 3
+ },
+ {
+  "q": "Why does being an expert help a leader?",
+  "a": "It helps establish credibility and win respect",
+  "w": [
+   "It guarantees promotion",
+   "It removes the need for a team",
+   "It makes leading easier"
+  ],
+  "e": "Expert knowledge can help a leader see possibilities unimagined by others.",
+  "ch": 3
+ },
+ {
+  "q": "Which instrument did Jimmy Doolittle help invent that allowed him to take off and land 'blind'?",
+  "a": "The artificial horizon",
+  "w": [
+   "Radar",
+   "The autopilot",
+   "The altimeter"
+  ],
+  "e": "He was the first to take off and land relying on instruments alone.",
+  "ch": 3
+ },
+ {
+  "q": "Why did Doolittle's squadron trust his risky plan to bomb Tokyo?",
+  "a": "He was an aeronautical genius with immense technical expertise",
+  "w": [
+   "He outranked every pilot",
+   "He promised a reward",
+   "He had flown the route before"
+  ],
+  "e": "Doolittle was awarded the Medal of Honor.",
+  "ch": 3
+ },
+ {
+  "q": "According to Yeats, education is not the filling of a pail but what?",
+  "a": "The lighting of a fire",
+  "w": [
+   "The memorizing of facts",
+   "The passing of tests",
+   "The following of orders"
+  ],
+  "e": "Good leaders know how to ignite a spark within their people.",
+  "ch": 3
+ },
+ {
+  "q": "How old was Anne Sullivan when she began teaching Helen Keller?",
+  "a": "20",
+  "w": [
+   "10",
+   "35",
+   "50"
+  ],
+  "e": "Keller was a 6-year-old girl who was blind and deaf.",
+  "ch": 3
+ },
+ {
+  "q": "Which word marked Helen Keller's breakthrough?",
+  "a": "Water",
+  "w": [
+   "Doll",
+   "Mother",
+   "Hand"
+  ],
+  "e": "Sullivan doused one of Keller's hands with water while tracing the letters onto the other.",
+  "ch": 3
+ },
+ {
+  "q": "What did Anne Sullivan see as her first task in educating Helen Keller?",
+  "a": "To make her obey",
+  "w": [
+   "To teach her to read",
+   "To move her away from her family",
+   "To teach her to speak"
+  ],
+  "e": "Sullivan wrote that obedience is the gateway through which knowledge and love enter the mind.",
+  "ch": 3
+ },
+ {
+  "q": "Who called Anne Sullivan 'the miracle worker'?",
+  "a": "Mark Twain",
+  "w": [
+   "Helen Keller",
+   "Abraham Lincoln",
+   "Winston Churchill"
+  ],
+  "e": "News of her gifts as a teacher spread quickly.",
+  "ch": 3
+ },
+ {
+  "q": "What is the cautionary note about the leader as teacher?",
+  "a": "A leader seen as having all the answers can make the team dependent on them",
+  "w": [
+   "Teachers make poor leaders",
+   "Teachers should avoid giving feedback",
+   "Leaders should avoid teaching"
+  ],
+  "e": "Personal experience is often the best teacher.",
+  "ch": 3
+ },
+ {
+  "q": "What does the book conclude from surveying the roles of the leader?",
+  "a": "To lead, you need to become a well-rounded person",
+  "w": [
+   "Pick one role and master it",
+   "Only experts should lead",
+   "Roles are fixed by rank"
+  ],
+  "e": "Successful leaders can change roles quickly without losing focus on the team's goal.",
+  "ch": 3
+ },
+ {
+  "q": "Which ancient epic is used as an example of one of the oldest leadership philosophies, the great man theory?",
+  "a": "The Epic of Gilgamesh",
+  "w": [
+   "The Odyssey",
+   "Beowulf",
+   "The Aeneid"
+  ],
+  "e": "Gilgamesh is king because he is great, and great because he is king.",
+  "ch": 3
+ },
+ {
+  "q": "Who does the book call 'the last great man'?",
+  "a": "Winston Churchill",
+  "w": [
+   "Abraham Lincoln",
+   "George Washington",
+   "Douglas MacArthur"
+  ],
+  "e": "As a teenager, Churchill believed he would be called upon to save England.",
+  "ch": 3
+ },
+ {
+  "q": "Why is great man theory called a 'poor theory'?",
+  "a": "It offers no criteria or scorecard for greatness, so it is hard to test",
+  "w": [
+   "It is too new",
+   "It relies on too much science",
+   "It ignores history"
+  ],
+  "e": "Great men are great because of acclamation, fame, rank, or reputation.",
+  "ch": 3
+ },
+ {
+  "q": "Which battle in World War I was Churchill blamed for losing?",
+  "a": "Gallipoli",
+  "w": [
+   "Normandy",
+   "Verdun",
+   "Midway"
+  ],
+  "e": "His failures show experience and situation matter more than the great man theory admits.",
+  "ch": 3
+ },
+ {
+  "q": "Which Scottish historian said, 'Hero worship exists, has existed, and will forever exist'?",
+  "a": "Thomas Carlyle",
+  "w": [
+   "Aristotle",
+   "Thucydides",
+   "Vince Lombardi"
+  ],
+  "e": "The book asks whether great man theory is guilty of hero worship.",
+  "ch": 3
+ },
+ {
+  "q": "Which German philosopher imagined an 'overman' or 'superman'?",
+  "a": "Nietzsche",
+  "w": [
+   "Aristotle",
+   "Thucydides",
+   "Socrates"
+  ],
+  "e": "The comic book hero Superman was created in direct response.",
+  "ch": 3
+ },
+ {
+  "q": "Why does the military invest millions yearly in leadership training?",
+  "a": "It believes that investing in people will produce leaders",
+  "w": [
+   "It cannot recruit good people",
+   "It wants to avoid promotions",
+   "It is required by law"
+  ],
+  "e": "Training includes basic training, ROTC, service academies, and war colleges.",
+  "ch": 3
+ },
+ {
+  "q": "In CAP's approach to developing leaders, what do cadets do in 'Staff Service'?",
+  "a": "Learn to lead by actually leading and taking ownership of their program",
+  "w": [
+   "Study leadership in a classroom",
+   "Attend camps and schools",
+   "Practice drill and ceremonies"
+  ],
+  "e": "The four areas are Academics, Activities, Staff Service, and Air Force Traditions.",
+  "ch": 3
+ },
+ {
+  "q": "Which part of CAP's approach consists of camps and schools showing how leadership principles play out in real life?",
+  "a": "Activities",
+  "w": [
+   "Academics",
+   "Staff Service",
+   "Air Force Traditions"
+  ],
+  "e": "Academics is self-study and classroom exercises.",
+  "ch": 3
+ },
+ {
+  "q": "What did researchers find when they studied successful leaders hoping to find common traits?",
+  "a": "Each leader is unique in their personal qualities and approach",
+  "w": [
+   "All leaders share the same traits",
+   "Leaders share one key trait",
+   "Successful leaders cannot be studied"
+  ],
+  "e": "Instead of finding a holy grail, they found just the opposite.",
+  "ch": 3
+ },
+ {
+  "q": "When did trait theory come to prominence?",
+  "a": "The late 1800s",
+  "w": [
+   "The 1500s",
+   "The early 1900s",
+   "The 1990s"
+  ],
+  "e": "It is one of the oldest philosophies about leadership.",
+  "ch": 3
+ },
+ {
+  "q": "What do Cadet Curry (passionate) and Cadet Arnold (dispassionate) show about trait theory?",
+  "a": "Reasonable people choose opposite traits, so no one agrees which are best",
+  "w": [
+   "Passion is always best",
+   "Calm is always best",
+   "Traits do not matter"
+  ],
+  "e": "The major weakness of trait theory is that no one agrees which traits make a good leader.",
+  "ch": 3
+ },
+ {
+  "q": "What is the disservice of trait theory regarding situations?",
+  "a": "It suggests a leader can command all situations with the same basic gifts",
+  "w": [
+   "It ignores personality",
+   "It focuses on the situation only",
+   "It rejects all traits"
+  ],
+  "e": "The qualities needed by a kindergarten teacher differ from those of a helicopter rescue pilot.",
+  "ch": 3
+ },
+ {
+  "q": "Why does prejudice make trait theory problematic?",
+  "a": "Society's inequalities reinforced the idea that only certain people could lead",
+  "w": [
+   "It was invented by modern scientists",
+   "It helped everyone lead",
+   "It ignored society"
+  ],
+  "e": "People with great potential were robbed of a chance to lead because their traits did not match preconceived notions.",
+  "ch": 3
+ },
+ {
+  "q": "Why does trait theory run against the idea that leaders are made, not born?",
+  "a": "If the traits do not come naturally to you, you supposedly can never lead",
+  "w": [
+   "It says anyone can lead",
+   "It focuses on training",
+   "It ignores personality"
+  ],
+  "e": "History is filled with people who worked hard to develop their unique potential.",
+  "ch": 3
+ },
+ {
+  "q": "Who created a network of safe houses called the Underground Railroad, according to the book?",
+  "a": "Harriet Tubman",
+  "w": [
+   "Rosa Parks",
+   "Anne Sullivan",
+   "Helen Keller"
+  ],
+  "e": "She was called 'the Moses of her people' and was the first woman to lead an armed expedition in the Civil War.",
+  "ch": 3
+ },
+ {
+  "q": "Which filmmaker is called the 'Master of Suspense'?",
+  "a": "Alfred Hitchcock",
+  "w": [
+   "George Washington",
+   "Dick Hoyt",
+   "Jimmy Doolittle"
+  ],
+  "e": "The book highlights his technical expertise and humor.",
+  "ch": 3
+ },
+ {
+  "q": "Which father and son have competed in over 65 marathons?",
+  "a": "Dick and Rick Hoyt",
+  "w": [
+   "Rick and Dick Monday",
+   "Orville and Wilbur Wright",
+   "Doolittle and Armstrong"
+  ],
+  "e": "Team Hoyt has helped people change their attitudes toward the physically challenged.",
+  "ch": 3
+ },
+ {
+  "q": "Which leader copied out by hand 110 rules of civility?",
+  "a": "George Washington",
+  "w": [
+   "Harriet Tubman",
+   "Alfred Hitchcock",
+   "Jimmy Doolittle"
+  ],
+  "e": "He also refused to be called 'Your Majesty' and resigned his commission as general.",
+  "ch": 3
+ },
+ {
+  "q": "What did the 1777 flag resolution say the thirteen white stars on a blue field represent?",
+  "a": "A new constellation",
+  "w": [
+   "The original colonies' rulers",
+   "The thirteen founders",
+   "A new empire"
+  ],
+  "e": "The flag was to have thirteen stripes, alternate red and white.",
+  "ch": 3
+ },
+ {
+  "q": "After the admission of which state did Congress vote to return to thirteen stripes?",
+  "a": "Kentucky",
+  "w": [
+   "Vermont",
+   "Ohio",
+   "Texas"
+  ],
+  "e": "After that, only a new star was added for each new state.",
+  "ch": 3
+ },
+ {
+  "q": "Before Francis Scott Key's poem, how did people in Europe view national flags?",
+  "a": "As symbols of the often abusive power of the state or the military",
+  "w": [
+   "As objects ordinary people admired",
+   "As religious symbols",
+   "As children's toys"
+  ],
+  "e": "Thanks to Key, the U.S. flag became an icon of democracy.",
+  "ch": 3
+ },
+ {
+  "q": "Which name is one of the nicknames the book gives the American flag?",
+  "a": "Old Glory",
+  "w": [
+   "Liberty Cloth",
+   "Freedom's Banner",
+   "The Union Jack"
+  ],
+  "e": "Others are 'The Stars and Stripes' and 'The Star Spangled Banner.'",
+  "ch": 3
+ },
+ {
+  "q": "In the anatomy of the U.S. flag, what is the 'union'?",
+  "a": "The blue field of stars",
+  "w": [
+   "The red stripes",
+   "The flagpole",
+   "The white stripes"
+  ],
+  "e": "The hoist is the flag's width and the fly is its length.",
+  "ch": 3
+ },
+ {
+  "q": "At which event did Gregory Lee Johnson burn the flag in protest of the Reagan administration?",
+  "a": "The 1984 Republican National Convention in Dallas",
+  "w": [
+   "A 1975 baseball game",
+   "A 1960 Flag Day parade",
+   "A 1989 Supreme Court hearing"
+  ],
+  "e": "A Texas court convicted him, fined him $2000, and sentenced him to a year in prison.",
+  "ch": 3
+ },
+ {
+  "q": "Which constitutional amendment did Johnson argue protected his burning of the flag?",
+  "a": "The First Amendment",
+  "w": [
+   "The Second Amendment",
+   "The Fourth Amendment",
+   "The Fifth Amendment"
+  ],
+  "e": "Johnson argued his burning of the flag was a sincere form of protest and free speech.",
+  "ch": 3
+ },
+ {
+  "q": "Under Texas v. Johnson, when could the state have stopped Johnson's demonstration?",
+  "a": "If he had threatened violence or 'imminent lawless action'",
+  "w": [
+   "Because bystanders were upset",
+   "Because the flag is sacred",
+   "Because he was a visitor"
+  ],
+  "e": "Because his protest was non-violent, the Court upheld his right to burn the flag.",
+  "ch": 3
+ },
+ {
+  "q": "Which Justice wrote the Court's opinion in Texas v. Johnson?",
+  "a": "William Brennan",
+  "w": [
+   "Warren Burger",
+   "Thurgood Marshall",
+   "Antonin Scalia"
+  ],
+  "e": "He wrote that the government may not prohibit the expression of an idea merely because society finds it offensive.",
+  "ch": 3
+ },
+ {
+  "q": "Which Cubs center fielder rescued an American flag from being burned at Dodger Stadium in 1975?",
+  "a": "Rick Monday",
+  "w": [
+   "Lou Gehrig",
+   "Vince Scully",
+   "Gregory Johnson"
+  ],
+  "e": "After the rescue, the crowd spontaneously sang 'God Bless America.'",
+  "ch": 3
+ },
+ {
+  "q": "Which of the following is something the flag code asks you NOT to do?",
+  "a": "Drape the flag over a parade float or a car",
+  "w": [
+   "Fly it from sunrise to sunset",
+   "Hoist it briskly and lower it ceremoniously",
+   "Display it every day, especially on national holidays"
+  ],
+  "e": "Other taboos include letting it touch the ground, using it in advertising, and wearing it as clothing.",
+  "ch": 3
+ },
+ {
+  "q": "What should you NOT do with the flag in bad weather?",
+  "a": "Fly it",
+  "w": [
+   "Fold it",
+   "Illuminate it",
+   "Salute it"
+  ],
+  "e": "Fly the flag from sunrise to sunset, or through the night if illuminated.",
+  "ch": 3
+ },
+ {
+  "q": "If the flag is displayed flat against a wall, where does the Union belong?",
+  "a": "In the uppermost corner and to the flag's own right",
+  "w": [
+   "In the lowest corner",
+   "In the bottom left",
+   "At the center"
+  ],
+  "e": "The Union belongs at the top and to its own right.",
+  "ch": 3
+ },
+ {
+  "q": "When displaying the flag over the middle of a street, which direction should the Union point?",
+  "a": "North or east",
+  "w": [
+   "South or west",
+   "Up",
+   "Down"
+  ],
+  "e": "This is one of the display rules listed in the book.",
+  "ch": 3
+ },
+ {
+  "q": "If the flag covers a casket, where does the Union belong?",
+  "a": "Over the deceased's left shoulder",
+  "w": [
+   "Over the feet",
+   "Over the right shoulder",
+   "Folded in the center"
+  ],
+  "e": "This is one of the display rules listed in the book.",
+  "ch": 3
+ },
+ {
+  "q": "When marching in a group of flags, where does the U.S. flag belong?",
+  "a": "Front and center, or on the marching right",
+  "w": [
+   "At the rear",
+   "On the left",
+   "In the middle of the group"
+  ],
+  "e": "In a displayed group of flags, it belongs at the center and the highest point.",
+  "ch": 3
+ },
+ {
+  "q": "Which places are expected to display the flag?",
+  "a": "Public buildings, schools, and polling places",
+  "w": [
+   "Only military bases",
+   "Only federal courts",
+   "Only private homes"
+  ],
+  "e": "Display the flag every day, especially on national holidays.",
+  "ch": 3
+ },
+ {
+  "q": "What does the book say the flag represents?",
+  "a": "Our people, our land, and our commitment to equality",
+  "w": [
+   "Our military power",
+   "Our history of wars",
+   "Our wealth"
+  ],
+  "e": "For many, it represents the best things about our people and land.",
+  "ch": 3
+ },
+ {
+  "q": "What does the book say about leadership in its conclusion?",
+  "a": "It remains elusive and requires deep study and reflection",
+  "w": [
+   "It is simple to define",
+   "It is the same everywhere",
+   "It is purely natural talent"
+  ],
+  "e": "By discovering how mysterious leadership can be, you have taken an important step in your development as a leader.",
+  "ch": 3
  }
 ]
