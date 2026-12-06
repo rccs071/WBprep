@@ -171,6 +171,42 @@ html[data-theme=eservices] .box{overflow:hidden}
 @media(min-width:900px){.two{grid-template-columns:3fr 2fr}}
 .reqs{margin:.3rem 0 .6rem;padding-left:1.2rem}.reqs li{margin:.4rem 0}
 .sw{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;margin-right:.4rem;vertical-align:-1px;border:1px solid rgba(128,128,128,.6)}
+
+/* Additional mobile usability and accessibility improvements */
+.resume-card{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:.85rem;margin:.8rem 0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+@media(max-width:700px){
+  html,body{max-width:100%;overflow-x:hidden}
+  main{width:100%;max-width:100%;padding-left:.7rem;padding-right:.7rem}
+  .box{padding:.85rem;margin:.65rem 0;border-radius:12px}
+  .two{grid-template-columns:minmax(0,1fr);gap:.7rem}
+  .tiles{grid-template-columns:minmax(0,1fr);gap:.65rem}
+  .tiles .go{width:100%;min-height:72px;text-align:left;padding:.9rem 1rem}
+  .row{flex-wrap:wrap;align-items:stretch}
+  .row>*{min-width:0;max-width:100%}
+  .row button,.fbtns button{flex:1 1 auto}
+  input:not([type=checkbox]):not([type=radio]),select,textarea{max-width:100%;min-width:0;font-size:16px}
+  textarea{min-height:8rem}
+  .audio-player{padding:.75rem;gap:.75rem}
+  .audio-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .audio-controls button,.audio-controls label{width:100%;min-height:44px}
+  .audio-controls label{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+  .audio-speed{flex:1;min-height:44px}
+  .audio-progress{grid-template-columns:2.5rem minmax(0,1fr) 2.5rem;gap:.35rem;font-size:.82rem}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:.2rem}
+  .activity-row{align-items:flex-start;flex-direction:column;gap:.25rem}
+  #admin .item{min-width:0;overflow-wrap:anywhere}
+  #admin button{max-width:100%;white-space:normal}
+  #admin .row{gap:.45rem}
+  nav#tabs button{font-size:.72rem;padding:.45rem .05rem}
+  footer{padding-bottom:calc(1.2rem + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  header h1{font-size:1.05rem}
+  .top{padding:0 .65rem}
+  .logo{width:44px;height:44px}
+  nav#tabs button{font-size:.66rem}
+  .audio-controls{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -256,6 +292,18 @@ html[data-theme=eservices] .box{overflow:hidden}
     <div id="instructorAdminContent"></div>
     <div id="instructorDashboardAdmin" style="margin-top:1rem"></div>
   </div>
+  <div class="box" id="dataProtectionPanel">
+    <h2>Data Protection & Backups</h2>
+    <p class="sub">Create a backup of this browser's study progress, question deck, book settings, and saved audiobook positions. Backups do not contain staff login sessions or sync codes.</p>
+    <div class="row wrap" style="gap:.5rem;align-items:center">
+      <button class="b" id="makeSiteBackup">Download site backup</button>
+      <button class="b alt" id="makeSquadBackup">Download squadron backup</button>
+      <label class="b alt" for="restoreSiteBackup" style="display:inline-flex;align-items:center;cursor:pointer">Restore site backup</label>
+      <input id="restoreSiteBackup" type="file" accept="application/json,.json" style="display:none">
+    </div>
+    <p class="sub" id="backupStatus" aria-live="polite">Site backups restore this browser's saved data. Squadron backups include cadet profile details and CAPIDs; keep them encrypted and restricted to authorized staff. Deleted cloud profiles require a server-side restore feature.</p>
+    <div style="margin-top:.9rem"><h3>Admin Activity Log</h3><p class="sub">Records staff actions performed on this browser. It is a local audit trail, not a squadron-wide server log.</p><div id="adminAuditList" class="sub">No activity recorded yet.</div><button class="b alt" id="exportAdminAudit">Export activity log</button></div>
+  </div>
   <div class="box">
     <h2>Option 1: Type a question</h2>
     <input type="text" id="nq" placeholder="Question" aria-label="Question">
@@ -294,12 +342,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 let deck=[],admin=false,pend=[];
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){};if(['wb-learn','wb-know','wb-miss','wb-days','wb-last','wb-activity'].includes(k))scheduleCloudSave();};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){};if(['wb-learn','wb-know','wb-miss','wb-days','wb-last','wb-activity','wb-audio-progress','wb-last-study-tab'].includes(k))scheduleCloudSave();};
 
 /* Supabase progress sync. The publishable key is designed to be used in browser code. */
 const SB_URL='https://fbvwcdhxcicoqgajwivz.supabase.co';
 const SB_KEY='sb_publishable_rMmh3ajvtkb-2cnO3XWTag_QyuxQeHj';
-const SYNC_KEYS=['wb-learn','wb-know','wb-miss','wb-days','wb-last','wb-activity'];
+const SYNC_KEYS=['wb-learn','wb-know','wb-miss','wb-days','wb-last','wb-activity','wb-audio-progress','wb-last-study-tab'];
 let cloudReady=false,cloudTimer=null,cloudBusy=false,cloudQueued=false;
 let staffSession=localStorage.getItem('wb-staff-session')||'',instructorDashboardData=null;
 const STAFF_FUNCTION_URL=SB_URL+'/functions/v1/staff-access';
@@ -413,11 +461,14 @@ function drawHome(){
   const k=lsGet('wb-know',{}),lp=loadProg(),last=lsGet('wb-last',null),miss=missCount();
   const known=deck.filter(c=>k[c.q]===1).length,mast=deck.filter(c=>(lp[c.q]||[0])[0]>=2).length,N=deck.length;
   const row=(lab,v,t)=>'<div style="margin:.55rem 0"><div class="row" style="justify-content:space-between"><span>'+lab+'</span><span class="sub">'+(v?v+' of '+t:'Not started')+'</span></div><div class="bar" role="progressbar" aria-label="'+lab+'" aria-valuenow="'+v+'" aria-valuemax="'+t+'"><i style="width:'+(t?v/t*100:0)+'%"></i></div></div>';
-  el.innerHTML='<h2>Your progress</h2><p class="sub">'+(syncCode()?'Synced across devices.':'Saved on this device only.')+'</p>'+row('Flashcards understood',known,N)+row('Questions memorized',mast,N)+
+  const resumeTab=lsGet('wb-last-study-tab','');
+  const resumeNames={book:'Read',flash:'Flashcards',quiz:'Practice Test',learn:'Memorize'};
+  el.innerHTML='<h2>Your progress</h2><p class="sub">'+(syncCode()?'Synced across devices.':'Saved on this device only.')+'</p>'+(resumeNames[resumeTab]?'<div class="resume-card"><div><b>Pick up where you left off</b><div class="sub">Continue with '+resumeNames[resumeTab]+'</div></div><button class="b" id="resumeStudy">Continue</button></div>':'')+row('Flashcards understood',known,N)+row('Questions memorized',mast,N)+
     '<p style="margin:.8rem 0 .2rem">'+(last?'Practice test, last score: <b class="'+(last.pct>=80?'good':'badtxt')+'">'+last.pct+'%</b> ('+(last.pct>=80?'pass':'not yet')+'). Best: <b>'+last.best+'%</b>.':'Practice test: <span class="sub">Not started</span>')+'</p>'+
     (miss?'<button class="b alt" id="hmiss">Practice my '+miss+' missed question'+(miss===1?'':'s')+'</button>':'')+'<p style="margin-top:.8rem"><button class="b alt" id="homeStatsLink">View detailed statistics →</button></p>';
   const hm=$('#hmiss');if(hm)hm.onclick=()=>{show('quiz');startQuiz('misses');};
   const hs=$('#homeStatsLink');if(hs)hs.onclick=()=>show('stats');
+  const resume=$('#resumeStudy');if(resume)resume.onclick=()=>show(resumeTab);
 }
 function drawStreak(){drawHome();
   const el=$('#streak');if(!el)return;const s=streakInfo();
@@ -431,6 +482,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.datase
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 function show(t){
   chFix();
+  if(['book','flash','quiz','learn'].includes(t))lsSet('wb-last-study-tab',t);
   if(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('#tabs button'))document.activeElement.blur();
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
@@ -455,14 +507,14 @@ async function tryPw(){
   try{
     const result=await staffApi('login',{password:v});
     if(!result.token)throw new Error('The server did not return a staff session.');
-    setStaffSession(result.token);admin=true;$('#pw').close();show('admin');
+    setStaffSession(result.token);admin=true;adminAudit('Staff signed in');$('#pw').close();show('admin');
   }catch(e){$('#pwe').textContent=(e.message||'Sign-in failed.').includes('Failed to fetch')?'Could not reach the staff sign-in service. Please try again.':'Incorrect password or staff sign-in is not configured.';}
   finally{b.disabled=false;}
 }
 $('#pwok').onclick=tryPw;
 $('#pwi').onkeydown=e=>{if(e.key==='Enter')tryPw();};
 $('#pwi').onkeydown=e=>{if(e.key==='Enter')tryPw();};
-$('#lock').onclick=async()=>{await revokeStaffSession();admin=false;show('home');drawInstructorAdmin();};
+$('#lock').onclick=async()=>{adminAudit('Staff signed out');await revokeStaffSession();admin=false;show('home');drawInstructorAdmin();};
 
 /* admin: deck list */
 let editIdx=-1;
@@ -999,6 +1051,7 @@ async function deleteCadet(i){
       localStorage.removeItem('wb-cadet-onboarding-v2');
       setSyncStatus('Your cloud profile and sync code were deleted. Your study progress remains saved only on this device.');
     }
+    adminAudit('Deleted cadet profile '+initials);
     instructorDashboardData.cadets=instructorDashboardData.cadets.filter(x=>x.id!==c.id);
     [$('#cadetDetail'),$('#cadetDetailAdmin')].filter(Boolean).forEach(detail=>detail.innerHTML='<p class="sub">The selected cadet profile was deleted.</p>');
     await loadInstructorDashboard();
@@ -1019,6 +1072,65 @@ function drawInstructorAdmin(){
   loadInstructorDashboard();
 }
 
+
+/* Local data backups and admin activity trail. Cloud cadet profiles are not restored by this browser-only backup. */
+const BACKUP_EXCLUDE=new Set(['wb-staff-session','wb-sync-code']);
+function adminAudit(action){
+  try{
+    const log=JSON.parse(localStorage.getItem('wb-admin-audit')||'[]');
+    log.push({at:new Date().toISOString(),action:String(action||'Admin action').slice(0,120)});
+    localStorage.setItem('wb-admin-audit',JSON.stringify(log.slice(-200)));
+    renderAdminAudit();
+  }catch(e){}
+}
+function renderAdminAudit(){
+  const el=$('#adminAuditList');if(!el)return;
+  let log=[];try{log=JSON.parse(localStorage.getItem('wb-admin-audit')||'[]')}catch(e){}
+  el.innerHTML=log.length?log.slice().reverse().slice(0,12).map(x=>'<div class="activity-row"><span>'+esc(x.action)+'</span><span>'+esc(new Date(x.at).toLocaleString())+'</span></div>').join(''):'No activity recorded yet.';
+}
+function downloadJson(filename,data){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function createSiteBackup(){
+  const data={format:'wright-brothers-prep-local-backup',version:1,created_at:new Date().toISOString(),items:{}};
+  Object.keys(localStorage).filter(k=>k.startsWith('wb-')&&!BACKUP_EXCLUDE.has(k)&&k!=='wb-admin-audit').forEach(k=>{try{data.items[k]=JSON.parse(localStorage.getItem(k));}catch(e){data.items[k]=localStorage.getItem(k);}});
+  downloadJson('wright-brothers-prep-backup-'+new Date().toISOString().slice(0,10)+'.json',data);
+  adminAudit('Downloaded a local website backup');
+  const status=$('#backupStatus');if(status)status.textContent='Backup downloaded. Store it somewhere private; it may contain personal study information.';
+}
+async function restoreSiteBackup(file){
+  const status=$('#backupStatus');
+  try{
+    const data=JSON.parse(await file.text());
+    if(data?.format!=='wright-brothers-prep-local-backup'||!data.items||typeof data.items!=='object'||Array.isArray(data.items))throw new Error('That file is not a recognized Wright Brothers Prep backup.');
+    if(!confirm('Restore this backup on this device? Matching saved study data and settings will be replaced.'))return;
+    for(const [k,v] of Object.entries(data.items)){
+      if(!k.startsWith('wb-')||BACKUP_EXCLUDE.has(k)||k==='wb-admin-audit')continue;
+      localStorage.setItem(k,JSON.stringify(v));
+    }
+    adminAudit('Restored a local website backup');
+    if(status)status.textContent='Backup restored. Reloading the website now…';
+    setTimeout(()=>location.reload(),500);
+  }catch(e){if(status)status.textContent=e.message||'Could not restore that backup.';}
+}
+$('#makeSiteBackup')?.addEventListener('click',createSiteBackup);
+$('#makeSquadBackup')?.addEventListener('click',async()=>{
+  const status=$('#backupStatus');
+  if(!admin||!staffSession){if(status)status.textContent='Sign in to Staff Access before creating a squadron backup.';return;}
+  if(!confirm('Download a sensitive backup containing cadet names, CAPIDs, and study progress? Store it securely and share it only with authorized staff.'))return;
+  try{
+    if(status)status.textContent='Loading squadron records…';
+    const r=await staffApi('dashboard');
+    downloadJson('wright-brothers-prep-squadron-backup-'+new Date().toISOString().slice(0,10)+'.json',{format:'wright-brothers-prep-squadron-backup',version:1,created_at:new Date().toISOString(),cadets:Array.isArray(r?.cadets)?r.cadets:[]});
+    adminAudit('Downloaded a sensitive squadron data backup');
+    if(status)status.textContent='Squadron backup downloaded. It contains sensitive cadet information; store it securely.';
+  }catch(e){if(status)status.textContent='Could not create squadron backup: '+(e.message||'Unknown error');}
+});
+$('#restoreSiteBackup')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(f)restoreSiteBackup(f);e.target.value='';});
+$('#exportAdminAudit')?.addEventListener('click',()=>{let log=[];try{log=JSON.parse(localStorage.getItem('wb-admin-audit')||'[]')}catch(e){}downloadJson('wright-brothers-prep-admin-activity.json',{created_at:new Date().toISOString(),entries:log});adminAudit('Exported the local admin activity log');});
+$('#admin')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id||'';if(id&&!['makeSiteBackup','exportAdminAudit','adminStatsRefresh','lock'].includes(id))adminAudit('Admin used: '+(b.textContent||id).trim().replace(/\s+/g,' ').slice(0,80));});
+renderAdminAudit();
 
 /* keyboard: 1-4 answer, arrow or Enter for next (Quiz and Memorize) */
 document.addEventListener('keydown',e=>{
