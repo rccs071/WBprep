@@ -261,7 +261,24 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 let deck=[],admin=false,pend=[];
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){};if(['wb-learn','wb-know','wb-miss','wb-days','wb-last'].includes(k))scheduleCloudSave();};
+
+/* Supabase progress sync. The publishable key is designed to be used in browser code. */
+const SB_URL='https://fbvwcdhxcicoqgajwivz.supabase.co';
+const SB_KEY='sb_publishable_rMmh3ajvtkb-2cnO3XWTag_QyuxQeHj';
+const SYNC_KEYS=['wb-learn','wb-know','wb-miss','wb-days','wb-last'];
+let cloudReady=false,cloudTimer=null,cloudBusy=false,cloudQueued=false;
+const syncCode=()=>{try{return localStorage.getItem('wb-sync-code')||''}catch(e){return ''}};
+function cloudSnapshot(){const o={};SYNC_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o[k]=JSON.parse(v)}catch(e){}});return o;}
+async function sbRpc(name,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});const t=await r.text();if(!r.ok)throw new Error(t||('Supabase error '+r.status));if(!t)return null;try{return JSON.parse(t)}catch(e){return t;}}
+function applyCloudProgress(progress){if(!progress||typeof progress!=='object'||Array.isArray(progress))return;SYNC_KEYS.forEach(k=>{if(Object.prototype.hasOwnProperty.call(progress,k)){try{localStorage.setItem(k,JSON.stringify(progress[k]))}catch(e){}}});}
+function scheduleCloudSave(){if(!cloudReady||!syncCode())return;clearTimeout(cloudTimer);cloudTimer=setTimeout(saveCloudProgress,900);}
+async function saveCloudProgress(){if(!cloudReady||!syncCode())return;if(cloudBusy){cloudQueued=true;return;}cloudBusy=true;try{await sbRpc('save_cadet_progress',{p_sync_code:syncCode(),p_progress:cloudSnapshot()});setSyncStatus('Progress synced.');}catch(e){setSyncStatus('Could not sync right now. Your progress is still saved on this device.');}finally{cloudBusy=false;if(cloudQueued){cloudQueued=false;scheduleCloudSave();}}}
+async function connectSyncCode(code){const c=String(code||'').trim().toUpperCase();if(!c)throw new Error('Enter your sync code.');const result=await sbRpc('get_cadet_progress',{p_sync_code:c});const row=Array.isArray(result)?result[0]:result;if(!row||!row.progress)throw new Error('That sync code was not found. Check it and try again.');localStorage.setItem('wb-sync-code',c);applyCloudProgress(row.progress);cloudReady=true;await saveCloudProgress();setSyncStatus('Connected. Your progress is synced on this device.');show('home');}
+async function createSyncProfile(){const first=($('#syncFirst')?.value||'').trim().toUpperCase(),last=($('#syncLast')?.value||'').trim().toUpperCase();if(!/^[A-Z]$/.test(first)||!/^[A-Z]$/.test(last)){setSyncStatus('Enter one letter for each initial.');return;}try{setSyncStatus('Creating your sync profile…');const result=await sbRpc('create_cadet_profile',{p_first_initial:first,p_last_initial:last});const code=typeof result==='string'?result:(Array.isArray(result)?result[0]:result);const sync=typeof code==='string'?code:(code?.create_cadet_profile||code?.sync_code||'');if(!sync)throw new Error('Profile was created, but the code could not be read. Check Supabase function output.');localStorage.setItem('wb-sync-code',sync);cloudReady=true;await saveCloudProgress();drawSettings();setSyncStatus('Your sync code is '+sync+'. Save it somewhere safe so you can use it on another device.');}catch(e){setSyncStatus('Setup failed: '+(e.message||'Unknown error'));}}
+function setSyncStatus(msg){const el=$('#syncStatus');if(el)el.textContent=msg;}
+async function initCloudSync(){const c=syncCode();if(!c)return;try{await connectSyncCode(c);}catch(e){cloudReady=false;console.warn('Cloud sync:',e.message);}}
+
 const cleanDeck=d=>(Array.isArray(d)?d:[]).filter(c=>c&&c.q&&c.a).map(c=>{const n=parseInt(c.ch!=null?c.ch:c.chapter,10);delete c.chapter;if(n>0)c.ch=n;else delete c.ch;return c;});
 let CH=lsGet('wb-ch',null);
 const chapters=()=>[...new Set(deck.map(c=>c.ch).filter(Boolean))].sort((a,b)=>a-b);
@@ -285,6 +302,7 @@ async function init(){
   try{const r=await fetch('book.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j))bookRemote=j.filter(x=>x&&x.title&&x.file);}}catch(e){}
   const lb=lsGet('wb-book',null);
   if(Array.isArray(lb)){book=lb;hasLocalBook=true;}else book=bookRemote||[];
+  await initCloudSync();
   show('home');
 }
 function save(){try{localStorage.setItem('wb-deck',JSON.stringify(deck))}catch(e){}hasLocal=true;drawList();}
@@ -310,7 +328,7 @@ function drawHome(){
   const k=lsGet('wb-know',{}),lp=loadProg(),last=lsGet('wb-last',null),miss=missCount();
   const known=deck.filter(c=>k[c.q]===1).length,mast=deck.filter(c=>(lp[c.q]||[0])[0]>=2).length,N=deck.length;
   const row=(lab,v,t)=>'<div style="margin:.55rem 0"><div class="row" style="justify-content:space-between"><span>'+lab+'</span><span class="sub">'+(v?v+' of '+t:'Not started')+'</span></div><div class="bar" role="progressbar" aria-label="'+lab+'" aria-valuenow="'+v+'" aria-valuemax="'+t+'"><i style="width:'+(t?v/t*100:0)+'%"></i></div></div>';
-  el.innerHTML='<h2>Your progress</h2><p class="sub">Saved on this device only.</p>'+row('Flashcards understood',known,N)+row('Questions memorized',mast,N)+
+  el.innerHTML='<h2>Your progress</h2><p class="sub">'+(syncCode()?'Synced across devices.':'Saved on this device only.')+'</p>'+row('Flashcards understood',known,N)+row('Questions memorized',mast,N)+
     '<p style="margin:.8rem 0 .2rem">'+(last?'Practice test, last score: <b class="'+(last.pct>=80?'good':'badtxt')+'">'+last.pct+'%</b> ('+(last.pct>=80?'pass':'not yet')+'). Best: <b>'+last.best+'%</b>.':'Practice test: <span class="sub">Not started</span>')+'</p>'+
     (miss?'<button class="b alt" id="hmiss">Practice my '+miss+' missed question'+(miss===1?'':'s')+'</button>':'');
   const hm=$('#hmiss');if(hm)hm.onclick=()=>{show('quiz');startQuiz('misses');};
@@ -556,7 +574,7 @@ function loadProg(){try{return JSON.parse(localStorage.getItem(LKEY)||'{}')||{}}
 function saveProg(){
   if(!L)return;const o={};
   deck.forEach((c,i)=>{if(L.m[i]||L.tw[i])o[c.q]=[L.m[i],L.tw[i]];});
-  try{localStorage.setItem(LKEY,JSON.stringify(o))}catch(e){}
+  try{localStorage.setItem(LKEY,JSON.stringify(o))}catch(e){}scheduleCloudSave();
 }
 const lmode=()=>lsGet('wb-lmode','memorize');
 function setLMode(m){lsSet('wb-lmode',m);startLearn();}
@@ -717,10 +735,16 @@ function drawSettings(){
   if(chapters().length)h+='<div class="box"><h2>Study chapter</h2><p class="sub">Flashcards and Memorize use the chapter you pick. The Practice Test always uses all chapters.</p>'+chapBar()+'</div>';
   {const t=themeNow(),cur=THEMES.find(x=>x[0]===t)||THEMES[0];
    h+='<div class="box"><h2>Look of the site</h2><div class="chips" role="group" aria-label="Look of the site">'+THEMES.map(x=>'<button class="chip'+(x[0]===cur[0]?' on':'')+'" aria-pressed="'+(x[0]===cur[0])+'" onclick="setTheme(\''+x[0]+'\')"><span class="sw" style="background:'+x[3]+'"></span>'+x[1]+'</button>').join('')+'</div><p class="sub">'+cur[2]+' Saved on this device only.</p></div>';}
+  const savedCode=syncCode();
+  h+='<div class="box"><h2>Sync progress across devices</h2><p class="sub">Your study progress can follow you to another device. Your questions, settings, and files are not included.</p>'+
+    (savedCode?'<p><b>Sync code:</b> <code>'+esc(savedCode)+'</code></p><p class="sub">Keep this code private. Anyone with it can access and change this progress.</p>':'<div class="row"><label class="field">First initial <input id="syncFirst" maxlength="1" autocomplete="off"></label><label class="field">Last initial <input id="syncLast" maxlength="1" autocomplete="off"></label><button class="b" id="syncCreate">Create sync code</button></div><p class="sub">Already have a code? Enter it below to load your progress.</p>')+
+    '<div class="row"><input id="syncCodeInput" type="text" placeholder="Enter your sync code (CD-…)" autocomplete="off" aria-label="Sync code"><button class="b alt" id="syncConnect">Use sync code</button></div><p class="sub" id="syncStatus">'+(savedCode?'This device is set up to sync.':'Not connected yet.')+'</p></div>';
   h+='<div class="box"><h2>Practice test length</h2><label class="field">Questions per test <select id="sqn">'+[10,20,30,40,50,0].map(n=>'<option value="'+n+'"'+(n===qn?' selected':'')+'>'+(n||'All')+'</option>').join('')+'</select></label><p class="sub">Each test pulls random questions. If there are fewer available, it uses all of them.</p></div>';
   h+='<div class="box"><h2>Your progress</h2><div class="row">'+
     '<button class="b alt" id="r1">Reset Memorize progress</button><button class="b alt" id="r2">Reset flashcard marks</button><button class="b alt" id="r3">Clear my misses list</button><button class="b alt" id="r4">Reset study streak</button></div></div>';
   el.innerHTML=h;
+  const sc=$('#syncCreate');if(sc)sc.onclick=createSyncProfile;
+  const si=$('#syncConnect');if(si)si.onclick=async()=>{try{setSyncStatus('Connecting…');await connectSyncCode($('#syncCodeInput').value);}catch(e){setSyncStatus(e.message||'Could not connect.');}};
   $('#sqn').onchange=e=>lsSet('wb-qn',+e.target.value);
   $('#r1').onclick=()=>wipe([LKEY],'Reset all Memorize progress?');
   $('#r2').onclick=()=>wipe(['wb-know'],'Reset all flashcard marks?');
